@@ -1,0 +1,16 @@
+C:\Users\rootd\anaconda3\envs\ai-lab\Lib\site-packages\lightkurve\prf\__init__.py:7: UserWarning: Warning: the tpfmodel submodule is not available without oktopus installed, which requires a current version of autograd. See #1452 for details.
+  warnings.warn(
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Exoplanet-Finder\scripts\bulk_download_lightcurves.py", line 134, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "D:\Exoplanet-Finder\scripts\bulk_download_lightcurves.py", line 128, in main
+    summary = run_download(plan, args.cache_dir, args.log, delay_s=args.delay)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Exoplanet-Finder\scripts\bulk_download_lightcurves.py", line 95, in run_download
+    "error": error,
+             ^^^^^
+UnboundLocalError: cannot access local variable 'error' where it is not associated with a value
+Planned 650 downloads: Counter({('train', 1): 300, ('train', 0): 150, ('validation', 0): 60, ('test', 0): 60, ('validation', 1): 40, ('test', 1): 40})

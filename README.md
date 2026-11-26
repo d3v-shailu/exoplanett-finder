@@ -32,20 +32,26 @@ NASA DR24 TCE CSV ──> ingest (validate/clean/report)
 
 Kepler long-cadence light curves (lightkurve/MAST)
                        ──> clean / flatten / phase-fold (global + local views)
-                             ──> TCE-level npz dataset + manifest (pilot)
+                             ──> TCE-level npz dataset + manifest
+                                   ──> TceCNN (two-branch 1D CNN)
+                                         ──> fusion with tabular model (OOF stacking)
 ```
 
 ## Current results (baseline, test set)
 
 | Metric | Value |
 |---|---|
-| ROC-AUC | ~0.85 |
-| Average precision | ~0.78 |
+| ROC-AUC | 0.9397 |
+| Average precision | 0.779 |
 | Accuracy @ 0.5 | ~0.89 |
 
 Features: `tce_period`, `tce_duration`, `tce_depth` (tabular). Model:
 `HistGradientBoostingClassifier` (seed 42). Full metrics in
 `outputs/metrics/baseline_metrics.json`.
+
+The light-curve CNN (`src/models/cnn.py`) and its fusion with the tabular
+model (`src/models/fusion.py`) are built and validated at pilot scale; see
+[docs/MODEL_CARD.md](docs/MODEL_CARD.md) for status and caveats.
 
 ## Repository layout
 
@@ -80,6 +86,15 @@ manifest recording the git SHA, config hash, data hashes, and metrics:
 ```bash
 python -m src.pipeline            # uses config.yaml
 python -m src.pipeline --config other.yaml
+```
+
+## Light-curve deep learning (Phase 2)
+
+```bash
+python -m scripts.bulk_download_lightcurves   # resumable MAST bulk cache
+python -m src.features.lc_dataset_build       # cached stars -> phase views
+python -m src.models.train_cnn                # train TceCNN + checkpoint
+python -m src.models.fusion                   # CNN+tabular stacking + comparison
 ```
 
 Run manifests land in `outputs/runs/<run_id>/run_manifest.json`; logs in

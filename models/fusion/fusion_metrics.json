@@ -1,0 +1,43 @@
+{
+  "comparison": {
+    "baseline_tabular": {
+      "test_average_precision": 0.7786982259879709,
+      "test_roc_auc": 0.9397121450206098,
+      "validation_roc_auc": 0.9265022333410015
+    },
+    "fusion": {
+      "test_average_precision": 0.10989010989010989,
+      "test_roc_auc": 0.0,
+      "validation_roc_auc": 0.36363636363636365
+    }
+  },
+  "folds": 5,
+  "meta_coefficients": {
+    "cnn": 1.4020828914466588,
+    "tabular": 2.25728019847023
+  },
+  "meta_intercept": -1.8555403739297296,
+  "model": "Fusion: LogisticRegression(CNN prob, HistGB prob) + Platt calibration",
+  "rows": {
+    "test": 14,
+    "train": 113,
+    "validation": 12
+  },
+  "test": {
+    "accuracy_at_threshold": 0.0,
+    "average_precision": 0.10989010989010989,
+    "f1_at_threshold": 0.0,
+    "roc_auc": 0.0,
+    "rows": 14,
+    "threshold": 0.05
+  },
+  "threshold": 0.05,
+  "validation": {
+    "accuracy_at_threshold": 0.3333333333333333,
+    "average_precision": 0.125,
+    "f1_at_threshold": 0.2,
+    "roc_auc": 0.36363636363636365,
+    "rows": 12,
+    "threshold": 0.05
+  }
+}
