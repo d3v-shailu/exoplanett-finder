@@ -71,7 +71,23 @@ python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\act
 pip install -r requirements.txt
 ```
 
-## Running the tabular pipeline
+## Running the pipeline
+
+One command runs everything end-to-end (ingest → gates → split → features →
+train → evaluate → error analysis), with structured JSON logs and a run
+manifest recording the git SHA, config hash, data hashes, and metrics:
+
+```bash
+python -m src.pipeline            # uses config.yaml
+python -m src.pipeline --config other.yaml
+```
+
+Run manifests land in `outputs/runs/<run_id>/run_manifest.json`; logs in
+`outputs/logs/run_<run_id>.jsonl`. Fail-closed validation gates stop the run if
+data quality drops (row counts, PC prevalence) or leakage columns reach the
+cleaned output.
+
+Individual stages can still be run standalone:
 
 ```bash
 python -m src.data.ingest            # raw CSV -> data/processed/cleaned_tce.csv

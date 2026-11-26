@@ -19,6 +19,10 @@ labels:
 
 split:
   random_state: 42
+
+gates:
+  min_rows_after_ingest: 1000
+  min_positive_prevalence: 0.01
   train_fraction: 0.8                  # remaining 0.2 splits 50/50 into val/test
   group_column: kepid
 

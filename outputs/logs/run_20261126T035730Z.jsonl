@@ -1,0 +1,4 @@
+{"config_sha256": "c3f9913a423c8dfea4732740399ca80e2e0cc0cd908e66dda7af0f6c51e529e0", "event": "run_start", "run_id": "20261126T035730Z", "ts": "2026-11-26T03:57:30+00:00"}
+{"event": "stage_start", "level": "INFO", "stage": "ingest", "ts": "2026-11-26T03:57:30+00:00"}
+{"duration_s": 1.813, "event": "stage_done", "level": "INFO", "stage": "ingest", "ts": "2026-11-26T03:57:32+00:00"}
+{"event": "gate_failed", "failures": ["forbidden leakage columns present in source: av_pp_pc, av_pp_afp, av_pp_ntp, av_pred_class"], "gate": "ingest", "level": "ERROR", "ts": "2026-11-26T03:57:32+00:00"}
