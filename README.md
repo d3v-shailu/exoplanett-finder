@@ -1,0 +1,97 @@
+# Exoplanet-Finder
+
+A production-oriented machine-learning pipeline that classifies **Kepler Threshold
+Crossing Events (TCEs)** as planet candidates (**PC**) vs. false positives
+(**AFP** astrophysical false positives, **NTP** not-transit-like), using NASA's
+Kepler DR24 TCE catalog and the Kepler long-cadence light curves behind them.
+
+Binary label mapping: `PC = 1`, `AFP = 0`, `NTP = 0`.
+
+## Why this project is different
+
+Most "exoplanet classifier" projects are a single notebook. This one is built
+like a production system from day one:
+
+- **Leakage-safe by construction** — AutoVetter columns (`av_pred_class`,
+  `av_pp_*`) are detected and rejected as features; every stage enforces it.
+- **Star-grouped splits** — all TCEs of one star (`kepid`) stay in the same
+  fold, so no star leaks across train/test.
+- **Honest evaluation** — validation for tuning, test touched exactly once at a
+  fixed threshold; every run writes a deterministic JSON audit trail.
+- **Fail-closed light-curve processing** — phase-folded views are produced
+  through an audited, hash-verified, atomic-publication pipeline.
+
+## Pipeline
+
+```
+NASA DR24 TCE CSV ──> ingest (validate/clean/report)
+                       ──> star-grouped split (train/val/test)
+                             ──> leakage-safe features (median imputation)
+                                   ──> HistGradientBoosting baseline
+                                         ──> metrics, figures, predictions, error analysis
+
+Kepler long-cadence light curves (lightkurve/MAST)
+                       ──> clean / flatten / phase-fold (global + local views)
+                             ──> TCE-level npz dataset + manifest (pilot)
+```
+
+## Current results (baseline, test set)
+
+| Metric | Value |
+|---|---|
+| ROC-AUC | ~0.85 |
+| Average precision | ~0.78 |
+| Accuracy @ 0.5 | ~0.89 |
+
+Features: `tce_period`, `tce_duration`, `tce_depth` (tabular). Model:
+`HistGradientBoostingClassifier` (seed 42). Full metrics in
+`outputs/metrics/baseline_metrics.json`.
+
+## Repository layout
+
+```
+src/
+  data/          ingest, star-grouped split, TCE metadata, light-curve retrieval
+  preprocessing/ light-curve cleaning, flattening, phase folding
+  features/      feature building, TCE manifest, light-curve pilot, atomic IO
+  models/        baseline HistGB training/evaluation
+  evaluation/    error analysis and explainability
+scripts/         audited canary runs (e.g. step-6c light-curve pilot)
+tests/           126 tests covering every stage
+data/            raw (gitignored) and processed data
+outputs/         metrics JSON/MD, figures, predictions
+docs/ROADMAP.md  production roadmap (phases)
+config.yaml      central pipeline configuration
+```
+
+## Setup
+
+```bash
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+## Running the tabular pipeline
+
+```bash
+python -m src.data.ingest            # raw CSV -> data/processed/cleaned_tce.csv
+python -m src.data.split             # -> train/validation/test.csv (grouped by kepid)
+python -m src.features.build_features
+python -m src.models.baseline        # -> model, metrics, figures, test predictions
+```
+
+## Tests
+
+```bash
+python -m pytest -q
+```
+
+## Roadmap
+
+See [docs/ROADMAP.md](docs/ROADMAP.md): light-curve CNN + tabular fusion model,
+FastAPI serving layer, web dashboard, CI/CD, and deployment.
+
+## Data provenance
+
+- NASA Exoplanet Archive — Kepler Q1-Q17 DR24 TCE table (KOI catalog).
+- Kepler long-cadence light curves — MAST (via `lightkurve`).

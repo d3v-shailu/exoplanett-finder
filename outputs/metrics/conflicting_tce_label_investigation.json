@@ -1,0 +1,5566 @@
+{
+  "audit_scope": {
+    "auto_vetter_prediction_columns_used_as_features": false,
+    "binary_conflicting_kic_count": 58,
+    "broader_original_category_mixed_kic_count": 323,
+    "raw_source_path": "data\\raw\\tce\\q1_q17_dr24_tce.csv",
+    "read_only": true,
+    "training_path": "data\\processed\\train.csv"
+  },
+  "catalogue_documentation": {
+    "av_training_set_definition_from_source_comment": "Autovetter Training Set Label",
+    "available_catalogue_identifier_meanings": {
+      "kepid": "KepID",
+      "rowid": "source row identifier; detailed semantic definition is not present in local comments",
+      "tce_delivname": "Delivery Name",
+      "tce_plnt_num": "Planet Number"
+    },
+    "external_documentation_required": true,
+    "individual_tce_label_assessment": "The export assigns av_training_set on each catalogue row and provides TCE-level identifiers and parameters. This supports retaining the label at TCE-row level for audit, but the reason for binary conflicts is not defined locally.",
+    "source_columns_identifying_tces": [
+      "rowid",
+      "kepid",
+      "tce_plnt_num",
+      "tce_delivname",
+      "rowupdate",
+      "tce_datalink_dvs",
+      "tce_datalink_dvr"
+    ]
+  },
+  "category_assessment": {
+    "binary_conflict_kics": 58,
+    "broader_kics_with_more_than_one_original_category": 323,
+    "original_categories_in_binary_conflict_rows": {
+      "AFP": 53,
+      "NTP": 22,
+      "PC": 74
+    },
+    "reason": "AFP and NTP are distinct source labels; merging them would hide whether a binary conflict is PC-vs-AFP or PC-vs-NTP.",
+    "recommendation_before_binary_mapping": "Retain PC, AFP, and NTP as separate audit categories. PC=1 and AFP/NTP=0 may be a downstream binary task, but must preserve original category and conflict flags."
+  },
+  "conflicting_kics": [
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "10019708",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 3.485,
+          "epoch_bkjd": 134.213,
+          "original_label": "PC",
+          "period_days": 3.2687,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "15532",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 8.399,
+          "transit_depth_ppm": 10250.0
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 6.696,
+          "epoch_bkjd": 135.374,
+          "original_label": "AFP",
+          "period_days": 8.78475,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "15533",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 10.28,
+          "transit_depth_ppm": 176.5
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          176.5,
+          10250.0
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          3.485,
+          6.696
+        ],
+        "epochs_bkjd": [
+          134.213,
+          135.374
+        ],
+        "periods_days": [
+          3.2687,
+          8.78475
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "10091110",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 0,
+          "duration_hours": 3.606,
+          "epoch_bkjd": 133.507,
+          "original_label": "AFP",
+          "period_days": 4.21851,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "15968",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 27.96,
+          "transit_depth_ppm": 23670.0
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 3.904,
+          "epoch_bkjd": 137.655,
+          "original_label": "PC",
+          "period_days": 8.52999,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "15969",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 41.4,
+          "transit_depth_ppm": 20050.0
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          20050.0,
+          23670.0
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          3.606,
+          3.904
+        ],
+        "epochs_bkjd": [
+          133.507,
+          137.655
+        ],
+        "periods_days": [
+          4.21851,
+          8.52999
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "10394802",
+      "original_labels": [
+        "NTP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 0,
+          "duration_hours": 4.524,
+          "epoch_bkjd": 259.923,
+          "original_label": "NTP",
+          "period_days": 459.459,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "16126",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 295.1,
+          "transit_depth_ppm": 775.4
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 5.121,
+          "epoch_bkjd": 229.761,
+          "original_label": "PC",
+          "period_days": 178.267,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "16183",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 140.9,
+          "transit_depth_ppm": 1616.0
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          775.4,
+          1616.0
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          4.524,
+          5.121
+        ],
+        "epochs_bkjd": [
+          229.761,
+          259.923
+        ],
+        "periods_days": [
+          178.267,
+          459.459
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "10587105",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 3,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 2.377,
+          "epoch_bkjd": 132.512,
+          "original_label": "PC",
+          "period_days": 1.98036,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "19174",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 5.087,
+          "transit_depth_ppm": 274.4
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 3.329,
+          "epoch_bkjd": 138.326,
+          "original_label": "PC",
+          "period_days": 12.8345,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "19175",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 9.731,
+          "transit_depth_ppm": 275.7
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 6.892,
+          "epoch_bkjd": 135.919,
+          "original_label": "AFP",
+          "period_days": 35.8658,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "19232",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "3",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 2,
+          "transit_depth_err_ppm": 12.74,
+          "transit_depth_ppm": 244.7
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          244.7,
+          274.4,
+          275.7
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          2.377,
+          3.329,
+          6.892
+        ],
+        "epochs_bkjd": [
+          132.512,
+          135.919,
+          138.326
+        ],
+        "periods_days": [
+          1.98036,
+          12.8345,
+          35.8658
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "10619192",
+      "original_labels": [
+        "AFP",
+        "NTP",
+        "PC"
+      ],
+      "tce_row_count": 3,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 2.243,
+          "epoch_bkjd": 132.797,
+          "original_label": "PC",
+          "period_days": 1.4857,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "18690",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 13.3,
+          "transit_depth_ppm": 20730.0
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 6.257,
+          "epoch_bkjd": 290.551,
+          "original_label": "NTP",
+          "period_days": 470.565,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "18691",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 203.2,
+          "transit_depth_ppm": 628.7
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 2.116,
+          "epoch_bkjd": 132.046,
+          "original_label": "AFP",
+          "period_days": 1.48574,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "18692",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "3",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 2,
+          "transit_depth_err_ppm": 8.105,
+          "transit_depth_ppm": 78.48
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          78.48,
+          628.7,
+          20730.0
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          2.116,
+          2.243,
+          6.257
+        ],
+        "epochs_bkjd": [
+          132.046,
+          132.797,
+          290.551
+        ],
+        "periods_days": [
+          1.4857,
+          1.48574,
+          470.565
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "10743597",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 3,
+      "tces": [
+        {
+          "binary_label": 0,
+          "duration_hours": 2.825,
+          "epoch_bkjd": 131.703,
+          "original_label": "AFP",
+          "period_days": 4.08032,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "18338",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 25.85,
+          "transit_depth_ppm": 948.7
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 1.373,
+          "epoch_bkjd": 132.024,
+          "original_label": "AFP",
+          "period_days": 0.81702,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "18339",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "3",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 20.63,
+          "transit_depth_ppm": 360.1
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 5.615,
+          "epoch_bkjd": 143.026,
+          "original_label": "PC",
+          "period_days": 16.1577,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "19256",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 2,
+          "transit_depth_err_ppm": 54.14,
+          "transit_depth_ppm": 2292.0
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          360.1,
+          948.7,
+          2292.0
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          1.373,
+          2.825,
+          5.615
+        ],
+        "epochs_bkjd": [
+          131.703,
+          132.024,
+          143.026
+        ],
+        "periods_days": [
+          0.81702,
+          4.08032,
+          16.1577
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "11013201",
+      "original_labels": [
+        "NTP",
+        "PC"
+      ],
+      "tce_row_count": 3,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 4.364,
+          "epoch_bkjd": 143.469,
+          "original_label": "PC",
+          "period_days": 13.119,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "18550",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 1.985,
+          "transit_depth_ppm": 359.8
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 4.5,
+          "epoch_bkjd": 139.142,
+          "original_label": "PC",
+          "period_days": 7.82189,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "18551",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 1.459,
+          "transit_depth_ppm": 32.85
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 2.309,
+          "epoch_bkjd": 132.004,
+          "original_label": "NTP",
+          "period_days": 0.677313,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "18552",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "3",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 2,
+          "transit_depth_err_ppm": 0.5694,
+          "transit_depth_ppm": 5.487
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          5.487,
+          32.85,
+          359.8
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          2.309,
+          4.364,
+          4.5
+        ],
+        "epochs_bkjd": [
+          132.004,
+          139.142,
+          143.469
+        ],
+        "periods_days": [
+          0.677313,
+          7.82189,
+          13.119
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "11069176",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 0,
+          "duration_hours": 4.448,
+          "epoch_bkjd": 143.404,
+          "original_label": "AFP",
+          "period_days": 15.379,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "18190",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 8.564,
+          "transit_depth_ppm": 174.2
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 3.799,
+          "epoch_bkjd": 149.276,
+          "original_label": "PC",
+          "period_days": 21.1286,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "18191",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 10.94,
+          "transit_depth_ppm": 193.5
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          174.2,
+          193.5
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          3.799,
+          4.448
+        ],
+        "epochs_bkjd": [
+          143.404,
+          149.276
+        ],
+        "periods_days": [
+          15.379,
+          21.1286
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "11290515",
+      "original_labels": [
+        "NTP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 3.52,
+          "epoch_bkjd": 134.111,
+          "original_label": "PC",
+          "period_days": 5.8943,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "17858",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 3.009,
+          "transit_depth_ppm": 30.74
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 2.701,
+          "epoch_bkjd": 141.284,
+          "original_label": "NTP",
+          "period_days": 12.2671,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "17859",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 4.994,
+          "transit_depth_ppm": 36.29
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          30.74,
+          36.29
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          2.701,
+          3.52
+        ],
+        "epochs_bkjd": [
+          134.111,
+          141.284
+        ],
+        "periods_days": [
+          5.8943,
+          12.2671
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "11968463",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 6,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 4.694,
+          "epoch_bkjd": 132.647,
+          "original_label": "PC",
+          "period_days": 10.0439,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "20006",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 18.69,
+          "transit_depth_ppm": 443.5
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 6.039,
+          "epoch_bkjd": 144.469,
+          "original_label": "PC",
+          "period_days": 15.1623,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "20007",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 21.78,
+          "transit_depth_ppm": 430.8
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 1.103,
+          "epoch_bkjd": 132.026,
+          "original_label": "AFP",
+          "period_days": 0.646743,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "20065",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "3",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 2,
+          "transit_depth_err_ppm": 14.46,
+          "transit_depth_ppm": 134.9
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 7.206,
+          "epoch_bkjd": 163.109,
+          "original_label": "PC",
+          "period_days": 56.4162,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "20066",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "4",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 3,
+          "transit_depth_err_ppm": 44.05,
+          "transit_depth_ppm": 437.2
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 5.653,
+          "epoch_bkjd": 154.945,
+          "original_label": "PC",
+          "period_days": 27.9036,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "20067",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "5",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 4,
+          "transit_depth_err_ppm": 33.05,
+          "transit_depth_ppm": 307.8
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 2.565,
+          "epoch_bkjd": 136.146,
+          "original_label": "PC",
+          "period_days": 6.06361,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "20125",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "6",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 5,
+          "transit_depth_err_ppm": 23.8,
+          "transit_depth_ppm": 161.5
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          134.9,
+          161.5,
+          307.8,
+          430.8,
+          437.2,
+          443.5
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          1.103,
+          2.565,
+          4.694,
+          5.653,
+          6.039,
+          7.206
+        ],
+        "epochs_bkjd": [
+          132.026,
+          132.647,
+          136.146,
+          144.469,
+          154.945,
+          163.109
+        ],
+        "periods_days": [
+          0.646743,
+          6.06361,
+          10.0439,
+          15.1623,
+          27.9036,
+          56.4162
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "12885212",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 0,
+          "duration_hours": 2.426,
+          "epoch_bkjd": 133.325,
+          "original_label": "AFP",
+          "period_days": 2.05747,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "19339",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 18.51,
+          "transit_depth_ppm": 322.9
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 3.851,
+          "epoch_bkjd": 226.913,
+          "original_label": "PC",
+          "period_days": 95.9071,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "19340",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 113.8,
+          "transit_depth_ppm": 928.2
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          322.9,
+          928.2
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          2.426,
+          3.851
+        ],
+        "epochs_bkjd": [
+          133.325,
+          226.913
+        ],
+        "periods_days": [
+          2.05747,
+          95.9071
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "2019477",
+      "original_labels": [
+        "NTP",
+        "PC"
+      ],
+      "tce_row_count": 3,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 10.76,
+          "epoch_bkjd": 131.912,
+          "original_label": "PC",
+          "period_days": 27.2481,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "34",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 8.976,
+          "transit_depth_ppm": 82.34
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 14.5,
+          "epoch_bkjd": 149.246,
+          "original_label": "PC",
+          "period_days": 20.5715,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "133",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 6.994,
+          "transit_depth_ppm": 69.77
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 9.04,
+          "epoch_bkjd": 134.327,
+          "original_label": "NTP",
+          "period_days": 3.02213,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "135",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "4",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 2,
+          "transit_depth_err_ppm": 3.078,
+          "transit_depth_ppm": 23.67
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          23.67,
+          69.77,
+          82.34
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          9.04,
+          10.76,
+          14.5
+        ],
+        "epochs_bkjd": [
+          131.912,
+          134.327,
+          149.246
+        ],
+        "periods_days": [
+          3.02213,
+          20.5715,
+          27.2481
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "2446113",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 0,
+          "duration_hours": 2.71,
+          "epoch_bkjd": 137.414,
+          "original_label": "AFP",
+          "period_days": 6.71724,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "495",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 8.57,
+          "transit_depth_ppm": 376.3
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 3.625,
+          "epoch_bkjd": 152.161,
+          "original_label": "PC",
+          "period_days": 23.1377,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "496",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 13.36,
+          "transit_depth_ppm": 168.2
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          168.2,
+          376.3
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          2.71,
+          3.625
+        ],
+        "epochs_bkjd": [
+          137.414,
+          152.161
+        ],
+        "periods_days": [
+          6.71724,
+          23.1377
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "2692377",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 3,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 1.717,
+          "epoch_bkjd": 132.003,
+          "original_label": "PC",
+          "period_days": 1.54167,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "754",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 4.326,
+          "transit_depth_ppm": 189.0
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 3.357,
+          "epoch_bkjd": 131.866,
+          "original_label": "AFP",
+          "period_days": 1.54154,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "803",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 3.172,
+          "transit_depth_ppm": 22.83
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 4.232,
+          "epoch_bkjd": 132.282,
+          "original_label": "AFP",
+          "period_days": 1.54124,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "804",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "3",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 2,
+          "transit_depth_err_ppm": 3.342,
+          "transit_depth_ppm": 28.13
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          22.83,
+          28.13,
+          189.0
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          1.717,
+          3.357,
+          4.232
+        ],
+        "epochs_bkjd": [
+          131.866,
+          132.003,
+          132.282
+        ],
+        "periods_days": [
+          1.54124,
+          1.54154,
+          1.54167
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "3632418",
+      "original_labels": [
+        "NTP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 3.491,
+          "epoch_bkjd": 132.69,
+          "original_label": "PC",
+          "period_days": 2.78582,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "1252",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 1.346,
+          "transit_depth_ppm": 68.85
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 13.37,
+          "epoch_bkjd": 205.815,
+          "original_label": "NTP",
+          "period_days": 627.287,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "1253",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 20.39,
+          "transit_depth_ppm": 58.92
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          58.92,
+          68.85
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          3.491,
+          13.37
+        ],
+        "epochs_bkjd": [
+          132.69,
+          205.815
+        ],
+        "periods_days": [
+          2.78582,
+          627.287
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "3839488",
+      "original_labels": [
+        "NTP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 4.192,
+          "epoch_bkjd": 134.369,
+          "original_label": "PC",
+          "period_days": 11.1312,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "3652",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 6.864,
+          "transit_depth_ppm": 214.3
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 6.438,
+          "epoch_bkjd": 132.074,
+          "original_label": "NTP",
+          "period_days": 0.94671,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "3710",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 1.866,
+          "transit_depth_ppm": 23.56
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          23.56,
+          214.3
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          4.192,
+          6.438
+        ],
+        "epochs_bkjd": [
+          132.074,
+          134.369
+        ],
+        "periods_days": [
+          0.94671,
+          11.1312
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "4253860",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 3,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 8.737,
+          "epoch_bkjd": 166.616,
+          "original_label": "PC",
+          "period_days": 155.046,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "3210",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 78.18,
+          "transit_depth_ppm": 1659.0
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 1.725,
+          "epoch_bkjd": 131.999,
+          "original_label": "AFP",
+          "period_days": 0.525603,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "3270",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 2.86,
+          "transit_depth_ppm": 19.72
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 2.0,
+          "epoch_bkjd": 131.713,
+          "original_label": "AFP",
+          "period_days": 0.525618,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "3271",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "3",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 2,
+          "transit_depth_err_ppm": 0.0,
+          "transit_depth_ppm": 167.0
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          19.72,
+          167.0,
+          1659.0
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          1.725,
+          2.0,
+          8.737
+        ],
+        "epochs_bkjd": [
+          131.713,
+          131.999,
+          166.616
+        ],
+        "periods_days": [
+          0.525603,
+          0.525618,
+          155.046
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "4275721",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 2.449,
+          "epoch_bkjd": 134.812,
+          "original_label": "PC",
+          "period_days": 8.18185,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "3333",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 12.12,
+          "transit_depth_ppm": 294.4
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 2.724,
+          "epoch_bkjd": 134.072,
+          "original_label": "AFP",
+          "period_days": 3.77359,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "3334",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 8.422,
+          "transit_depth_ppm": 179.2
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          179.2,
+          294.4
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          2.449,
+          2.724
+        ],
+        "epochs_bkjd": [
+          134.072,
+          134.812
+        ],
+        "periods_days": [
+          3.77359,
+          8.18185
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "4349442",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 3,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 2.065,
+          "epoch_bkjd": 133.961,
+          "original_label": "PC",
+          "period_days": 4.53929,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "3032",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 9.175,
+          "transit_depth_ppm": 868.0
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 2.628,
+          "epoch_bkjd": 140.363,
+          "original_label": "AFP",
+          "period_days": 12.7204,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "3033",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 12.78,
+          "transit_depth_ppm": 249.9
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 3.048,
+          "epoch_bkjd": 134.281,
+          "original_label": "AFP",
+          "period_days": 6.23847,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "3034",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "3",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 2,
+          "transit_depth_err_ppm": 9.455,
+          "transit_depth_ppm": 103.0
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          103.0,
+          249.9,
+          868.0
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          2.065,
+          2.628,
+          3.048
+        ],
+        "epochs_bkjd": [
+          133.961,
+          134.281,
+          140.363
+        ],
+        "periods_days": [
+          4.53929,
+          6.23847,
+          12.7204
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "4472818",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 0,
+          "duration_hours": 7.081,
+          "epoch_bkjd": 182.667,
+          "original_label": "AFP",
+          "period_days": 70.9674,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "2493",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 21.51,
+          "transit_depth_ppm": 794.5
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 1.93,
+          "epoch_bkjd": 132.597,
+          "original_label": "PC",
+          "period_days": 15.3574,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "2494",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 9.206,
+          "transit_depth_ppm": 111.6
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          111.6,
+          794.5
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          1.93,
+          7.081
+        ],
+        "epochs_bkjd": [
+          132.597,
+          182.667
+        ],
+        "periods_days": [
+          15.3574,
+          70.9674
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "4570949",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 4,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 1.391,
+          "epoch_bkjd": 132.003,
+          "original_label": "PC",
+          "period_days": 1.54493,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "2264",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 8.764,
+          "transit_depth_ppm": 5682.0
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 1.044,
+          "epoch_bkjd": 132.78,
+          "original_label": "AFP",
+          "period_days": 1.54492,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "2319",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 5.9,
+          "transit_depth_ppm": 80.38
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 3.3,
+          "epoch_bkjd": 131.815,
+          "original_label": "AFP",
+          "period_days": 1.54496,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "2320",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "3",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 2,
+          "transit_depth_err_ppm": 3.388,
+          "transit_depth_ppm": 36.97
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 5.726,
+          "epoch_bkjd": 132.14,
+          "original_label": "AFP",
+          "period_days": 1.54498,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "2321",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "4",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 3,
+          "transit_depth_err_ppm": 3.119,
+          "transit_depth_ppm": 49.7
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          36.97,
+          49.7,
+          80.38,
+          5682.0
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          1.044,
+          1.391,
+          3.3,
+          5.726
+        ],
+        "epochs_bkjd": [
+          131.815,
+          132.003,
+          132.14,
+          132.78
+        ],
+        "periods_days": [
+          1.54492,
+          1.54493,
+          1.54496,
+          1.54498
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "4945764",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 3,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 7.833,
+          "epoch_bkjd": 148.395,
+          "original_label": "PC",
+          "period_days": 19.8751,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "5523",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 9.375,
+          "transit_depth_ppm": 109.6
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 1.543,
+          "epoch_bkjd": 132.276,
+          "original_label": "AFP",
+          "period_days": 0.795978,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "5525",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "3",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 4.182,
+          "transit_depth_ppm": 22.48
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 3.0,
+          "epoch_bkjd": 131.845,
+          "original_label": "AFP",
+          "period_days": 0.796051,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "5526",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "4",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 2,
+          "transit_depth_err_ppm": 0.0,
+          "transit_depth_ppm": 307.4
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          22.48,
+          109.6,
+          307.4
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          1.543,
+          3.0,
+          7.833
+        ],
+        "epochs_bkjd": [
+          131.845,
+          132.276,
+          148.395
+        ],
+        "periods_days": [
+          0.795978,
+          0.796051,
+          19.8751
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "5020319",
+      "original_labels": [
+        "NTP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 3.364,
+          "epoch_bkjd": 137.961,
+          "original_label": "PC",
+          "period_days": 16.7199,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "4750",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 9.906,
+          "transit_depth_ppm": 540.1
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 4.328,
+          "epoch_bkjd": 260.268,
+          "original_label": "NTP",
+          "period_days": 459.287,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "4751",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 73.38,
+          "transit_depth_ppm": 680.5
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          540.1,
+          680.5
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          3.364,
+          4.328
+        ],
+        "epochs_bkjd": [
+          137.961,
+          260.268
+        ],
+        "periods_days": [
+          16.7199,
+          459.287
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "5202905",
+      "original_labels": [
+        "NTP",
+        "PC"
+      ],
+      "tce_row_count": 4,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 6.974,
+          "epoch_bkjd": 144.478,
+          "original_label": "PC",
+          "period_days": 22.8243,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "4897",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 7.651,
+          "transit_depth_ppm": 285.9
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 5.909,
+          "epoch_bkjd": 143.579,
+          "original_label": "PC",
+          "period_days": 14.8446,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "4898",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 6.752,
+          "transit_depth_ppm": 165.3
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 2.35,
+          "epoch_bkjd": 131.736,
+          "original_label": "NTP",
+          "period_days": 0.565723,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "4955",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "3",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 2,
+          "transit_depth_err_ppm": 2.582,
+          "transit_depth_ppm": 13.64
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 3.424,
+          "epoch_bkjd": 132.11,
+          "original_label": "NTP",
+          "period_days": 0.768916,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "4956",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "4",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 3,
+          "transit_depth_err_ppm": 4.003,
+          "transit_depth_ppm": 27.65
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          13.64,
+          27.65,
+          165.3,
+          285.9
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          2.35,
+          3.424,
+          5.909,
+          6.974
+        ],
+        "epochs_bkjd": [
+          131.736,
+          132.11,
+          143.579,
+          144.478
+        ],
+        "periods_days": [
+          0.565723,
+          0.768916,
+          14.8446,
+          22.8243
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "5308663",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 0,
+          "duration_hours": 1.258,
+          "epoch_bkjd": 131.991,
+          "original_label": "AFP",
+          "period_days": 0.784507,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "4918",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 22.95,
+          "transit_depth_ppm": 355.2
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 4.979,
+          "epoch_bkjd": 150.762,
+          "original_label": "PC",
+          "period_days": 20.0681,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "4919",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 46.7,
+          "transit_depth_ppm": 464.5
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          355.2,
+          464.5
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          1.258,
+          4.979
+        ],
+        "epochs_bkjd": [
+          131.991,
+          150.762
+        ],
+        "periods_days": [
+          0.784507,
+          20.0681
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "5385410",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 3,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 2.354,
+          "epoch_bkjd": 139.375,
+          "original_label": "PC",
+          "period_days": 11.4959,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "4559",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 9.599,
+          "transit_depth_ppm": 117.3
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 17.86,
+          "epoch_bkjd": 141.495,
+          "original_label": "AFP",
+          "period_days": 12.4261,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "4620",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 4.388,
+          "transit_depth_ppm": 65.65
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 19.54,
+          "epoch_bkjd": 134.047,
+          "original_label": "AFP",
+          "period_days": 12.4249,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "4621",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "3",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 2,
+          "transit_depth_err_ppm": 4.255,
+          "transit_depth_ppm": 54.57
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          54.57,
+          65.65,
+          117.3
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          2.354,
+          17.86,
+          19.54
+        ],
+        "epochs_bkjd": [
+          134.047,
+          139.375,
+          141.495
+        ],
+        "periods_days": [
+          11.4959,
+          12.4249,
+          12.4261
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "5443837",
+      "original_labels": [
+        "NTP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 2.505,
+          "epoch_bkjd": 133.959,
+          "original_label": "PC",
+          "period_days": 3.6585,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "3843",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 14.59,
+          "transit_depth_ppm": 4295.0
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 4.087,
+          "epoch_bkjd": 260.194,
+          "original_label": "NTP",
+          "period_days": 459.329,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "3844",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 330.7,
+          "transit_depth_ppm": 4304.0
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          4295.0,
+          4304.0
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          2.505,
+          4.087
+        ],
+        "epochs_bkjd": [
+          133.959,
+          260.194
+        ],
+        "periods_days": [
+          3.6585,
+          459.329
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "5642620",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 3,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 4.513,
+          "epoch_bkjd": 165.567,
+          "original_label": "PC",
+          "period_days": 75.8577,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "4127",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 92.98,
+          "transit_depth_ppm": 1167.0
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 1.028,
+          "epoch_bkjd": 132.065,
+          "original_label": "AFP",
+          "period_days": 0.986791,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "4128",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 26.34,
+          "transit_depth_ppm": 242.4
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 1.228,
+          "epoch_bkjd": 131.581,
+          "original_label": "AFP",
+          "period_days": 0.986787,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "4129",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "3",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 2,
+          "transit_depth_err_ppm": 23.85,
+          "transit_depth_ppm": 290.2
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          242.4,
+          290.2,
+          1167.0
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          1.028,
+          1.228,
+          4.513
+        ],
+        "epochs_bkjd": [
+          131.581,
+          132.065,
+          165.567
+        ],
+        "periods_days": [
+          0.986787,
+          0.986791,
+          75.8577
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "5780885",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 5.201,
+          "epoch_bkjd": 134.277,
+          "original_label": "PC",
+          "period_days": 4.88549,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "6815",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 3.584,
+          "transit_depth_ppm": 7493.0
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 4.691,
+          "epoch_bkjd": 131.836,
+          "original_label": "AFP",
+          "period_days": 4.88546,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "6816",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 3.295,
+          "transit_depth_ppm": 43.76
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          43.76,
+          7493.0
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          4.691,
+          5.201
+        ],
+        "epochs_bkjd": [
+          131.836,
+          134.277
+        ],
+        "periods_days": [
+          4.88546,
+          4.88549
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "5952366",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 0,
+          "duration_hours": 1.164,
+          "epoch_bkjd": 132.201,
+          "original_label": "AFP",
+          "period_days": 0.90567,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "6718",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 50.94,
+          "transit_depth_ppm": 1162.0
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 52.52,
+          "epoch_bkjd": 144.061,
+          "original_label": "PC",
+          "period_days": 22.7359,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "6719",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 140.0,
+          "transit_depth_ppm": 5769.0
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          1162.0,
+          5769.0
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          1.164,
+          52.52
+        ],
+        "epochs_bkjd": [
+          132.201,
+          144.061
+        ],
+        "periods_days": [
+          0.90567,
+          22.7359
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "6263593",
+      "original_labels": [
+        "NTP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 0,
+          "duration_hours": 4.036,
+          "epoch_bkjd": 260.167,
+          "original_label": "NTP",
+          "period_days": 459.329,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "5728",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 344.2,
+          "transit_depth_ppm": 1281.0
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 3.515,
+          "epoch_bkjd": 136.823,
+          "original_label": "PC",
+          "period_days": 22.4766,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "6587",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 43.06,
+          "transit_depth_ppm": 485.5
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          485.5,
+          1281.0
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          3.515,
+          4.036
+        ],
+        "epochs_bkjd": [
+          136.823,
+          260.167
+        ],
+        "periods_days": [
+          22.4766,
+          459.329
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "6525946",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 4,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 3.976,
+          "epoch_bkjd": 136.104,
+          "original_label": "PC",
+          "period_days": 6.78342,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "8773",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 17.54,
+          "transit_depth_ppm": 515.4
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 2.458,
+          "epoch_bkjd": 133.985,
+          "original_label": "PC",
+          "period_days": 2.50812,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "8774",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 13.62,
+          "transit_depth_ppm": 207.7
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 1.285,
+          "epoch_bkjd": 132.296,
+          "original_label": "AFP",
+          "period_days": 0.992117,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "8775",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "3",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 2,
+          "transit_depth_err_ppm": 14.72,
+          "transit_depth_ppm": 123.6
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 1.599,
+          "epoch_bkjd": 131.791,
+          "original_label": "AFP",
+          "period_days": 0.99213,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "8834",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "4",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 3,
+          "transit_depth_err_ppm": 13.17,
+          "transit_depth_ppm": 110.2
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          110.2,
+          123.6,
+          207.7,
+          515.4
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          1.285,
+          1.599,
+          2.458,
+          3.976
+        ],
+        "epochs_bkjd": [
+          131.791,
+          132.296,
+          133.985,
+          136.104
+        ],
+        "periods_days": [
+          0.992117,
+          0.99213,
+          2.50812,
+          6.78342
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "6587796",
+      "original_labels": [
+        "NTP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 5.156,
+          "epoch_bkjd": 159.137,
+          "original_label": "PC",
+          "period_days": 33.4203,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "8781",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 11.73,
+          "transit_depth_ppm": 385.2
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 5.037,
+          "epoch_bkjd": 260.224,
+          "original_label": "NTP",
+          "period_days": 459.321,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "8782",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 68.85,
+          "transit_depth_ppm": 545.8
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          385.2,
+          545.8
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          5.037,
+          5.156
+        ],
+        "epochs_bkjd": [
+          159.137,
+          260.224
+        ],
+        "periods_days": [
+          33.4203,
+          459.321
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "6929841",
+      "original_labels": [
+        "NTP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 1.538,
+          "epoch_bkjd": 134.304,
+          "original_label": "PC",
+          "period_days": 3.51573,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "9377",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 18.9,
+          "transit_depth_ppm": 223.3
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 5.079,
+          "epoch_bkjd": 260.189,
+          "original_label": "NTP",
+          "period_days": 459.327,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "9378",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 469.0,
+          "transit_depth_ppm": 1534.0
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          223.3,
+          1534.0
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          1.538,
+          5.079
+        ],
+        "epochs_bkjd": [
+          134.304,
+          260.189
+        ],
+        "periods_days": [
+          3.51573,
+          459.327
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "7032421",
+      "original_labels": [
+        "NTP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 1.18,
+          "epoch_bkjd": 133.006,
+          "original_label": "PC",
+          "period_days": 20.5584,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "8480",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 31.74,
+          "transit_depth_ppm": 613.5
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 2.212,
+          "epoch_bkjd": 131.789,
+          "original_label": "NTP",
+          "period_days": 0.566806,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "8541",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 6.439,
+          "transit_depth_ppm": 37.09
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          37.09,
+          613.5
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          1.18,
+          2.212
+        ],
+        "epochs_bkjd": [
+          131.789,
+          133.006
+        ],
+        "periods_days": [
+          0.566806,
+          20.5584
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "7115785",
+      "original_labels": [
+        "NTP",
+        "PC"
+      ],
+      "tce_row_count": 3,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 5.778,
+          "epoch_bkjd": 153.845,
+          "original_label": "PC",
+          "period_days": 41.7495,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "7747",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 15.99,
+          "transit_depth_ppm": 1059.0
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 3.252,
+          "epoch_bkjd": 140.638,
+          "original_label": "PC",
+          "period_days": 16.0879,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "7748",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 12.06,
+          "transit_depth_ppm": 595.8
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 2.216,
+          "epoch_bkjd": 131.788,
+          "original_label": "NTP",
+          "period_days": 0.566809,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "7749",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "3",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 2,
+          "transit_depth_err_ppm": 3.516,
+          "transit_depth_ppm": 39.48
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          39.48,
+          595.8,
+          1059.0
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          2.216,
+          3.252,
+          5.778
+        ],
+        "epochs_bkjd": [
+          131.788,
+          140.638,
+          153.845
+        ],
+        "periods_days": [
+          0.566809,
+          16.0879,
+          41.7495
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "7215678",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 3,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 0.97,
+          "epoch_bkjd": 132.646,
+          "original_label": "PC",
+          "period_days": 1.15124,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "8386",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 9.117,
+          "transit_depth_ppm": 244.9
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 14.66,
+          "epoch_bkjd": 135.827,
+          "original_label": "AFP",
+          "period_days": 4.59948,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "8387",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 7.881,
+          "transit_depth_ppm": 65.71
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 14.33,
+          "epoch_bkjd": 133.534,
+          "original_label": "AFP",
+          "period_days": 4.5998,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "8388",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "3",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 2,
+          "transit_depth_err_ppm": 7.177,
+          "transit_depth_ppm": 63.02
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          63.02,
+          65.71,
+          244.9
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          0.97,
+          14.33,
+          14.66
+        ],
+        "epochs_bkjd": [
+          132.646,
+          133.534,
+          135.827
+        ],
+        "periods_days": [
+          1.15124,
+          4.59948,
+          4.5998
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "7287683",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 3,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 8.175,
+          "epoch_bkjd": 168.789,
+          "original_label": "PC",
+          "period_days": 69.8344,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "8091",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 8.291,
+          "transit_depth_ppm": 240.8
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 2.762,
+          "epoch_bkjd": 132.142,
+          "original_label": "AFP",
+          "period_days": 2.11792,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "8092",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 1.372,
+          "transit_depth_ppm": 12.55
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 5.422,
+          "epoch_bkjd": 133.202,
+          "original_label": "AFP",
+          "period_days": 2.11799,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "8093",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "3",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 2,
+          "transit_depth_err_ppm": 1.331,
+          "transit_depth_ppm": 11.75
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          11.75,
+          12.55,
+          240.8
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          2.762,
+          5.422,
+          8.175
+        ],
+        "epochs_bkjd": [
+          132.142,
+          133.202,
+          168.789
+        ],
+        "periods_days": [
+          2.11792,
+          2.11799,
+          69.8344
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "7303287",
+      "original_labels": [
+        "NTP",
+        "PC"
+      ],
+      "tce_row_count": 3,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 8.95,
+          "epoch_bkjd": 236.661,
+          "original_label": "PC",
+          "period_days": 125.865,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "11205",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 56.36,
+          "transit_depth_ppm": 12660.0
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 3.305,
+          "epoch_bkjd": 132.687,
+          "original_label": "PC",
+          "period_days": 34.5439,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "11206",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 21.04,
+          "transit_depth_ppm": 412.1
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 2.367,
+          "epoch_bkjd": 260.305,
+          "original_label": "NTP",
+          "period_days": 459.269,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "11207",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "3",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 2,
+          "transit_depth_err_ppm": 181.4,
+          "transit_depth_ppm": 1143.0
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          412.1,
+          1143.0,
+          12660.0
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          2.367,
+          3.305,
+          8.95
+        ],
+        "epochs_bkjd": [
+          132.687,
+          236.661,
+          260.305
+        ],
+        "periods_days": [
+          34.5439,
+          125.865,
+          459.269
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "7447200",
+      "original_labels": [
+        "NTP",
+        "PC"
+      ],
+      "tce_row_count": 3,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 2.936,
+          "epoch_bkjd": 131.721,
+          "original_label": "PC",
+          "period_days": 7.97252,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "10852",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 10.64,
+          "transit_depth_ppm": 3267.0
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 1.701,
+          "epoch_bkjd": 131.64,
+          "original_label": "PC",
+          "period_days": 2.45324,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "10910",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 8.153,
+          "transit_depth_ppm": 1744.0
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 1.857,
+          "epoch_bkjd": 260.293,
+          "original_label": "NTP",
+          "period_days": 459.269,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "10911",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "3",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 2,
+          "transit_depth_err_ppm": 119.0,
+          "transit_depth_ppm": 728.6
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          728.6,
+          1744.0,
+          3267.0
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          1.701,
+          1.857,
+          2.936
+        ],
+        "epochs_bkjd": [
+          131.64,
+          131.721,
+          260.293
+        ],
+        "periods_days": [
+          2.45324,
+          7.97252,
+          459.269
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "7877496",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 2.029,
+          "epoch_bkjd": 133.022,
+          "original_label": "PC",
+          "period_days": 1.72086,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "10058",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 8.383,
+          "transit_depth_ppm": 10220.0
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 2.032,
+          "epoch_bkjd": 132.169,
+          "original_label": "AFP",
+          "period_days": 1.72084,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "10114",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 6.54,
+          "transit_depth_ppm": 49.41
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          49.41,
+          10220.0
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          2.029,
+          2.032
+        ],
+        "epochs_bkjd": [
+          132.169,
+          133.022
+        ],
+        "periods_days": [
+          1.72084,
+          1.72086
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "8056665",
+      "original_labels": [
+        "NTP",
+        "PC"
+      ],
+      "tce_row_count": 3,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 10.44,
+          "epoch_bkjd": 150.572,
+          "original_label": "PC",
+          "period_days": 84.6877,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "9604",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 5.294,
+          "transit_depth_ppm": 354.4
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 7.779,
+          "epoch_bkjd": 289.861,
+          "original_label": "PC",
+          "period_days": 207.587,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "9663",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 11.04,
+          "transit_depth_ppm": 490.5
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 2.516,
+          "epoch_bkjd": 131.984,
+          "original_label": "NTP",
+          "period_days": 0.960842,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "9664",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "3",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 2,
+          "transit_depth_err_ppm": 1.391,
+          "transit_depth_ppm": 12.04
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          12.04,
+          354.4,
+          490.5
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          2.516,
+          7.779,
+          10.44
+        ],
+        "epochs_bkjd": [
+          131.984,
+          150.572,
+          289.861
+        ],
+        "periods_days": [
+          0.960842,
+          84.6877,
+          207.587
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "8259713",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 3,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 6.907,
+          "epoch_bkjd": 134.542,
+          "original_label": "PC",
+          "period_days": 27.8798,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "13232",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 12.7,
+          "transit_depth_ppm": 187.3
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 4.324,
+          "epoch_bkjd": 134.701,
+          "original_label": "AFP",
+          "period_days": 3.55195,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "13233",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 5.268,
+          "transit_depth_ppm": 45.78
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 5.999,
+          "epoch_bkjd": 133.949,
+          "original_label": "AFP",
+          "period_days": 3.54813,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "13294",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "4",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 2,
+          "transit_depth_err_ppm": 7.045,
+          "transit_depth_ppm": 55.31
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          45.78,
+          55.31,
+          187.3
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          4.324,
+          5.999,
+          6.907
+        ],
+        "epochs_bkjd": [
+          133.949,
+          134.542,
+          134.701
+        ],
+        "periods_days": [
+          3.54813,
+          3.55195,
+          27.8798
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "8266276",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 0,
+          "duration_hours": 1.806,
+          "epoch_bkjd": 131.99,
+          "original_label": "AFP",
+          "period_days": 0.837887,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "13179",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 34.44,
+          "transit_depth_ppm": 444.3
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 1.81,
+          "epoch_bkjd": 132.753,
+          "original_label": "PC",
+          "period_days": 2.59489,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "13180",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 59.77,
+          "transit_depth_ppm": 649.8
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          444.3,
+          649.8
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          1.806,
+          1.81
+        ],
+        "epochs_bkjd": [
+          131.99,
+          132.753
+        ],
+        "periods_days": [
+          0.837887,
+          2.59489
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "8331612",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 0,
+          "duration_hours": 3.804,
+          "epoch_bkjd": 134.313,
+          "original_label": "AFP",
+          "period_days": 13.8353,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "13014",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 56.97,
+          "transit_depth_ppm": 766.0
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 3.161,
+          "epoch_bkjd": 144.238,
+          "original_label": "PC",
+          "period_days": 51.3933,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "13070",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 131.7,
+          "transit_depth_ppm": 1074.0
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          766.0,
+          1074.0
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          3.161,
+          3.804
+        ],
+        "epochs_bkjd": [
+          134.313,
+          144.238
+        ],
+        "periods_days": [
+          13.8353,
+          51.3933
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "8379705",
+      "original_labels": [
+        "NTP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 2.794,
+          "epoch_bkjd": 138.569,
+          "original_label": "PC",
+          "period_days": 11.1298,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "12833",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 29.5,
+          "transit_depth_ppm": 416.4
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 7.585,
+          "epoch_bkjd": 260.491,
+          "original_label": "NTP",
+          "period_days": 459.161,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "12834",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 159.6,
+          "transit_depth_ppm": 509.7
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          416.4,
+          509.7
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          2.794,
+          7.585
+        ],
+        "epochs_bkjd": [
+          138.569,
+          260.491
+        ],
+        "periods_days": [
+          11.1298,
+          459.161
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "8552719",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 3,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 12.53,
+          "epoch_bkjd": 176.274,
+          "original_label": "PC",
+          "period_days": 88.4067,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "11885",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 13.46,
+          "transit_depth_ppm": 2147.0
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 5.376,
+          "epoch_bkjd": 133.067,
+          "original_label": "PC",
+          "period_days": 9.10966,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "11886",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 4.887,
+          "transit_depth_ppm": 166.3
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 5.543,
+          "epoch_bkjd": 132.485,
+          "original_label": "AFP",
+          "period_days": 1.54623,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "11942",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "3",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 2,
+          "transit_depth_err_ppm": 1.95,
+          "transit_depth_ppm": 36.11
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          36.11,
+          166.3,
+          2147.0
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          5.376,
+          5.543,
+          12.53
+        ],
+        "epochs_bkjd": [
+          132.485,
+          133.067,
+          176.274
+        ],
+        "periods_days": [
+          1.54623,
+          9.10966,
+          88.4067
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "8780959",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 4,
+      "tces": [
+        {
+          "binary_label": 0,
+          "duration_hours": 6.211,
+          "epoch_bkjd": 132.393,
+          "original_label": "AFP",
+          "period_days": 2.61728,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "12349",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 7630.0,
+          "transit_depth_ppm": 3509.0
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 2.694,
+          "epoch_bkjd": 133.759,
+          "original_label": "PC",
+          "period_days": 5.11176,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "12350",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 8.228,
+          "transit_depth_ppm": 229.5
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 4.554,
+          "epoch_bkjd": 132.726,
+          "original_label": "PC",
+          "period_days": 9.63107,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "12351",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "3",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 2,
+          "transit_depth_err_ppm": 11.35,
+          "transit_depth_ppm": 233.9
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 3.812,
+          "epoch_bkjd": 141.837,
+          "original_label": "PC",
+          "period_days": 18.5784,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "12352",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "4",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 3,
+          "transit_depth_err_ppm": 14.53,
+          "transit_depth_ppm": 166.7
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          166.7,
+          229.5,
+          233.9,
+          3509.0
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          2.694,
+          3.812,
+          4.554,
+          6.211
+        ],
+        "epochs_bkjd": [
+          132.393,
+          132.726,
+          133.759,
+          141.837
+        ],
+        "periods_days": [
+          2.61728,
+          5.11176,
+          9.63107,
+          18.5784
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "8804455",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 0,
+          "duration_hours": 1.413,
+          "epoch_bkjd": 133.786,
+          "original_label": "AFP",
+          "period_days": 2.39263,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "11867",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 5.96,
+          "transit_depth_ppm": 112.4
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 3.615,
+          "epoch_bkjd": 131.956,
+          "original_label": "PC",
+          "period_days": 7.59664,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "11868",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 6.587,
+          "transit_depth_ppm": 132.4
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          112.4,
+          132.4
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          1.413,
+          3.615
+        ],
+        "epochs_bkjd": [
+          131.956,
+          133.786
+        ],
+        "periods_days": [
+          2.39263,
+          7.59664
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "8894646",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 3.232,
+          "epoch_bkjd": 132.749,
+          "original_label": "PC",
+          "period_days": 3.5556,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "15354",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 4.735,
+          "transit_depth_ppm": 69.42
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 4.099,
+          "epoch_bkjd": 131.898,
+          "original_label": "AFP",
+          "period_days": 0.541987,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "15411",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 2.193,
+          "transit_depth_ppm": 16.72
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          16.72,
+          69.42
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          3.232,
+          4.099
+        ],
+        "epochs_bkjd": [
+          131.898,
+          132.749
+        ],
+        "periods_days": [
+          0.541987,
+          3.5556
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "9008220",
+      "original_labels": [
+        "NTP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 2.836,
+          "epoch_bkjd": 132.975,
+          "original_label": "PC",
+          "period_days": 9.39104,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "14574",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 22.43,
+          "transit_depth_ppm": 2920.0
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 14.45,
+          "epoch_bkjd": 179.467,
+          "original_label": "NTP",
+          "period_days": 499.505,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "14575",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 93.29,
+          "transit_depth_ppm": 488.8
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          488.8,
+          2920.0
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          2.836,
+          14.45
+        ],
+        "epochs_bkjd": [
+          132.975,
+          179.467
+        ],
+        "periods_days": [
+          9.39104,
+          499.505
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "9111849",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 3,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 5.361,
+          "epoch_bkjd": 191.257,
+          "original_label": "PC",
+          "period_days": 63.0729,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "15025",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 17.53,
+          "transit_depth_ppm": 635.0
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 2.412,
+          "epoch_bkjd": 132.396,
+          "original_label": "AFP",
+          "period_days": 1.00012,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "15027",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "3",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 4.618,
+          "transit_depth_ppm": 34.31
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 3.152,
+          "epoch_bkjd": 131.857,
+          "original_label": "AFP",
+          "period_days": 1.0002,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "15084",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "4",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 2,
+          "transit_depth_err_ppm": 3.9,
+          "transit_depth_ppm": 26.63
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          26.63,
+          34.31,
+          635.0
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          2.412,
+          3.152,
+          5.361
+        ],
+        "epochs_bkjd": [
+          131.857,
+          132.396,
+          191.257
+        ],
+        "periods_days": [
+          1.00012,
+          1.0002,
+          63.0729
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "9244508",
+      "original_labels": [
+        "NTP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 10.44,
+          "epoch_bkjd": 168.019,
+          "original_label": "PC",
+          "period_days": 40.5288,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "15282",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 16.82,
+          "transit_depth_ppm": 335.7
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 8.332,
+          "epoch_bkjd": 134.456,
+          "original_label": "NTP",
+          "period_days": 2.94774,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "15342",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 4.738,
+          "transit_depth_ppm": 41.24
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          41.24,
+          335.7
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          8.332,
+          10.44
+        ],
+        "epochs_bkjd": [
+          134.456,
+          168.019
+        ],
+        "periods_days": [
+          2.94774,
+          40.5288
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "9334893",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 3.275,
+          "epoch_bkjd": 141.757,
+          "original_label": "PC",
+          "period_days": 16.6673,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "13539",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 12.08,
+          "transit_depth_ppm": 171.7
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 3.947,
+          "epoch_bkjd": 150.683,
+          "original_label": "AFP",
+          "period_days": 31.8058,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "13595",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 16.4,
+          "transit_depth_ppm": 176.3
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          171.7,
+          176.3
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          3.275,
+          3.947
+        ],
+        "epochs_bkjd": [
+          141.757,
+          150.683
+        ],
+        "periods_days": [
+          16.6673,
+          31.8058
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "9533489",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 3,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 1.713,
+          "epoch_bkjd": 300.178,
+          "original_label": "PC",
+          "period_days": 197.145,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "14054",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 75.35,
+          "transit_depth_ppm": 4727.0
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 1.321,
+          "epoch_bkjd": 132.52,
+          "original_label": "AFP",
+          "period_days": 1.19075,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "14055",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 2.467,
+          "transit_depth_ppm": 17.17
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 3.658,
+          "epoch_bkjd": 132.329,
+          "original_label": "AFP",
+          "period_days": 1.19042,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "14056",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "3",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 2,
+          "transit_depth_err_ppm": 1.145,
+          "transit_depth_ppm": 7.276
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          7.276,
+          17.17,
+          4727.0
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          1.321,
+          1.713,
+          3.658
+        ],
+        "epochs_bkjd": [
+          132.329,
+          132.52,
+          300.178
+        ],
+        "periods_days": [
+          1.19042,
+          1.19075,
+          197.145
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "9718066",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 2.011,
+          "epoch_bkjd": 142.519,
+          "original_label": "PC",
+          "period_days": 16.0922,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "17133",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 6.99,
+          "transit_depth_ppm": 122.2
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 2.901,
+          "epoch_bkjd": 158.823,
+          "original_label": "AFP",
+          "period_days": 28.9059,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "17188",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 8.644,
+          "transit_depth_ppm": 91.24
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          91.24,
+          122.2
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          2.011,
+          2.901
+        ],
+        "epochs_bkjd": [
+          142.519,
+          158.823
+        ],
+        "periods_days": [
+          16.0922,
+          28.9059
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "9959492",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 0,
+          "duration_hours": 3.343,
+          "epoch_bkjd": 132.096,
+          "original_label": "AFP",
+          "period_days": 1.33251,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "17170",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 7.099,
+          "transit_depth_ppm": 72.78
+        },
+        {
+          "binary_label": 1,
+          "duration_hours": 2.129,
+          "epoch_bkjd": 134.847,
+          "original_label": "PC",
+          "period_days": 11.6821,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "17226",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 28.96,
+          "transit_depth_ppm": 238.3
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          72.78,
+          238.3
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          2.129,
+          3.343
+        ],
+        "epochs_bkjd": [
+          132.096,
+          134.847
+        ],
+        "periods_days": [
+          1.33251,
+          11.6821
+        ]
+      }
+    },
+    {
+      "binary_labels": [
+        0,
+        1
+      ],
+      "duplicate_analysis": {
+        "appears_to_contain_exact_duplicate_tces": false,
+        "distinct_hypotheses_by_period_epoch_duration": true,
+        "exact_duplicate_catalogue_signatures": 0,
+        "exact_duplicate_scientific_signatures": 0
+      },
+      "interpretation": "Binary label conflict is present across TCE rows. Available fields establish distinct row-level parameterizations/identifiers, but the reason for adjudication differences is not defined by the local export.",
+      "kepid": "9973109",
+      "original_labels": [
+        "AFP",
+        "PC"
+      ],
+      "tce_row_count": 2,
+      "tces": [
+        {
+          "binary_label": 1,
+          "duration_hours": 4.919,
+          "epoch_bkjd": 133.284,
+          "original_label": "PC",
+          "period_days": 27.4957,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "17293",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "1",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 0,
+          "transit_depth_err_ppm": 19.55,
+          "transit_depth_ppm": 494.3
+        },
+        {
+          "binary_label": 0,
+          "duration_hours": 6.413,
+          "epoch_bkjd": 131.887,
+          "original_label": "AFP",
+          "period_days": 16.0984,
+          "raw_catalogue_matches": [
+            {
+              "rowid": "17294",
+              "tce_delivname": "q1_q17_dr24_tce",
+              "tce_plnt_num": "2",
+              "tce_rogue_flag": ""
+            }
+          ],
+          "raw_match_count": 1,
+          "training_row_index": 1,
+          "transit_depth_err_ppm": 15.66,
+          "transit_depth_ppm": 167.4
+        }
+      ],
+      "variation": {
+        "depths_ppm": [
+          167.4,
+          494.3
+        ],
+        "different_depths": true,
+        "different_durations": true,
+        "different_epochs": true,
+        "different_periods": true,
+        "durations_hours": [
+          4.919,
+          6.413
+        ],
+        "epochs_bkjd": [
+          131.887,
+          133.284
+        ],
+        "periods_days": [
+          16.0984,
+          27.4957
+        ]
+      }
+    }
+  ],
+  "duplicate_analysis": {
+    "all_raw_catalogue_signatures": {
+      "duplicate_groups": 0,
+      "duplicate_rows_beyond_first": 0,
+      "max_group_size": 1
+    },
+    "all_raw_scientific_signatures": {
+      "duplicate_groups": 0,
+      "duplicate_rows_beyond_first": 0,
+      "max_group_size": 1
+    },
+    "all_training_scientific": {
+      "duplicate_groups": 0,
+      "duplicate_rows_beyond_first": 0,
+      "max_group_size": 1
+    },
+    "broader_category_mixed_kics": 323,
+    "catalogue_signature_fields": [
+      "kepid",
+      "tce_plnt_num",
+      "tce_delivname",
+      "tce_period",
+      "tce_time0bk",
+      "tce_duration",
+      "tce_depth",
+      "tce_depth_err",
+      "av_training_set"
+    ],
+    "conflicting_rows": 149,
+    "conflicting_subset_catalogue": {
+      "duplicate_groups": 0,
+      "duplicate_rows_beyond_first": 0,
+      "max_group_size": 1
+    },
+    "conflicting_subset_scientific": {
+      "duplicate_groups": 0,
+      "duplicate_rows_beyond_first": 0,
+      "max_group_size": 1
+    },
+    "interpretation": "No exact duplicate scientific signatures were found in the 58 binary-conflicting KICs if the reported duplicate group count is zero. Raw catalogue identifiers preserve source-row provenance.",
+    "scientific_signature_fields": [
+      "kepid",
+      "tce_period",
+      "tce_time0bk",
+      "tce_duration",
+      "tce_depth",
+      "tce_depth_err",
+      "av_training_set"
+    ]
+  },
+  "recommendation": {
+    "decision": "Retain every conflicting TCE row and original PC/AFP/NTP label. Do not exclude or resolve conflicts from this export alone.",
+    "next_evidence_needed": [
+      "NASA DR24 Autovetter training-set/label definitions and adjudication documentation",
+      "Review of conflicting TCEs using source DV reports/candidate dispositions",
+      "Stable TCE-level sample identity based on verified source identifiers"
+    ],
+    "reasons": [
+      "Conflicts occur among TCE rows with distinct fitted parameters and source identifiers.",
+      "The local export documents the label field but not adjudication rules for conflicting TCEs.",
+      "AFP/NTP category mixing is broader than binary conflict and should remain visible.",
+      "Raw catalogue provenance would be lost by collapsing rows."
+    ],
+    "status": "REQUIRE FURTHER SCIENTIFIC REVIEW"
+  }
+}

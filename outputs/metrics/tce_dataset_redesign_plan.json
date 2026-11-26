@@ -1,0 +1,196 @@
+{
+  "status": "planning_only",
+  "approval_required": true,
+  "source_reports": [
+    "outputs/metrics/tce_association_audit.md",
+    "outputs/metrics/conflicting_tce_label_investigation.md",
+    "outputs/metrics/nasa_dr24_tce_schema_research.md"
+  ],
+  "current_architecture": {
+    "raw_cache_identity": "kic_<kepid>.npz",
+    "current_generator": "src/features/lightcurve_dataset.py",
+    "current_selection_policy": "first TCE row per KIC",
+    "current_processed_identity": "one KIC-keyed NPZ per star",
+    "current_failure_granularity": "KIC",
+    "phase_views": {
+      "global_bins": 2001,
+      "local_bins": 201
+    }
+  },
+  "observed_scale": {
+    "training_tce_rows": 12572,
+    "training_unique_kics": 7892,
+    "training_tce_to_star_factor": 1.593,
+    "training_kics_with_binary_label_conflicts": 58,
+    "maximum_training_tces_per_kic": 8
+  },
+  "sample_identity": {
+    "format": "q1_q17_dr24_tce:<tce_delivname>:<kepid>:<tce_plnt_num>",
+    "rowid_role": "provenance_only",
+    "duplicate_policy": "reject before writing outputs",
+    "cross_version_claim": "none; identity is qualified by source delivery/table"
+  },
+  "metadata_schema": {
+    "identity_and_provenance": [
+      "sample_id",
+      "source_table",
+      "tce_delivname",
+      "rowid",
+      "kepid",
+      "tce_plnt_num",
+      "rowupdate",
+      "tce_datalink_dvs",
+      "tce_datalink_dvr",
+      "split",
+      "raw_cache_path",
+      "array_path",
+      "processing_status",
+      "failure_stage",
+      "failure_reason"
+    ],
+    "tce_parameters": [
+      "tce_period",
+      "tce_period_err",
+      "tce_time0bk",
+      "tce_time0bk_err",
+      "tce_time0",
+      "tce_time0_err",
+      "tce_duration",
+      "tce_duration_err",
+      "tce_depth",
+      "tce_depth_err",
+      "tce_num_transits",
+      "tce_quarters"
+    ],
+    "labels_and_audit": [
+      "original_label",
+      "binary_label",
+      "label_conflict_with_kic",
+      "kic_original_label_set",
+      "label_mapping_version",
+      "is_valid_tce"
+    ],
+    "excluded_from_model_arrays": [
+      "av_pred_class",
+      "av_pp_pc",
+      "av_pp_afp",
+      "av_pp_ntp",
+      "other_autovetter_prediction_fields"
+    ]
+  },
+  "processing_design": {
+    "samples_per_valid_tce": true,
+    "reuse_raw_curve_per_kic": true,
+    "clean_once_per_kic": true,
+    "fold_each_tce_independently": true,
+    "global_bins": 2001,
+    "local_bins": 201,
+    "failure_granularity": "TCE",
+    "partial_failure_allowed": true,
+    "empty_existing_outputs": "required; do not overwrite current KIC-level pilot",
+    "new_output_namespace": "data/processed/lightcurves_tce/"
+  },
+  "split_and_leakage_policy": {
+    "preserve_existing_split_assignments": true,
+    "repartition_tces": false,
+    "grouping_key": "kepid",
+    "require_zero_kic_overlap": true,
+    "preserve_original_labels": true,
+    "derive_binary_label_separately": true,
+    "resolve_conflicts": false,
+    "autovetter_predictions_as_features": false
+  },
+  "overrepresentation_policy": {
+    "generate_all_valid_tces": true,
+    "track_tce_count_for_kic": true,
+    "training_weights_or_caps": "defer to model training",
+    "report_sample_and_kic_distributions": true
+  },
+  "files_to_modify_after_approval": [
+    {
+      "path": "src/data/lightcurve_loader.py",
+      "changes": [
+        "read every valid TCE row",
+        "add provenance-aware TCE metadata",
+        "construct and validate sample identity",
+        "keep raw cache APIs KIC-keyed and backward-compatible"
+      ]
+    },
+    {
+      "path": "src/preprocessing/phase_fold.py",
+      "changes": [
+        "retain parameterized per-TCE API",
+        "add identity/label exclusion tests without changing numerical behavior"
+      ]
+    },
+    {
+      "path": "src/features/lightcurve_dataset.py",
+      "changes": [
+        "preserve pilot behavior or isolate it behind an explicit mode",
+        "delegate TCE-level generation to versioned orchestration",
+        "avoid output collisions"
+      ]
+    },
+    {
+      "path": "src/data/split.py",
+      "changes": [
+        "only add validation helpers if necessary",
+        "do not alter split assignments or strategy"
+      ]
+    },
+    {
+      "path": "src/data/ingest.py",
+      "changes": [
+        "no changes planned in this redesign"
+      ]
+    },
+    {
+      "path": "src/features/tce_dataset.py",
+      "changes": [
+        "new TCE-level orchestration, manifest, statuses, conflict flags, and CLI"
+      ]
+    },
+    {
+      "path": "tests/test_tce_dataset.py",
+      "changes": [
+        "new tests for identity, multiplicity, failures, determinism, and split leakage"
+      ]
+    },
+    {
+      "path": "tests/test_lightcurve_dataset.py",
+      "changes": [
+        "retain pilot tests and add backward-compatibility coverage"
+      ]
+    }
+  ],
+  "test_plan": [
+    "one KIC with one TCE",
+    "one KIC with multiple TCEs",
+    "different periods, epochs, and durations",
+    "conflicting labels",
+    "duplicate sample ID rejection",
+    "missing raw cache",
+    "invalid TCE parameters",
+    "partial failure with another TCE succeeding",
+    "zero train/validation/test KIC overlap",
+    "deterministic repeated generation",
+    "existing 32-test regression",
+    "no AutoVetter prediction fields in arrays/features",
+    "exact valid-row success-plus-failure accounting",
+    "collision-free output paths",
+    "sample-level and KIC-level distributions"
+  ],
+  "approval_checkpoint": {
+    "required_before_implementation": true,
+    "decisions": [
+      "approve one sample per valid TCE",
+      "approve version-qualified sample identity",
+      "approve rowid as provenance only",
+      "approve new output namespace",
+      "approve existing split preservation and kepid grouping",
+      "approve conflict preservation without resolution",
+      "approve per-TCE failure and partial-success semantics",
+      "approve deferring overrepresentation handling to model training"
+    ]
+  }
+}

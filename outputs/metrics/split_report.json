@@ -1,0 +1,68 @@
+{
+  "group_column": "kepid",
+  "input_path": "data\\processed\\cleaned_tce.csv",
+  "input_row_count": 15737,
+  "input_unique_star_count": 9865,
+  "random_state": 42,
+  "split_method": "sklearn.model_selection.GroupShuffleSplit",
+  "splits": {
+    "test": {
+      "label_distribution": {
+        "0": 1230,
+        "1": 357
+      },
+      "non_signal_count": 1230,
+      "original_label_distribution": {
+        "AFP": 972,
+        "NTP": 258,
+        "PC": 357
+      },
+      "pc_non_pc_distribution": {
+        "PC": 357,
+        "non_PC": 1230
+      },
+      "row_count": 1587,
+      "signal_count": 357,
+      "unique_star_count": 987
+    },
+    "train": {
+      "label_distribution": {
+        "0": 9665,
+        "1": 2907
+      },
+      "non_signal_count": 9665,
+      "original_label_distribution": {
+        "AFP": 7625,
+        "NTP": 2040,
+        "PC": 2907
+      },
+      "pc_non_pc_distribution": {
+        "PC": 2907,
+        "non_PC": 9665
+      },
+      "row_count": 12572,
+      "signal_count": 2907,
+      "unique_star_count": 7892
+    },
+    "validation": {
+      "label_distribution": {
+        "0": 1242,
+        "1": 336
+      },
+      "non_signal_count": 1242,
+      "original_label_distribution": {
+        "AFP": 999,
+        "NTP": 243,
+        "PC": 336
+      },
+      "pc_non_pc_distribution": {
+        "PC": 336,
+        "non_PC": 1242
+      },
+      "row_count": 1578,
+      "signal_count": 336,
+      "unique_star_count": 986
+    }
+  },
+  "target_column": "label"
+}

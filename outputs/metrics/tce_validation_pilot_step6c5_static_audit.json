@@ -1,0 +1,167 @@
+{
+  "step": "6C.5",
+  "decision": "GO_WITH_SEPARATE_APPROVAL",
+  "execution_performed": false,
+  "network_access": false,
+  "recovery_runner_executed": false,
+  "model_training_performed": false,
+  "project_data_modified": {
+    "original_pilot_arrays": false,
+    "raw_caches": false,
+    "invalid_backup": false,
+    "canary_reports_archived": true,
+    "archive_directory": "outputs/metrics/archive"
+  },
+  "baseline_audit": {
+    "arrays": 127,
+    "caches": 76,
+    "invalid_backups": 1,
+    "schema_and_files_validated": true,
+    "duplicate_paths_rejected": true,
+    "duplicate_sample_identity_rejected": true,
+    "missing_files_rejected": true,
+    "unexpected_entries_rejected": true,
+    "all_checks_pass": true
+  },
+  "audit_findings": {
+    "F1_recursive_inventory": {
+      "status": "closed",
+      "evidence": [
+        "verify_canary_integrity uses recursive rglob inventories for arrays and caches.",
+        "Unexpected files, directories, nested FITS files, temporary files, and nested invalid backups are rejected.",
+        "Cleanup failure is recorded as a failed attempt and is preserved after a later retry succeeds.",
+        "Tests: nested cache artifacts; cleanup failure then retry."
+      ]
+    },
+    "F2_process_and_concurrency_safety": {
+      "status": "closed",
+      "evidence": [
+        "Quoted tokens are normalized before exact module/script matching.",
+        "Module invocation and direct script paths are both matched.",
+        "Null command lines are ignored for unrelated processes and fail closed for sensitive process names.",
+        "An OS-level exclusive recovery lock is shared by the runner and canary.",
+        "Process state is rechecked before every attempt and before array publication.",
+        "The canary excludes its own PID and immediate parent PID.",
+        "Tests: quoted/direct-path matching; null command lines; exclusive lock; pre-attempt gate."
+      ]
+    },
+    "F3_report_publication": {
+      "status": "closed",
+      "evidence": [
+        "Provisional Markdown is written first.",
+        "The authoritative JSON is written last, after final Markdown publication.",
+        "report_complete and per-artifact serialization statuses are persisted.",
+        "A JSON write failure demotes the Markdown to provisional and raises; no PASS JSON remains.",
+        "Tests: report-write failure; successful serialization statuses."
+      ]
+    },
+    "F4_audit_evidence": {
+      "status": "closed",
+      "evidence": [
+        "Input SHA-256 values for baseline, plan, manifest, and canary script.",
+        "Start/finish timestamps, actual command line, and retrieval configuration.",
+        "Lock and process-gate results.",
+        "Per-attempt durations, errors, FITS provenance, cleanup results, and source/cache validation states.",
+        "Derived processed KIC/TCE scope and explicit plan-vs-manifest sample ID comparison.",
+        "Tests: end-to-end run_canary cache hit; setup failure; provenance accuracy."
+      ]
+    },
+    "F5_race_safe_publication": {
+      "status": "closed",
+      "evidence": [
+        "Cache and array publication use exclusive hard-link creation with an exclusive-copy fallback.",
+        "Pre-existing valid and invalid files are never overwritten.",
+        "Tests: concurrent exclusive publication; concurrent array publication."
+      ]
+    },
+    "F6_preserve_previous_evidence": {
+      "status": "closed",
+      "evidence": [
+        "Prior canary JSON and Markdown were moved to outputs/metrics/archive.",
+        "Archive filenames include a UTC timestamp and collision counter.",
+        "Tests: run_canary archives prior evidence before delegation."
+      ]
+    },
+    "F7_relative_root_handling": {
+      "status": "closed",
+      "evidence": [
+        "Root-relative and absolute paths are normalized before comparison.",
+        "Relative non-dot roots are covered by a dedicated fixture test."
+      ]
+    },
+    "F8_accurate_provenance": {
+      "status": "closed",
+      "evidence": [
+        "FITS states distinguish passed, failed, skipped_cache_reuse, not_applicable, and not_completed.",
+        "Cache reuse reports skipped_cache_reuse, never a successful FITS validation.",
+        "FITS success is preserved separately when cache validation fails after a download.",
+        "Each attempt keeps independent provenance.",
+        "Tests: provenance states; cache-validation failure preserving FITS success."
+      ]
+    }
+  },
+  "independent_static_audit": {
+    "reviewed_files": [
+      "src/features/atomic_io.py",
+      "src/data/lightcurve_loader.py",
+      "src/features/tce_validation_pilot_run.py",
+      "src/features/tce_validation_pilot_step6c.py",
+      "scripts/tce_validation_pilot_step6c_canary.py",
+      "tests/test_tce_validation_pilot_run.py"
+    ],
+    "issues_found_and_fixed": [
+      "A valid pre-existing target cache would have been treated as an unexpected file by pre/post integrity checks; cache-hit permission is now explicit.",
+      "Unlinking the lock file after unlock could create a double-lock race; the lock file is now retained.",
+      "The authoritative JSON was originally written before the final Markdown; JSON publication is now last, with PASS-derived Markdown demoted on failure.",
+      "Queue reads after child exit could block; reads are now bounded and tolerate offline test doubles.",
+      "FITS validation success could be lost when cache validation failed after a download; the two states are now recorded separately.",
+      "Processed scope was hard-coded; it is now derived from actual retrieval and published artifacts."
+    ],
+    "residual_risks": [
+      "No live retrieval or live concurrent-run test was performed.",
+      "If the filesystem fails every report write, persistence cannot be guaranteed; the process still exits non-zero and never returns PASS.",
+      "Process detection relies on Windows command-line enumeration and is conservative for sensitive null command lines.",
+      "Hard-link publication depends on filesystem support; the exclusive-copy fallback preserves no-overwrite semantics."
+    ]
+  },
+  "tests": {
+    "focused": "40 passed",
+    "full": "107 passed",
+    "syntax": "passed",
+    "offline_only": true,
+    "real_baseline_validation": {
+      "arrays": 127,
+      "caches": 76,
+      "invalid_backups": 1,
+      "all_checks_pass": true,
+      "unexpected_files": 0,
+      "unexpected_directories": 0,
+      "modified_original_files": 0,
+      "deleted_original_files": 0,
+      "invalid_backup_match": true,
+      "sample_id_match": true
+    },
+    "coverage": [
+      "nested cache artifacts",
+      "cleanup failure followed by retry",
+      "quoted and direct-path process matching",
+      "null command lines",
+      "exclusive recovery lock",
+      "pre-attempt gate rechecks",
+      "report-write failure",
+      "setup failure",
+      "end-to-end run_canary with mocks and cache hit",
+      "concurrent publication attempts",
+      "relative non-dot root",
+      "provenance accuracy"
+    ]
+  },
+  "remaining_limitations": [
+    "No live NASA/MAST retrieval was performed.",
+    "Live FITS-to-cache provenance remains offline-tested.",
+    "No canary execution or model training was performed.",
+    "The process gate is offline-tested plus a read-only real probe, not a live concurrent-run test.",
+    "The remaining 71 TCEs remain explicitly out of scope."
+  ],
+  "recommendation": "GO only after separate explicit approval for the single-KIC canary; do not authorize the remaining 71 TCEs automatically."
+}

@@ -1,0 +1,149 @@
+{
+  "failed": [],
+  "failed_count": 0,
+  "global_bins": 2001,
+  "local_bins": 201,
+  "local_range": "[-4 * duration_days, 4 * duration_days]",
+  "phase_formula": "((time - epoch + period/2) % period) - period/2",
+  "sample_size_requested": 5,
+  "successful": [
+    {
+      "array_path": "data\\processed\\lightcurves\\kic_1162345.npz",
+      "cleaning": {
+        "duplicate_timestamps_collapsed": 0,
+        "input_observations": 65504,
+        "invalid_removed": 240
+      },
+      "duration_days": 0.09966666666666667,
+      "duration_hours": 2.392,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 132.227,
+      "figure_paths": [
+        "outputs\\figures\\lightcurves\\kic_1162345_raw.png",
+        "outputs\\figures\\lightcurves\\kic_1162345_cleaned.png",
+        "outputs\\figures\\lightcurves\\kic_1162345_flattened.png",
+        "outputs\\figures\\lightcurves\\kic_1162345_global_phase.png",
+        "outputs\\figures\\lightcurves\\kic_1162345_local_transit.png"
+      ],
+      "global_bin_coverage": 2001,
+      "kepid": "1162345",
+      "local_bin_coverage": 201,
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 0.83185,
+      "processing_status": "success",
+      "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+      "valid_point_count": 65264
+    },
+    {
+      "array_path": "data\\processed\\lightcurves\\kic_757450.npz",
+      "cleaning": {
+        "duplicate_timestamps_collapsed": 0,
+        "input_observations": 65031,
+        "invalid_removed": 236
+      },
+      "duration_days": 0.08658333333333333,
+      "duration_hours": 2.078,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 134.452,
+      "figure_paths": [
+        "outputs\\figures\\lightcurves\\kic_757450_raw.png",
+        "outputs\\figures\\lightcurves\\kic_757450_cleaned.png",
+        "outputs\\figures\\lightcurves\\kic_757450_flattened.png",
+        "outputs\\figures\\lightcurves\\kic_757450_global_phase.png",
+        "outputs\\figures\\lightcurves\\kic_757450_local_transit.png"
+      ],
+      "global_bin_coverage": 2001,
+      "kepid": "757450",
+      "local_bin_coverage": 201,
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 8.88492,
+      "processing_status": "success",
+      "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+      "valid_point_count": 64795
+    },
+    {
+      "array_path": "data\\processed\\lightcurves\\kic_892667.npz",
+      "cleaning": {
+        "duplicate_timestamps_collapsed": 0,
+        "input_observations": 65031,
+        "invalid_removed": 236
+      },
+      "duration_days": 0.312875,
+      "duration_hours": 7.509,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 132.171,
+      "figure_paths": [
+        "outputs\\figures\\lightcurves\\kic_892667_raw.png",
+        "outputs\\figures\\lightcurves\\kic_892667_cleaned.png",
+        "outputs\\figures\\lightcurves\\kic_892667_flattened.png",
+        "outputs\\figures\\lightcurves\\kic_892667_global_phase.png",
+        "outputs\\figures\\lightcurves\\kic_892667_local_transit.png"
+      ],
+      "global_bin_coverage": 2001,
+      "kepid": "892667",
+      "local_bin_coverage": 183,
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 2.26211,
+      "processing_status": "success",
+      "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+      "valid_point_count": 64795
+    },
+    {
+      "array_path": "data\\processed\\lightcurves\\kic_892772.npz",
+      "cleaning": {
+        "duplicate_timestamps_collapsed": 0,
+        "input_observations": 55190,
+        "invalid_removed": 223
+      },
+      "duration_days": 0.141625,
+      "duration_hours": 3.399,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 133.451,
+      "figure_paths": [
+        "outputs\\figures\\lightcurves\\kic_892772_raw.png",
+        "outputs\\figures\\lightcurves\\kic_892772_cleaned.png",
+        "outputs\\figures\\lightcurves\\kic_892772_flattened.png",
+        "outputs\\figures\\lightcurves\\kic_892772_global_phase.png",
+        "outputs\\figures\\lightcurves\\kic_892772_local_transit.png"
+      ],
+      "global_bin_coverage": 2001,
+      "kepid": "892772",
+      "local_bin_coverage": 201,
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 5.0926,
+      "processing_status": "success",
+      "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+      "valid_point_count": 54967
+    },
+    {
+      "array_path": "data\\processed\\lightcurves\\kic_1160891.npz",
+      "cleaning": {
+        "duplicate_timestamps_collapsed": 0,
+        "input_observations": 65504,
+        "invalid_removed": 240
+      },
+      "duration_days": 0.13975,
+      "duration_hours": 3.354,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 132.4,
+      "figure_paths": [
+        "outputs\\figures\\lightcurves\\kic_1160891_raw.png",
+        "outputs\\figures\\lightcurves\\kic_1160891_cleaned.png",
+        "outputs\\figures\\lightcurves\\kic_1160891_flattened.png",
+        "outputs\\figures\\lightcurves\\kic_1160891_global_phase.png",
+        "outputs\\figures\\lightcurves\\kic_1160891_local_transit.png"
+      ],
+      "global_bin_coverage": 2001,
+      "kepid": "1160891",
+      "local_bin_coverage": 171,
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 0.940463,
+      "processing_status": "success",
+      "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+      "valid_point_count": 65264
+    }
+  ],
+  "successful_count": 5,
+  "training_input": "data\\processed\\train.csv",
+  "validation_test_data_used": false
+}

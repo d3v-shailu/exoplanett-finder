@@ -1,0 +1,201 @@
+{
+  "step": "6C.5",
+  "decision": "GO_WITH_SEPARATE_APPROVAL",
+  "canary_execution_performed": false,
+  "network_access": false,
+  "recovery_runner_executed": false,
+  "model_training_performed": false,
+  "target": {
+    "kepid": "1724961",
+    "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:1724961:1",
+    "scope": "single approved TCE only",
+    "expected_array_path": "data/processed/lightcurves_tce/validation_pilot/train/q1_q17_dr24_tce__q1_q17_dr24_tce__1724961__1.npz",
+    "expected_cache_path": "data/raw/lightcurves/kic_1724961.npz",
+    "target_array_currently_absent": true,
+    "target_cache_currently_absent": true,
+    "remaining_tces_started": false,
+    "other_kics_processed": false
+  },
+  "project_data_modified": {
+    "original_pilot_arrays": false,
+    "raw_caches": false,
+    "invalid_backup": false,
+    "canary_reports_archived": true,
+    "archive_directory": "outputs/metrics/archive",
+    "archived_files": [
+      "outputs/metrics/archive/tce_validation_pilot_step6c_canary.prior-20261112T055711Z.json",
+      "outputs/metrics/archive/tce_validation_pilot_step6c_canary.prior-20261112T055711Z.md"
+    ]
+  },
+  "audit_findings_closed": {
+    "F1_recursive_inventory": {
+      "closed": true,
+      "changes": [
+        "Recursive rglob inventory of array and cache roots.",
+        "Unexpected files, directories, nested FITS files, temporary files, and nested invalid backups are rejected.",
+        "Cleanup failure is an attempt failure and is preserved in provenance even if a later retry succeeds."
+      ]
+    },
+    "F2_process_and_concurrency_safety": {
+      "closed": true,
+      "changes": [
+        "Quoted Windows command-line tokens are normalized.",
+        "Module invocations and direct script paths are matched.",
+        "Sensitive processes with null command lines fail closed; unrelated system processes are ignored.",
+        "The canary and runner share an OS-level exclusive recovery lock.",
+        "Process state is rechecked before every retrieval attempt and before array publication.",
+        "The canary excludes its own PID and immediate parent PID from conflict detection."
+      ]
+    },
+    "F3_report_publication": {
+      "closed": true,
+      "changes": [
+        "Provisional Markdown is written first.",
+        "The authoritative JSON is written last, after final Markdown publication.",
+        "report_complete and per-artifact serialization statuses are recorded.",
+        "A JSON publication failure removes or demotes the PASS-derived Markdown and exits non-zero; no PASS JSON is left behind."
+      ]
+    },
+    "F4_audit_evidence": {
+      "closed": true,
+      "changes": [
+        "SHA-256 values for the baseline, Step 6B plan, manifest, and canary script are recorded.",
+        "Start and finish timestamps, actual command line, and retrieval configuration are recorded.",
+        "Lock and process-gate results are recorded.",
+        "Per-attempt durations, errors, FITS provenance, cleanup results, and source/cache validation states are recorded.",
+        "Processed KIC/TCE scope is derived from actual retrieval and published artifacts.",
+        "Step 6B and manifest sample IDs are compared explicitly."
+      ]
+    },
+    "F5_race_safe_publication": {
+      "closed": true,
+      "changes": [
+        "Cache and array publication use exclusive hard-link creation with an exclusive-copy fallback.",
+        "A pre-existing valid or invalid file is never overwritten.",
+        "Concurrent publication tests verify exactly one winner."
+      ]
+    },
+    "F6_preserve_previous_evidence": {
+      "closed": true,
+      "changes": [
+        "Prior canary JSON and Markdown reports were moved to outputs/metrics/archive before new evidence could be written.",
+        "Archive filenames include a UTC timestamp and a collision counter."
+      ]
+    },
+    "F7_relative_root_handling": {
+      "closed": true,
+      "changes": [
+        "Plan, manifest-derived, and cache paths are compared consistently for relative non-dot roots and absolute paths.",
+        "A dedicated fixture test covers relative non-dot root comparison."
+      ]
+    },
+    "F8_accurate_provenance": {
+      "closed": true,
+      "changes": [
+        "FITS validation states distinguish passed, failed, skipped_cache_reuse, not_applicable, and not_completed.",
+        "Reusing an existing project cache reports skipped_cache_reuse rather than claiming FITS validation passed.",
+        "FITS validation success is preserved separately when cache validation fails after a download.",
+        "Each attempt retains its own provenance record."
+      ]
+    }
+  },
+  "tests": {
+    "focused": "40 passed",
+    "full": "107 passed",
+    "syntax": "passed",
+    "network_access": false,
+    "real_baseline_validation": {
+      "arrays": 127,
+      "caches": 76,
+      "invalid_backups": 1,
+      "all_checks_pass": true,
+      "unexpected_files": 0,
+      "unexpected_directories": 0,
+      "modified_original_files": 0,
+      "deleted_original_files": 0,
+      "invalid_backup_match": true,
+      "sample_id_match": true
+    },
+    "read_only_windows_process_probe": "completed previously; 160 null command lines were mostly unrelated system services and are ignored conservatively"
+  },
+  "execution_plan": {
+    "preflight": [
+      "Load the approved Step 6B target and Step 5E baseline.",
+      "Require exactly 127 unique arrays, 76 unique caches, and one known invalid backup with valid schema/statuses.",
+      "Compare all original arrays, caches, and invalid backup by path, size, and SHA-256.",
+      "Allow only the exact KIC 1724961 cache path and manifest-derived canary array path.",
+      "Confirm the target array is missing and either reuse a valid target cache or retrieve once.",
+      "Acquire the exclusive recovery lock and abort if another recovery process is active."
+    ],
+    "retrieval": [
+      "Process KIC 1724961 only.",
+      "Use two bounded attempts with a 90-second timeout and isolated Lightkurve directories.",
+      "Recheck process state before each attempt.",
+      "Publish the project cache only through exclusive publication after FITS and cache validation."
+    ],
+    "postflight": [
+      "Recheck process state before array publication.",
+      "Publish the canary array through exclusive publication.",
+      "Validate sample ID, KIC, split, original label, binary label, and 2001/201 dimensions.",
+      "Recompare every original file individually.",
+      "Allow only the expected canary array and a legitimately created or reused KIC 1724961 cache.",
+      "Publish the authoritative JSON last and return PASS only when every check succeeds."
+    ],
+    "abort_conditions": [
+      "Any active or indistinguishable sensitive recovery process.",
+      "Any deleted, modified, or unexpected file or directory.",
+      "Invalid existing cache, FITS, or canary array.",
+      "Any cleanup failure, post-publication exception, or report publication failure."
+    ]
+  },
+  "files_changed": [
+    {
+      "path": "src/features/atomic_io.py",
+      "sha256": "1641a44e61e4390aaa80daaccf8ae59a859322cf120d6f3cd74e711d78011613"
+    },
+    {
+      "path": "src/data/lightcurve_loader.py",
+      "sha256": "5ef61899c5257cede6b5e45afc1413145329b2741af3bfcd36d4172e9d64168c"
+    },
+    {
+      "path": "src/features/tce_validation_pilot_run.py",
+      "sha256": "3304d0d0632c602a8274c765471766afe23519bd77e9ee7718f36304b23d6817"
+    },
+    {
+      "path": "src/features/tce_validation_pilot_step6c.py",
+      "sha256": "6cd61b365d95767b55d0af1bef4ec7bd22794124784878ad2f8d487cd049ec69"
+    },
+    {
+      "path": "scripts/tce_validation_pilot_step6c_canary.py",
+      "sha256": "670aa7363df5fe1d6c0541351108617d9ee647bb61bd3703f5313a06132782f8"
+    },
+    {
+      "path": "tests/test_tce_validation_pilot_run.py",
+      "sha256": "25477206680719ee75571c003f2412a982f4c6fa4f0170e01d8e26b4e7df7305"
+    },
+    {
+      "path": "outputs/metrics/tce_validation_pilot_step6c_readiness.json",
+      "sha256": null
+    },
+    {
+      "path": "outputs/metrics/tce_validation_pilot_step6c_readiness.md",
+      "sha256": null
+    },
+    {
+      "path": "outputs/metrics/tce_validation_pilot_step6c5_static_audit.json",
+      "sha256": null
+    },
+    {
+      "path": "outputs/metrics/tce_validation_pilot_step6c5_static_audit.md",
+      "sha256": null
+    }
+  ],
+  "remaining_limitations": [
+    "No live NASA/MAST retrieval was performed, so live FITS-to-cache provenance remains offline-tested.",
+    "No canary execution or model training was performed.",
+    "The process gate is an offline parser/mock test plus a read-only real probe; it is not a live concurrent-run test.",
+    "If the filesystem prevents every report write, persistence cannot be guaranteed, but the process exits non-zero and never returns PASS.",
+    "The remaining 71 TCEs remain explicitly out of scope."
+  ],
+  "recommendation": "GO only after separate explicit approval for the single-KIC canary; do not authorize the remaining 71 TCEs automatically."
+}

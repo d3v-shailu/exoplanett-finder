@@ -1,0 +1,620 @@
+{
+  "step": "6C.6",
+  "report_type": "independent_static_audit",
+  "audit_subject": "Step 6C.5 implementation and evidence for the NASA Kepler TCE recovery pipeline",
+  "audit_date_utc": "2026-11-12",
+  "authoritative_artifact": true,
+  "derivative_artifact": "outputs/metrics/tce_validation_pilot_step6c6_independent_audit.md",
+  "decision": "NO-GO",
+  "decision_basis": "Four of the eight Step 6C.4 findings (F2, F3, F4, F8) are not fully closed. Each has at least one independently reproduced gap that violates the stated closure requirement. Any one unresolved high-severity safety or evidence-integrity gap requires NO-GO under the audit decision rule.",
+  "execution_confirmations": {
+    "canary_executed": false,
+    "network_retrieval_performed": false,
+    "nasa_or_mast_accessed": false,
+    "recovery_started_for_any_kic_or_tce": false,
+    "model_training_performed": false,
+    "step6c5_source_or_tests_modified": false,
+    "pilot_arrays_modified_or_deleted": false,
+    "raw_caches_modified_or_deleted": false,
+    "invalid_backup_modified_or_deleted": false,
+    "archived_prior_canary_evidence_altered": false,
+    "step6c5_reports_overwritten": false,
+    "protected_project_data_modified": false,
+    "only_isolated_temp_fixtures_used": true,
+    "note": "Read-only inspection plus isolated temp-directory probes only. No project data path was used as a test destination."
+  },
+  "target": {
+    "kepid": "1724961",
+    "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:1724961:1",
+    "expected_array_path": "data/processed/lightcurves_tce/validation_pilot/train/q1_q17_dr24_tce__q1_q17_dr24_tce__1724961__1.npz",
+    "expected_cache_path": "data/raw/lightcurves/kic_1724961.npz",
+    "target_array_exists_at_audit": false,
+    "target_cache_exists_at_audit": false,
+    "scope": "single approved TCE only"
+  },
+  "source_hashes_verified": {
+    "method": "Recomputed SHA-256 from the current files with src.features.atomic_io.sha256_file; compared to outputs/metrics/tce_validation_pilot_step6c5_readiness.json files_changed entries.",
+    "all_match_readiness_report": true,
+    "files": [
+      {"path": "src/features/atomic_io.py", "sha256": "1641a44e61e4390aaa80daaccf8ae59a859322cf120d6f3cd74e711d78011613"},
+      {"path": "src/data/lightcurve_loader.py", "sha256": "5ef61899c5257cede6b5e45afc1413145329b2741af3bfcd36d4172e9d64168c"},
+      {"path": "src/features/tce_validation_pilot_run.py", "sha256": "3304d0d0632c602a8274c765471766afe23519bd77e9ee7718f36304b23d6817"},
+      {"path": "src/features/tce_validation_pilot_step6c.py", "sha256": "6cd61b365d95767b55d0af1bef4ec7bd22794124784878ad2f8d487cd049ec69"},
+      {"path": "scripts/tce_validation_pilot_step6c_canary.py", "sha256": "670aa7363df5fe1d6c0541351108617d9ee647bb61bd3703f5313a06132782f8"},
+      {"path": "tests/test_tce_validation_pilot_run.py", "sha256": "25477206680719ee75571c003f2412a982f4c6fa4f0170e01d8e26b4e7df7305"}
+    ]
+  },
+  "baseline_integrity": {
+    "baseline_file": "outputs/metrics/tce_validation_pilot_recovery_pre_hashes.json",
+    "validated_with": "src.features.tce_validation_pilot_step6c.validate_baseline and verify_canary_integrity",
+    "arrays": 127,
+    "caches": 76,
+    "invalid_backups": 1,
+    "all_checks_pass": true,
+    "unexpected_array_files": [],
+    "unexpected_array_directories": [],
+    "modified_arrays": [],
+    "deleted_arrays": [],
+    "unexpected_cache_files": [],
+    "unexpected_cache_directories": [],
+    "modified_caches": [],
+    "deleted_caches": [],
+    "invalid_backup_match": true,
+    "unexpected_invalid_backups": [],
+    "plan_vs_manifest_sample_id_match": true,
+    "plan_output_path_matches_manifest_derived_path": true,
+    "target_array_absent": true,
+    "target_cache_absent": true,
+    "conclusion": "The real Step 5E baseline is intact and matches the approved Step 6B target. No original file was modified or deleted."
+  },
+  "archive_integrity": {
+    "archive_directory": "outputs/metrics/archive",
+    "files": [
+      {
+        "path": "outputs/metrics/archive/tce_validation_pilot_step6c_canary.prior-20261112T055711Z.json",
+        "size_bytes": 13713,
+        "sha256": "c613aa1be2ee3024911f4477e35911498f83d3f49aa29b3a4896f870005ff64d"
+      },
+      {
+        "path": "outputs/metrics/archive/tce_validation_pilot_step6c_canary.prior-20261112T055711Z.md",
+        "size_bytes": 11728,
+        "sha256": "104a0683d156c532aa6f1e431eca10a2b208c57c756b5d70608ee12a37312970"
+      }
+    ],
+    "json_decision": "FAIL",
+    "json_target_kic": "1724961",
+    "json_attempt_count": 2,
+    "json_other_kics_processed": false,
+    "json_remaining_71_tces_started": false,
+    "json_output_exists": false,
+    "json_cache_valid": false,
+    "json_post_integrity_arrays": 127,
+    "json_post_integrity_caches": 76,
+    "json_post_integrity_invalid_backup_match": true,
+    "markdown_decision": "FAIL",
+    "json_markdown_consistent": true,
+    "archived_before_publication_confirmed_in_code": true,
+    "pre_archive_digest_available": false,
+    "pre_archive_comparison_result": "INCONCLUSIVE",
+    "conclusion": "The two archived files exist, are internally consistent, and report the expected prior FAIL with 2 attempts and intact 127/76 post-integrity counts. No pre-archive digest exists in the repository, so byte-for-byte comparison against the pre-archive originals is not possible; only current digests and internal consistency can be asserted. The archived JSON predates the Step 6C.5 audit-schema additions and therefore has null audit scope/sample-id/inputs/process-gate/lock fields, which is expected for prior evidence."
+  },
+  "findings": {
+    "F1_recursive_inventory_and_cleanup": {
+      "status": "PASS",
+      "requirement": "Recursive file and directory inventories; nested FITS/temp/invalid-backup/unexpected directories rejected; cleanup failure is a hard attempt failure; cleanup errors survive a later retry; no temp attempt directories remain.",
+      "source_references": [
+        "src/features/tce_validation_pilot_step6c.py:62 _inventory (files, recursive rglob input)",
+        "src/features/tce_validation_pilot_step6c.py:70 _directories (directories, recursive rglob input)",
+        "src/features/tce_validation_pilot_step6c.py:79 _allowed_directories",
+        "src/features/tce_validation_pilot_step6c.py:221 verify_canary_integrity (rglob at 244-248; unexpected dirs at 275-276; nested invalid backups at 246, 250-252)",
+        "src/features/tce_validation_pilot_run.py:276 _cleanup_attempt_directory_safe",
+        "src/features/tce_validation_pilot_run.py:295 _retrieve_once_bounded (finally cleanup at 371-385; cleanup failure raises at 426-427)",
+        "src/features/tce_validation_pilot_run.py:219 _retrieve_with_retries (per-attempt errors accumulate at 237-253)"
+      ],
+      "evidence": [
+        "verify_canary_integrity inventories array_root, cache_dir, and *.invalid via recursive rglob and separately inventories directories.",
+        "Unexpected files, unexpected directories, nested FITS/temp files, and extra *.invalid files all contribute to all_checks_pass=false.",
+        "Cleanup is executed in a finally block; a cleanup error is recorded and converted into a raised RuntimeError, so the attempt is a failure even if retrieval itself succeeded.",
+        "Failed-attempt provenance is appended before the raise, and _retrieve_with_retries keeps earlier failed attempts in the provenance list when a later retry succeeds.",
+        "No successful attempt leaves its temporary directory behind because cleanup runs in finally before return."
+      ],
+      "residual_notes": [
+        "Directories are inventoried but only unexpected directory paths are compared; a directory that is an ancestor of an allowed file is implicitly allowed. An empty unexpected directory nested under an allowed ancestor is still flagged because it is not in the allowed-ancestor set."
+      ]
+    },
+    "F2_process_and_concurrency_safety": {
+      "status": "FAIL",
+      "requirement": "Quote normalization and matching for -m, direct script, quoted paths, wrappers and relevant variants; null/inaccessible command lines fail closed; genuinely exclusive OS lock safely released; stale lock cannot permit unsafe concurrency; checks before every retry and immediately before publication; no self/parent false positive.",
+      "source_references": [
+        "src/features/tce_validation_pilot_step6c.py:451 _normalize_token",
+        "src/features/tce_validation_pilot_step6c.py:479 _is_recovery_command",
+        "src/features/tce_validation_pilot_step6c.py:516 active_recovery_processes",
+        "src/features/tce_validation_pilot_step6c.py:582 assert_no_active_recovery_process",
+        "src/features/tce_validation_pilot_step6c.py:506 _default_excluded_pids",
+        "src/features/atomic_io.py:93 recovery_lock",
+        "scripts/tce_validation_pilot_step6c_canary.py:406 process_gate",
+        "scripts/tce_validation_pilot_step6c_canary.py:447 pre_retrieval gate; 455 per-attempt gate; 479 pre_array_publication gate",
+        "scripts/tce_validation_pilot_step6c_canary.py:581 lock acquisition via root / lock_path",
+        "src/features/tce_validation_pilot_run.py:729 run_validation_pilot; 742 lock via lock_path or DEFAULT_LOCK_PATH"
+      ],
+      "verified": [
+        "Direct module invocation (python -m src.features.tce_validation_pilot_run) is matched.",
+        "Quoted interpreter path plus -m is matched after token normalization.",
+        "Direct script paths (py -3.14 scripts\\tce_validation_pilot_step6c_canary.py) are matched by basename.",
+        "cmd.exe /c \"python -m ...\" is matched because /c is treated like -c and the inline token contains the module.",
+        "Unrelated python -m unrelated.tce_validation_pilot_run is not matched.",
+        "Null command lines fail closed for empty names and SENSITIVE_PROCESS_NAMES, and are ignored for unrelated named processes.",
+        "recovery_lock uses msvcrt.locking(LK_NBLCK) on Windows and fcntl.flock(LOCK_EX|LOCK_NB) elsewhere; nested acquisition in the same process is rejected (probe: nested_rejected=true).",
+        "The lock file is retained after release to avoid a delete/recreate double-lock race (probe: file_retained=true).",
+        "The canary excludes its own PID and immediate parent PID."
+      ],
+      "gaps_reproduced": [
+        {
+          "severity": "high",
+          "gap": "Wrapper invocation through PowerShell -Command is not matched.",
+          "reproduction": "Isolated probe: _is_recovery_command('powershell -Command \"python -m src.features.tce_validation_pilot_run\"') returned false.",
+          "cause": "shlex.split(posix=False) keeps the entire quoted command as one token after -Command; only -m/-c and /m//c are interpreted, so -Command is never unwrapped.",
+          "impact": "A concurrent recovery launched through a PowerShell wrapper would not be detected by the process gate."
+        },
+        {
+          "severity": "high",
+          "gap": "Split inline imports are not matched.",
+          "reproduction": "Isolated probe: _is_recovery_command('python -c \"from src.features import tce_validation_pilot_run as r; r.main()\"') returned false.",
+          "cause": "The inline matcher only checks whether a full dotted module string or script basename appears; it does not recognize package/module split imports.",
+          "impact": "A recovery launched through an equivalent inline import would not be detected."
+        },
+        {
+          "severity": "medium",
+          "gap": "The shared lock is not guaranteed to be the same file for non-default root or non-repository cwd.",
+          "source": "scripts/tce_validation_pilot_step6c_canary.py:581 acquires root / lock_path; src/features/tce_validation_pilot_run.py:742 acquires lock_path or DEFAULT_LOCK_PATH relative to cwd.",
+          "impact": "With the default repo root and cwd both resolve to outputs/metrics/.recovery.lock, but a --root worktree or a different cwd yields two distinct lock files, so the runner and canary are not mutually exclusive in that configuration.",
+          "note": "The readiness report states the runner and canary share one lock; that is true only for the default root/cwd pairing."
+        },
+        {
+          "severity": "medium",
+          "gap": "No process gate is taken immediately before report publication.",
+          "source": "process_gate is called at pre_retrieval, each retrieval attempt, and pre_array_publication, but not before _publish_reports.",
+          "impact": "Mitigated by the held lock in the default configuration, but the literal requirement 'immediately before publication' is only satisfied for array publication, not report publication."
+        },
+        {
+          "severity": "low",
+          "gap": "No multi-process or live PowerShell enumeration test.",
+          "impact": "Concurrency tests are thread-based within one process; the actual Windows process-enumeration path is only mock/parser tested."
+        }
+      ]
+    },
+    "F3_report_publication_safety": {
+      "status": "FAIL",
+      "requirement": "Exact JSON/Markdown order and failure behavior; a report-write failure cannot leave any persisted artifact claiming PASS; report_complete and serialization statuses reflect durable writes; explain the real guarantee and crash window.",
+      "source_references": [
+        "scripts/tce_validation_pilot_step6c_canary.py:255 _publish_reports",
+        "scripts/tce_validation_pilot_step6c_canary.py:510 decision computed with hardcoded report_serialized=True, report_complete=True",
+        "scripts/tce_validation_pilot_step6c_canary.py:599 _run_canary failure-report branch",
+        "scripts/tce_validation_pilot_step6c_canary.py:621 run_canary",
+        "src/features/atomic_io.py:60 write_text_atomically"
+      ],
+      "verified": [
+        "Publication order is: provisional Markdown, final Markdown, authoritative JSON last.",
+        "write_text_atomically writes to a same-directory temporary file, flushes, fsyncs, and uses os.replace; each individual file write is atomic.",
+        "A single JSON write failure demotes the Markdown to a provisional form (probe: json_failure_demotion_ok => markdown_claims_pass=false, markdown_says_pending=true, json_exists=false).",
+        "On a single JSON failure no PASS JSON remains."
+      ],
+      "gaps_reproduced": [
+        {
+          "severity": "high",
+          "gap": "A double failure leaves a persisted Markdown artifact claiming PASS with no authoritative JSON.",
+          "reproduction": "Isolated probe scenario_double_failure: final Markdown write succeeds, JSON write fails, and the demotion Markdown rewrite also fails => json_exists=false, markdown_exists=true, markdown_claims_pass=true, markdown_says_pending=false.",
+          "impact": "Directly violates 'a report-write failure cannot leave any persisted artifact claiming PASS'. This is reachable in production: _publish_reports raises, _run_canary catches and re-publishes a FAIL report, and if writes are still failing the second publication also fails while the first PASS-claiming Markdown remains."
+        },
+        {
+          "severity": "high",
+          "gap": "A pre-existing PASS report can survive a failed new publication when _publish_reports is called directly.",
+          "reproduction": "Isolated probe scenario_preexisting_pass_json: old JSON decision PASS remains after the new JSON write fails.",
+          "impact": "In production run_canary archives first, so this path is latent rather than default; but _publish_reports itself provides no protection against stale PASS evidence."
+        },
+        {
+          "severity": "high",
+          "gap": "Archive failure leaves stale report files in place without demotion.",
+          "source": "scripts/tce_validation_pilot_step6c_canary.py:625-641: if _archive_existing_reports raises, run_canary returns a FAIL dict but writes no report and does not demote or remove existing reports.",
+          "impact": "If a prior report claimed PASS and archiving fails, the stale PASS report remains persisted while the function returns FAIL only in memory. A later reader of the artifact sees PASS."
+        },
+        {
+          "severity": "medium",
+          "gap": "The PASS decision is computed before report publication with hardcoded report_serialized=True and report_complete=True.",
+          "source": "scripts/tce_validation_pilot_step6c_canary.py:510-517 and src/features/tce_validation_pilot_step6c.py:596-613.",
+          "impact": "canary_passes does not observe actual durable serialization; the final PASS/FAIL is patched afterwards only by the failure-report branch. This is inferred evidence presented as observed fact."
+        },
+        {
+          "severity": "medium",
+          "gap": "The two-file publication is not atomic as a pair.",
+          "explanation": "Each file write is atomic, but there is a crash window between the final Markdown write and the authoritative JSON write. During that window a PASS-claiming Markdown exists without a durable JSON. The code mitigates write exceptions by demoting Markdown, but a hard crash or a failing demotion leaves the PASS Markdown."
+        }
+      ]
+    },
+    "F4_audit_evidence_completeness": {
+      "status": "FAIL",
+      "requirement": "Hashes from actual input files; start/finish timestamps, command line, retrieval configuration, lock/process-gate evidence, attempt durations/errors, FITS provenance, cleanup diagnostics; scope derived from actual execution state; Step 6B vs manifest sample IDs; flag hardcoded or inferred evidence.",
+      "source_references": [
+        "scripts/tce_validation_pilot_step6c_canary.py:160 _base_audit",
+        "scripts/tce_validation_pilot_step6c_canary.py:116 _safe_sha256",
+        "scripts/tce_validation_pilot_step6c_canary.py:360 sample_id_comparison",
+        "scripts/tce_validation_pilot_step6c_canary.py:83 _derive_scope",
+        "src/features/tce_validation_pilot_run.py:315 attempt record; 371-422 provenance finalization",
+        "src/features/tce_validation_pilot_run.py:256 _retrieve_worker"
+      ],
+      "verified": [
+        "Input hashes are recomputed from baseline, plan, manifest, and the canary script at run time via _safe_sha256, not copied constants.",
+        "started_at is recorded at audit construction; finished_at is written into both report and audit during _publish_reports.",
+        "command_line defaults to sys.argv and can be supplied explicitly.",
+        "retrieval_config records root, cache_dir, array_root, report paths, retries, retry delay, and timeout.",
+        "Lock result and process-gate results (stage, timestamp, active list, error) are recorded.",
+        "Each attempt records duration, error, source, FITS file records/errors, cache validation, astropy validation, and cleanup status/error.",
+        "Step 6B plan sample_id is explicitly compared with the manifest sample_id and the comparison is persisted."
+      ],
+      "gaps_reproduced": [
+        {
+          "severity": "high",
+          "gap": "Processed scope under-reports actual execution on failed retrieval.",
+          "reproduction": "Isolated probe: _derive_scope({'valid': False}, None, row) returns processed_kics=[], processed_tces=[] even though retrieval was attempted.",
+          "cause": "_derive_scope adds TARGET_KIC only when retrieval_status is not None; retrieval_status is set only on success.",
+          "impact": "A failed canary that contacted MAST reports that no KIC/TCE was processed, which is inaccurate execution-state evidence. The archived prior canary, produced by an older schema, has no scope fields at all."
+        },
+        {
+          "severity": "medium",
+          "gap": "Source-module provenance is incomplete.",
+          "detail": "The canary audit hashes only the baseline, plan, manifest, and canary script. It does not hash atomic_io.py, lightcurve_loader.py, tce_validation_pilot_run.py, tce_validation_pilot_step6c.py, or the tests, even though those modules determine behavior. The readiness report lists their hashes, but that is a separate document, not part of the run evidence."
+        },
+        {
+          "severity": "medium",
+          "gap": "Hardcoded report status flags are presented as observed evidence.",
+          "detail": "canary_passes is called with report_serialized=True and report_complete=True before publication (scripts/tce_validation_pilot_step6c_canary.py:515-516)."
+        },
+        {
+          "severity": "low",
+          "gap": "FITS validation state in the worker is inferred from FITS file presence, not from the validator return value.",
+          "detail": "_retrieve_worker sets fits_validation='passed' if any *.fits exists (src/features/tce_validation_pilot_run.py:262-267). retrieve_lightcurve does call validate_fits_download, so the inference is usually sound, but it is not direct evidence."
+        }
+      ]
+    },
+    "F5_race_safe_publication": {
+      "status": "PASS",
+      "requirement": "Array and raw-cache publication cannot be overwritten by a concurrent writer; hard-link publication and exclusive-copy fallback; destination appearing between validation and publication; partial temp cleanup and permissions; distinguish simulated races from real filesystem semantics.",
+      "source_references": [
+        "src/features/atomic_io.py:45 exclusive_publish",
+        "src/features/atomic_io.py:25 _fallback_exclusive_copy",
+        "src/features/atomic_io.py:60 write_text_atomically",
+        "src/features/tce_validation_pilot_run.py:176 _write_array_atomically",
+        "src/data/lightcurve_loader.py:85 save_cached_lightcurve"
+      ],
+      "verified": [
+        "exclusive_publish uses os.link, which fails with FileExistsError if the destination exists; it never overwrites.",
+        "On filesystems without hard-link support it falls back to os.open(O_CREAT|O_EXCL|O_WRONLY), which also cannot overwrite.",
+        "Isolated probe: exclusive_publish onto an existing destination raised FileExistsError and preserved the original bytes (overwrote=false, destination='original').",
+        "Array and cache writers validate the temporary artifact before publishing, and unlink the temporary file in a finally block on failure.",
+        "The fallback exclusive copy uses mode 0o600.",
+        "A destination that appears between the exists() check and publication is still rejected atomically by os.link/O_EXCL, so the TOCTOU window is closed at the publication primitive."
+      ],
+      "residual_notes": [
+        "The concurrency tests are thread-based within a single process (test_concurrent_exclusive_publication_allows_only_one_winner, test_concurrent_array_publication_allows_only_one_winner). They demonstrate the exclusive primitive, not real multi-process filesystem behavior; the OS primitive itself (os.link / O_EXCL) is the actual guarantee.",
+        "The fallback copy is not fsynced at the destination before returning, unlike write_text_atomically; a power-loss window exists for the fallback path only."
+      ]
+    },
+    "F6_archived_evidence": {
+      "status": "PASS",
+      "requirement": "Prior canary report archived before new publication; verify contents and hashes; no silent overwrite or alteration.",
+      "source_references": [
+        "scripts/tce_validation_pilot_step6c_canary.py:135 _archive_existing_reports",
+        "scripts/tce_validation_pilot_step6c_canary.py:621 run_canary (archive before _run_canary)"
+      ],
+      "verified": [
+        "run_canary calls _archive_existing_reports before _run_canary, so prior reports are moved before any new publication.",
+        "_archive_existing_reports uses a UTC timestamp plus a collision counter and never overwrites an existing archive name.",
+        "The two expected archive files exist with stable current SHA-256 values (JSON c613aa1b..., MD 104a0683...).",
+        "The archived JSON reports FAIL, target KIC 1724961, 2 attempts, other_kics_processed=false, remaining_71_tces_started=false, output_exists=false, cache_valid=false, post-integrity 127 arrays / 76 caches, invalid_backup_match=true.",
+        "The archived Markdown reports FAIL and is consistent with the JSON."
+      ],
+      "residual_notes": [
+        "No pre-archive digest is stored anywhere, so byte-for-byte verification against the originals is INCONCLUSIVE; only current digests and internal consistency are verifiable.",
+        "The archive move is two separate renames, not a single atomic transaction; a failure between them can archive only one file. Also, if archiving fails, run_canary returns FAIL without writing or demoting reports (cross-reference F3 gap: stale reports can remain).",
+        "The archived JSON lacks the Step 6C.5 audit fields (scope, sample_id_comparison, inputs, process_gate, lock), which is expected because it was produced by the older canary implementation."
+      ]
+    },
+    "F7_relative_root_handling": {
+      "status": "PASS",
+      "requirement": "Normalize relative, absolute, root and non-dot-root paths; no duplicated root prefixes or escapes; dedicated fixture test.",
+      "source_references": [
+        "scripts/tce_validation_pilot_step6c_canary.py:58 _rooted_path",
+        "scripts/tce_validation_pilot_step6c_canary.py:63 _paths_equal",
+        "scripts/tce_validation_pilot_step6c_canary.py:70 _expected_paths",
+        "src/features/tce_validation_pilot_step6c.py:43 _relative_to_root",
+        "tests/test_tce_validation_pilot_run.py test_relative_non_dot_root_path_comparison"
+      ],
+      "verified": [
+        "_rooted_path only prepends root for relative paths, so absolute paths are not double-prefixed.",
+        "_paths_equal compares directly first, then resolves both sides, so relative and absolute forms of the same path compare equal.",
+        "_relative_to_root tries path.relative_to(root), then falls back to resolved forms for mixed relative/absolute inputs.",
+        "Isolated probe: _relative_to_root(Path('fixture/data/a.npz'), Path('fixture')) => 'data/a.npz'; absolute path under a relative root also => 'data/a.npz'.",
+        "A path outside the root raises ValueError from relative_to rather than producing an escaped or duplicated path, i.e. fail-closed.",
+        "The dedicated fixture test test_relative_non_dot_root_path_comparison exists and was inspected."
+      ]
+    },
+    "F8_provenance_accuracy": {
+      "status": "FAIL",
+      "requirement": "Correct assignment of passed, failed, skipped_cache_reuse, not_applicable, not_completed; cache reuse never claims FITS validation passed; FITS success distinguishable from later cache publication failure; every attempt records its own provenance and cleanup.",
+      "source_references": [
+        "src/features/tce_validation_pilot_run.py:219 _retrieve_with_retries",
+        "src/features/tce_validation_pilot_run.py:256 _retrieve_worker",
+        "src/features/tce_validation_pilot_run.py:285 _astropy_status_for_error",
+        "src/features/tce_validation_pilot_run.py:295 _retrieve_once_bounded (astropy assignment at 387-400)",
+        "src/data/lightcurve_loader.py:186 retrieve_lightcurve"
+      ],
+      "verified": [
+        "Cache reuse inside _retrieve_once_bounded sets astropy_validation='skipped_cache_reuse' and does not claim FITS validation passed.",
+        "A successful MAST download sets astropy_validation='passed'.",
+        "When cache validation fails after a download, the record preserves the FITS state (passed/failed/not_applicable) rather than overwriting it with a generic failure.",
+        "Errors classify to failed when 'fits' appears in the message and to not_completed otherwise.",
+        "Each attempt appends its own provenance record with its own cleanup status and error."
+      ],
+      "gaps_reproduced": [
+        {
+          "severity": "high",
+          "gap": "A retry that succeeds from cache is labeled download_success.",
+          "reproduction": "Isolated probe: _retrieve_with_retries with first attempt ValueError and second attempt RetrievalResult(source='cache') returns status='download_success', source='cache', attempts=2.",
+          "cause": "src/features/tce_validation_pilot_run.py:247 returns the literal 'download_success' whenever _retrieve_once_bounded returns a result, regardless of result.source.",
+          "impact": "The canary's retrieval_status then misrepresents a cache-reuse success as a download, and canary_passes accepts it under the download_success label."
+        }
+      ],
+      "residual_notes": [
+        "The retry-cache scenario requires the cache to become valid between the top-of-function _validated_cache check and the child process, which is a race, but it is reachable and the status mapping is unconditionally wrong when it happens.",
+        "Worker FITS validation is inferred from file presence rather than the validator return value (see F4 low-severity note)."
+      ]
+    }
+  },
+  "adversarial_checks": {
+    "broad_except_swallowing": [
+      "src/features/tce_validation_pilot_run.py:269 _retrieve_worker catches Exception and returns an error payload, which is intentional cross-process reporting.",
+      "scripts/tce_validation_pilot_step6c_canary.py:281-297 and 308-323 catch Exception around report writes and demotion; the demotion write itself swallows its exception with a bare 'except Exception: pass', which is the direct cause of the F3 double-failure PASS-Markdown residue.",
+      "scripts/tce_validation_pilot_step6c_canary.py:625-641 logs an archive failure and returns a FAIL dict without publishing or demoting (F3/F6 gap)."
+    ],
+    "finally_masking_original_failure": [
+      "src/features/tce_validation_pilot_run.py:371-385 finally records source files, cleans up, and closes the queue; cleanup errors are captured and re-raised after the original error path, so the original error text is retained in the recorded error string.",
+      "atomic_io.write_text_atomically finally unlinks a leftover temp file; it does not mask the original exception."
+    ],
+    "retry_after_partial_publication": [
+      "_retrieve_with_retries retries only retrieval, not array or report publication. A publication failure aborts the run; there is no partial-publication retry. The array writer validates before publish, so a failed publish cannot leave a partial array."
+    ],
+    "toctou": [
+      "Array/cache publication: closed by os.link / O_EXCL (F5).",
+      "Report publication: each file replace is atomic, but the two-file pair has a crash window (F3).",
+      "Archive: destination existence check followed by shutil.move is a minor TOCTOU for archive naming, but collisions only cause an incremented suffix, not data loss."
+    ],
+    "lock_release_failures": [
+      "recovery_lock swallows OSError during unlock and still closes the handle; the lock file is retained. A failed unlock is not reported, but process exit releases the OS lock."
+    ],
+    "report_paths_in_protected_inventory": [
+      "Report paths are under outputs/metrics, while the protected inventories are data/processed/lightcurves_tce/validation_pilot and data/raw/lightcurves. Reports are not included in the protected-data inventory."
+    ],
+    "hash_comparison_completeness": [
+      "verify_canary_integrity recursively inventories arrays, caches, and *.invalid and compares every original by relative path, size, and SHA-256. No original file is omitted from the comparison."
+    ],
+    "mock_bypass": [
+      "The focused suite uses mocks for retrieval, manifest, and process enumeration. The real Windows enumeration path and live Lightkurve download path are not exercised. F2 wrapper matching and F3 double-failure gaps were reproduced with isolated real code paths (not mocks of the matcher itself)."
+    ],
+    "pass_before_checks_complete": [
+      "canary_passes is evaluated before _publish_reports, with report_serialized/report_complete hardcoded True. The durable serialization outcome is not an input to the decision (F3/F4)."
+    ],
+    "scope_expansion": [
+      "_run_canary_locked filters the manifest and plan to exactly one KIC and requires exactly one TCE (scripts/tce_validation_pilot_step6c_canary.py:349-367). There is no loop over other TCEs. No route to automatic scope expansion beyond KIC 1724961 was found."
+    ]
+  },
+  "tests_inspected": {
+    "file": "tests/test_tce_validation_pilot_run.py",
+    "test_count": 40,
+    "method": "Static inspection of all 40 tests plus safe execution of the focused module (temp directories and mocks only).",
+    "names": [
+      "test_cache_write_is_atomic_and_round_trips",
+      "test_corrupt_array_is_rejected_and_interrupted_write_leaves_no_output",
+      "test_valid_existing_output_is_protected_and_detected",
+      "test_invalid_existing_output_requires_authorization",
+      "test_report_write_is_atomic",
+      "test_existing_outputs_are_reportable_without_metrics",
+      "test_valid_and_truncated_fits_are_distinguished",
+      "test_retrieval_uses_isolated_download_dir_and_no_stale_cache",
+      "test_corrupt_retry_then_success_and_exhaustion",
+      "test_timeout_reaps_child_and_cleans_attempt_directory",
+      "test_integrity_allows_one_new_canary_array",
+      "test_integrity_allows_one_new_canary_cache",
+      "test_integrity_rejects_unexpected_file_creation",
+      "test_integrity_rejects_existing_file_modification",
+      "test_active_recovery_detection_aborts",
+      "test_process_identity_avoids_substring_false_positives",
+      "test_windows_process_output_parser_fails_closed",
+      "test_process_enumeration_failure_is_not_silent",
+      "test_baseline_rejects_duplicate_missing_and_unexpected_records",
+      "test_integrity_rejects_deleted_original_and_changed_backup",
+      "test_scientific_array_validation_rejects_nan_populated_bin",
+      "test_invalid_canary_output_and_post_publish_failure_cannot_pass",
+      "test_nested_cache_artifacts_are_rejected_recursively",
+      "test_cleanup_failure_is_a_hard_attempt_failure",
+      "test_cleanup_failure_then_retry_preserves_earlier_diagnostics",
+      "test_pre_attempt_gate_runs_before_every_retry_and_can_abort",
+      "test_quoted_and_direct_path_process_matching",
+      "test_null_command_lines_are_handled_conservatively",
+      "test_recovery_lock_is_exclusive",
+      "test_concurrent_exclusive_publication_allows_only_one_winner",
+      "test_concurrent_array_publication_allows_only_one_winner",
+      "test_report_write_failure_never_leaves_a_pass_json",
+      "test_successful_report_publication_records_actual_statuses",
+      "test_setup_failure_serializes_a_fail_report",
+      "test_run_canary_archives_prior_evidence_and_delegates",
+      "test_relative_non_dot_root_path_comparison",
+      "test_provenance_states_distinguish_success_failure_skip_and_unknown",
+      "test_cache_validation_failure_preserves_fits_success",
+      "test_derived_scope_uses_actual_artifacts",
+      "test_run_canary_end_to_end_cache_hit_with_mocks"
+    ],
+    "coverage_gaps": [
+      "test_quoted_and_direct_path_process_matching does not cover powershell -Command wrappers or split inline imports.",
+      "test_report_write_failure_never_leaves_a_pass_json covers a single JSON failure, not the double failure where Markdown demotion also fails.",
+      "test_derived_scope_uses_actual_artifacts does not cover the failed-retrieval case with retrieval_status=None.",
+      "test_provenance_states_distinguish_success_failure_skip_and_unknown does not cover a retry success whose child result source is cache.",
+      "Concurrency tests are thread-based within one process, not multi-process."
+    ]
+  },
+  "tests_executed": {
+    "focused_module": "tests.test_tce_validation_pilot_run",
+    "command": "python -B -m unittest tests.test_tce_validation_pilot_run",
+    "result": "Ran 40 tests in 12.914s; OK",
+    "offline_only": true,
+    "network_access": false,
+    "project_data_written": false,
+    "note": "The focused module uses tempfile.TemporaryDirectory and mocks; it does not write to real project data paths.",
+    "full_suite_rerun": false,
+    "full_suite_rerun_reason": "Not rerun in this phase to avoid unnecessary execution; the readiness report's claim of 107 passed was not independently reproduced."
+  },
+  "adversarial_probes": {
+    "isolation": "Both probes ran in C:\\Users\\rootd\\AppData\\Local\\Temp\\opencode with tempfile.TemporaryDirectory; no project data path was used.",
+    "probe_1": {
+      "path": "C:\\Users\\rootd\\AppData\\Local\\Temp\\opencode\\audit_probe.py",
+      "results": {
+        "double_failure": {"json_exists": false, "markdown_exists": true, "markdown_claims_pass": true, "markdown_says_pending": false},
+        "json_failure_demotion_ok": {"json_exists": false, "markdown_claims_pass": false, "markdown_says_pending": true},
+        "preexisting_pass_json": {"json_exists": true, "json_decision": "PASS"},
+        "process_matching": {
+          "module": true,
+          "quoted_module": true,
+          "direct_script": true,
+          "cmd_c_module": true,
+          "powershell_command_module": false,
+          "runpy_substring": true,
+          "split_import": false,
+          "unrelated": false,
+          "module_py_suffix": false
+        },
+        "path_normalization": {"relative_non_dot": "data/a.npz", "absolute_under_relative_root": "data/a.npz"},
+        "lock": {"nested_rejected": true, "file_retained": true},
+        "exclusive_publish": {"overwrote": false, "destination": "original"}
+      }
+    },
+    "probe_2": {
+      "path": "C:\\Users\\rootd\\AppData\\Local\\Temp\\opencode\\audit_probe2.py",
+      "results": {
+        "queue_empty_race": {
+          "outcome": "RuntimeError: Retrieval worker produced no result; attempt files: attempt directory already removed",
+          "provenance_status": "failure",
+          "provenance_error": "Retrieval worker produced no result; attempt files: attempt directory already removed"
+        },
+        "retry_cache_hit_status": {"status": "download_success", "source": "cache", "attempts": 2},
+        "scope_on_failed_retrieval": {
+          "processed_kics": [],
+          "processed_tces": [],
+          "published_kics": [],
+          "published_tces": [],
+          "other_kics_processed_flag": false,
+          "remaining_71_tces_started_flag": false
+        }
+      },
+      "additional_gap": {
+        "severity": "medium",
+        "gap": "result_queue.empty() is used as a readiness signal before get().",
+        "source": "src/features/tce_validation_pilot_run.py:344-353",
+        "impact": "multiprocessing.Queue.empty() is documented as unreliable; a transient True while a result is in flight raises 'Retrieval worker produced no result' and converts a successful worker into a failed attempt. The probe reproduced this."
+      }
+    }
+  },
+  "untested_behavior": [
+    "No live NASA/MAST retrieval, so live FITS-to-cache provenance, real download timeouts, and Lightkurve behavior remain untested.",
+    "No live PowerShell Win32_Process enumeration; the process gate was tested only via parser/mocks and the isolated matcher probe.",
+    "No multi-process concurrent-run test; lock exclusivity across separate processes was not exercised live.",
+    "No live crash/power-loss test of the two-file report publication window.",
+    "No execution of the canary, the recovery runner, or any model training.",
+    "The full 107-test suite was not independently rerun; only the focused 40-test module was executed.",
+    "Hard-link behavior was tested on the local filesystem only; the exclusive-copy fallback was not forced on a filesystem that lacks hard links."
+  ],
+  "remaining_risks": [
+    {
+      "risk": "A concurrent recovery launched through a PowerShell wrapper or split inline import evades the process gate.",
+      "severity": "high",
+      "remediation": "Parse -Command/-c payloads recursively (unwrap nested shells), normalize package/module split imports, and treat any sensitive-process command line that cannot be confidently classified as fail-closed. Add wrapper and split-import cases to the process-matching tests."
+    },
+    {
+      "risk": "A double report-write failure leaves a PASS-claiming Markdown with no authoritative JSON.",
+      "severity": "high",
+      "remediation": "Write the authoritative JSON first to a temp file, then publish both via a single-directory transaction or write an explicit FAIL/PENDING sentinel before the final Markdown; on any demotion failure, remove the Markdown artifact and persist a separate failure marker. Never leave a PASS-derived Markdown without a durable PASS JSON."
+    },
+    {
+      "risk": "Archive failure leaves stale PASS reports persisted while the function returns FAIL only in memory.",
+      "severity": "high",
+      "remediation": "On archive failure, actively demote or quarantine existing report files (or refuse to run and write a failure marker), so a stale PASS artifact cannot be read as current evidence."
+    },
+    {
+      "risk": "Processed scope under-reports on failed retrieval.",
+      "severity": "high",
+      "remediation": "Set retrieval_status (or a separate attempt flag) before the first attempt and derive processed_kics/processed_tces from attempt records, not only from success."
+    },
+    {
+      "risk": "Retry cache-hit success is labeled download_success.",
+      "severity": "high",
+      "remediation": "Return a status derived from result.source (cache -> cache_hit/skipped_cache_reuse, mast -> download_success) and add a retry-cache test."
+    },
+    {
+      "risk": "Queue empty() race converts a successful retrieval into a failure.",
+      "severity": "medium",
+      "remediation": "Replace empty() with a bounded get() that tolerates queue.Empty, or join the child then drain the queue; add a race test."
+    },
+    {
+      "risk": "Lock path divergence for non-default root or cwd.",
+      "severity": "medium",
+      "remediation": "Resolve the lock path against the repository root in both entry points (or pass the same explicit lock path) and add a non-default-root concurrency test."
+    },
+    {
+      "risk": "PASS decision is computed with hardcoded serialization flags before publication.",
+      "severity": "medium",
+      "remediation": "Compute the final decision only after durable publication, using the actual serialization results."
+    },
+    {
+      "risk": "Incomplete source-module provenance in the run audit.",
+      "severity": "medium",
+      "remediation": "Hash all behavior-determining modules (atomic_io, lightcurve_loader, tce_validation_pilot_run, tce_validation_pilot_step6c) and the test file into the audit inputs."
+    },
+    {
+      "risk": "Two-file publication is not atomic as a pair; hard-crash window remains.",
+      "severity": "medium",
+      "remediation": "Publish a single combined manifest or use a write-ahead marker that unambiguously marks the run incomplete until the JSON is durable."
+    }
+  ],
+  "remediation_priority": [
+    "1. Fix F3: guarantee no persisted PASS-claiming artifact without a durable authoritative JSON, including double-failure and archive-failure paths.",
+    "2. Fix F2: close wrapper/split-import process-matching gaps and unify the lock path for all root/cwd forms.",
+    "3. Fix F4: derive scope from attempt state, not success only; hash all behavior-determining source modules.",
+    "4. Fix F8: derive retry status from result.source.",
+    "5. Fix the queue empty() race and compute PASS only after durable publication.",
+    "6. Re-run the full suite and add the missing regression tests, then re-audit."
+  ],
+  "artifacts_inspected": [
+    "src/features/tce_validation_pilot_step6c.py",
+    "scripts/tce_validation_pilot_step6c_canary.py",
+    "src/features/tce_validation_pilot_run.py",
+    "src/data/lightcurve_loader.py",
+    "src/features/atomic_io.py",
+    "src/features/tce_validation_pilot.py",
+    "tests/test_tce_validation_pilot_run.py",
+    "outputs/metrics/tce_validation_pilot_step6c5_readiness.json",
+    "outputs/metrics/tce_validation_pilot_step6c5_readiness.md",
+    "outputs/metrics/tce_validation_pilot_step6c5_static_audit.json",
+    "outputs/metrics/tce_validation_pilot_step6c5_static_audit.md",
+    "outputs/metrics/tce_validation_pilot_step6b_plan.json",
+    "outputs/metrics/tce_validation_pilot_recovery_pre_hashes.json",
+    "data/processed/lightcurves_tce/tce_manifest.jsonl",
+    "outputs/metrics/archive/tce_validation_pilot_step6c_canary.prior-20261112T055711Z.json",
+    "outputs/metrics/archive/tce_validation_pilot_step6c_canary.prior-20261112T055711Z.md"
+  ],
+  "artifacts_created": [
+    "outputs/metrics/tce_validation_pilot_step6c6_independent_audit.json",
+    "outputs/metrics/tce_validation_pilot_step6c6_independent_audit.md"
+  ],
+  "authorization_status": {
+    "step6c7_canary_authorized_by_this_audit": false,
+    "note": "This audit does not authorize execution. Step 6C.7 single-KIC canary execution requires separate explicit user approval, and the current NO-GO decision means remediation and re-audit are required first."
+  }
+}

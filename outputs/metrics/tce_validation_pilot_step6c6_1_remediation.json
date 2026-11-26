@@ -1,0 +1,420 @@
+{
+  "step": "6C.6.1",
+  "report_type": "independent_audit_remediation",
+  "audit_subject": "Step 6C.6 independent audit findings F2, F3, F4, F8, and worker-result queue race",
+  "generated_at_utc": "2026-11-13T04:27:17.092287+00:00",
+  "decision": "GO",
+  "decision_scope": "fresh independent audit only",
+  "step6c7_authorized": false,
+  "execution_performed": false,
+  "network_accessed": false,
+  "recovery_performed": false,
+  "model_training_performed": false,
+  "execution_confirmations": {
+    "canary_entry_point_invoked": false,
+    "canary_or_recovery_process_started": false,
+    "nasa_or_mast_accessed": false,
+    "network_retrieval_attempted": false,
+    "recovery_executed_for_any_kic_or_tce": false,
+    "model_training_executed": false,
+    "target_array_created": false,
+    "target_cache_created": false,
+    "existing_pilot_arrays_modified": false,
+    "raw_caches_modified": false,
+    "invalid_backup_modified": false,
+    "archived_canary_evidence_modified": false,
+    "step6c5_readiness_or_audit_reports_modified": false,
+    "tests_used_isolated_temporary_directories": true,
+    "scope_expanded_beyond_kic_1724961": false,
+    "note": "The canary module was imported and exercised only through isolated mocks and temporary directories. Its main entry point was not invoked."
+  },
+  "findings": [
+    {
+      "id": "F2",
+      "title": "Process detection and canonical lock identity",
+      "status": "fixed",
+      "reproduced_defects": [
+        "PowerShell-wrapped commands such as powershell -Command \"python -m ...\" were not detected.",
+        "Split inline imports such as 'from src.features import tce_validation_pilot_run' were not detected.",
+        "Quoted and escaped Windows command tokens were not normalized consistently.",
+        "Matching relied on exclusive substring checks and could miss wrapped or aliased invocations.",
+        "Lock paths were derived differently for non-default roots and working directories.",
+        "Inaccessible sensitive process information did not always fail closed."
+      ],
+      "implementation": [
+        "Added canonical project identity helpers in src/features/atomic_io.py: project_root(), canonical_path(), canonical_lock_path().",
+        "Both the runner and the canary now derive the recovery lock through canonical_path(), so relative lock paths resolve against the same project root.",
+        "Reworked process matching in src/features/tce_validation_pilot_step6c.py with quote/escape normalization, tokenization, recursive shell-wrapper unwrapping, split-import matching, runpy.run_module matching, and exact script/module identity checks.",
+        "Added detection for -Command, /c, -c, and -EncodedCommand wrappers.",
+        "Unparseable sensitive command lines and empty process enumeration now fail closed.",
+        "The canary rechecks the process gate before every retrieval attempt, before array publication, and immediately before report publication."
+      ],
+      "tests": [
+        "test_powershell_wrapped_recovery_is_detected",
+        "test_split_inline_import_is_detected",
+        "test_unparseable_sensitive_command_fails_closed",
+        "test_canonical_lock_path_is_cwd_independent",
+        "test_quoted_and_direct_path_process_matching",
+        "test_process_identity_avoids_substring_false_positives",
+        "test_process_enumeration_failure_is_not_silent",
+        "test_pre_attempt_gate_runs_before_every_retry_and_can_abort",
+        "test_recovery_lock_is_exclusive"
+      ],
+      "probe_evidence": {
+        "true_cases_checked": 11,
+        "false_cases_checked": 7,
+        "result": "PROBE_OK",
+        "cases": [
+          "powershell -Command \"python -m src.features.tce_validation_pilot_run\"",
+          "pwsh -Command \"py scripts\\tce_validation_pilot_step6c_canary.py\"",
+          "cmd.exe /c \"python -m src.features.tce_validation_pilot_run\"",
+          "python -c \"from src.features import tce_validation_pilot_run as r; r.main()\"",
+          "python -c \"import src.features.tce_validation_pilot_step6c as s\"",
+          "python -c \"import runpy; runpy.run_module('src.features.tce_validation_pilot_run')\"",
+          "powershell -EncodedCommand <base64 utf-16-le payload>",
+          "quoted absolute python.exe paths",
+          "direct recovery script paths",
+          "nested powershell/cmd wrappers",
+          "unrelated modules, scripts, and lookalike names must not match"
+        ]
+      },
+      "remaining_limitation": "The matcher covers the reproduced wrappers and common Windows invocations. Arbitrary runtime obfuscation (for example eval/getattr-constructed module names or encoded payloads not passed through a recognized switch) is not exhaustively detectable."
+    },
+    {
+      "id": "F3",
+      "title": "Report publication and stale PASS prevention",
+      "status": "fixed",
+      "publication_protocol": [
+        "provisional Markdown",
+        "provisional JSON",
+        "verification that provisional artifacts are PENDING and not PASS",
+        "authoritative JSON",
+        "commit marker containing the SHA-256 of the authoritative JSON",
+        "final Markdown derivative",
+        "publication status sidecar with final per-artifact statuses"
+      ],
+      "authority": "A PASS is authoritative only when the JSON is complete, its publication state is committed, and its SHA-256 matches the commit marker.",
+      "implementation": [
+        "Added _commit_path(), _publication_is_committed(), _invalidate_existing_publication(), _write_commit_marker(), _verify_pending_publication(), _verify_authoritative_json(), and _verify_commit_marker().",
+        "Provisional artifacts use decision PENDING, report_complete false, and publication.state pending.",
+        "Failure markers use decision INVALID, report_complete false, and publication.state failed.",
+        "Every publication stage records its actual status in publication.artifacts.",
+        "Commit invalidation failure overwrites the prior JSON with an INVALID marker so a surviving marker hash cannot match.",
+        "Archive failure removes the prior commit marker and writes INVALID reports before returning FAIL.",
+        "The final Markdown is explicitly documented as a derivative that never authorizes PASS.",
+        "JSON and Markdown are not claimed to be atomically published as a pair."
+      ],
+      "failure_injection_results": [
+        {
+          "stage": "provisional Markdown write",
+          "observed": "No committed PASS; INVALID JSON and Markdown written; commit marker absent.",
+          "passed": true
+        },
+        {
+          "stage": "provisional JSON write",
+          "observed": "No committed PASS; INVALID JSON and Markdown written; commit marker absent.",
+          "passed": true
+        },
+        {
+          "stage": "provisional verification",
+          "observed": "No committed PASS; INVALID JSON and Markdown written; commit marker absent.",
+          "passed": true
+        },
+        {
+          "stage": "authoritative JSON write",
+          "observed": "No committed PASS; INVALID JSON and Markdown written; commit marker absent.",
+          "passed": true
+        },
+        {
+          "stage": "authoritative verification",
+          "observed": "No committed PASS; INVALID JSON and Markdown written; commit marker absent.",
+          "passed": true
+        },
+        {
+          "stage": "commit marker write",
+          "observed": "No committed PASS; INVALID JSON and Markdown written; commit marker absent.",
+          "passed": true
+        },
+        {
+          "stage": "final Markdown write",
+          "observed": "Authoritative JSON and commit marker remain valid; provisional Markdown stays PENDING; sidecar records markdown_final failed.",
+          "passed": true
+        },
+        {
+          "stage": "publication status sidecar write",
+          "observed": "Authoritative JSON and commit marker remain valid; final Markdown contains PASS; sidecar failure is recorded.",
+          "passed": true
+        },
+        {
+          "stage": "repeated write failure during demotion",
+          "observed": "No PASS Markdown; no committed PASS JSON.",
+          "passed": true
+        },
+        {
+          "stage": "commit invalidation failure",
+          "observed": "Stale PASS JSON overwritten with INVALID; surviving marker hash no longer matches.",
+          "passed": true
+        },
+        {
+          "stage": "archive failure",
+          "observed": "Prior commit marker removed; stale PASS JSON overwritten with INVALID; Markdown no longer claims PASS.",
+          "passed": true
+        },
+        {
+          "stage": "pre-existing PASS JSON without commit marker",
+          "observed": "Not considered committed or authoritative.",
+          "passed": true
+        }
+      ],
+      "tests": [
+        "test_failure_at_each_publication_stage_never_commits_pass",
+        "test_verification_failure_never_commits_pass",
+        "test_double_report_write_failure_never_leaves_pass_markdown",
+        "test_preexisting_pass_json_cannot_validate_without_commit_marker",
+        "test_commit_invalidation_failure_cannot_leave_stale_pass_valid",
+        "test_archive_failure_invalidates_stale_pass_report",
+        "test_commit_marker_is_required_and_matches_json",
+        "test_successful_report_publication_records_actual_statuses",
+        "test_report_write_failure_never_leaves_a_pass_json"
+      ],
+      "remaining_limitation": "The JSON and Markdown are separate files. Authority is intentionally concentrated in the JSON plus commit marker; a final-Markdown failure leaves a visibly PENDING Markdown and a sidecar status rather than silently claiming a complete pair."
+    },
+    {
+      "id": "F4",
+      "title": "Audit evidence and scope provenance",
+      "status": "fixed",
+      "implementation": [
+        "Failed retrieval now retains planned, attempted, completed, failed, and published KIC/TCE scope through _derive_scope().",
+        "Attempt records are preserved even when retrieval raises, because provenance is read after the failure path.",
+        "The audit hashes all behavior-determining modules: atomic_io, lightcurve_loader, tce_validation_pilot, tce_validation_pilot_run, tce_validation_pilot_step6c, preprocessing.lightcurve, preprocessing.phase_fold, the canary script, and the focused test file.",
+        "Hardcoded report_serialized and report_complete inputs were removed from canary_passes().",
+        "Statuses are derived from observed retrieval, array validation, integrity checks, and publication results.",
+        "The audit records exact input hashes, retrieval configuration, lock path, process-gate stages, archive status, and scope."
+      ],
+      "tests": [
+        "test_failed_retrieval_records_attempted_scope",
+        "test_source_hash_changes_when_module_changes",
+        "test_derived_scope_uses_actual_artifacts",
+        "test_invalid_canary_output_and_post_publish_failure_cannot_pass",
+        "test_array_publication_failure_cannot_pass"
+      ],
+      "source_modules_hashed": [
+        "src/features/atomic_io.py",
+        "src/data/lightcurve_loader.py",
+        "src/features/tce_validation_pilot.py",
+        "src/features/tce_validation_pilot_run.py",
+        "src/features/tce_validation_pilot_step6c.py",
+        "src/preprocessing/lightcurve.py",
+        "src/preprocessing/phase_fold.py",
+        "scripts/tce_validation_pilot_step6c_canary.py",
+        "tests/test_tce_validation_pilot_run.py"
+      ]
+    },
+    {
+      "id": "F8",
+      "title": "Retrieval and publication provenance",
+      "status": "fixed",
+      "implementation": [
+        "Added _retrieval_status_for_source() and _retrieval_status_for_result(): source cache maps to cache_reuse; source mast maps to download_success.",
+        "The cache loader always reports source=cache, so the worker's observed source is preserved when loading a freshly published cache; a fresh download is not mislabeled as cache reuse.",
+        "Retry success through an already validated cache is labeled cache_reuse, never download_success.",
+        "Per-attempt provenance records source, fits_validation, astropy_validation, cache_validation, cache_preexisting, cache_publication, worker_state, cleanup_status, status, and retrieval_status.",
+        "Final TCE outcome is recorded separately from per-attempt provenance.",
+        "The worker payload records whether the cache pre-existed, whether it was published, and whether FITS files were validated.",
+        "Failed attempts, skipped cache validation, and not-completed stages are represented explicitly."
+      ],
+      "tests": [
+        "test_retry_cache_reuse_is_not_labeled_download_success",
+        "test_first_attempt_download_then_failure_second_cache_reuse",
+        "test_cache_publication_failure_preserves_fits_success_and_status",
+        "test_worker_payload_distinguishes_fits_and_cache_publication",
+        "test_cache_validation_failure_preserves_fits_success",
+        "test_provenance_states_distinguish_success_failure_skip_and_unknown",
+        "test_run_canary_end_to_end_cache_hit_with_mocks"
+      ]
+    },
+    {
+      "id": "WORKER_QUEUE_RACE",
+      "title": "Deterministic worker-result collection",
+      "status": "fixed",
+      "implementation": [
+        "Replaced result_queue.empty() with a multiprocessing.Pipe result channel.",
+        "Retained a bounded Queue.get(timeout=5) fallback for test doubles and contexts without Pipe.",
+        "Worker states distinguish success, exception, timeout, missing result, and not_started.",
+        "A successful worker is no longer converted to a failed attempt because queue state was sampled too early.",
+        "Child-process termination, join, channel closure, and attempt-directory cleanup remain in a finally block.",
+        "A 50-iteration regression test reproduces the scheduling race with an unreliable empty() implementation."
+      ],
+      "tests": [
+        "test_queue_empty_race_does_not_fail_successful_worker",
+        "test_pipe_result_channel_reports_success_and_missing_result",
+        "test_timeout_reaps_child_and_cleans_attempt_directory"
+      ]
+    }
+  ],
+  "source_files_changed": [
+    {
+      "path": "src/features/atomic_io.py",
+      "size_bytes": 5866,
+      "sha256": "9d1a5a294c1d6bafedf8929592ae775a191827ae3de42118650ebcbe63cae42d",
+      "changes": "Canonical project root, path, and lock helpers."
+    },
+    {
+      "path": "src/features/tce_validation_pilot_step6c.py",
+      "size_bytes": 26845,
+      "sha256": "c45e6d4b612c42ae0614bfdbf1ddc1952fc5d570f1fee26e8bfd4491794e7b42",
+      "changes": "Robust process matching, fail-closed enumeration, and removal of hardcoded PASS inputs."
+    },
+    {
+      "path": "src/features/tce_validation_pilot_run.py",
+      "size_bytes": 44301,
+      "sha256": "d19778eb20b0dba00693fbd3ffa523c5268bc8ef0f2450a93137abb15566ff93",
+      "changes": "Pipe-based worker results, bounded queue fallback, provenance statuses, canonical lock path, and --root support."
+    },
+    {
+      "path": "scripts/tce_validation_pilot_step6c_canary.py",
+      "size_bytes": 41560,
+      "sha256": "d95ce132e66ccf7c861b40c4648ef31f09c083c5fd97997441851d954c9c4252",
+      "changes": "Commit-marker publication protocol, archive-failure invalidation, scope derivation, source hashing, process rechecks, and canonical lock path."
+    },
+    {
+      "path": "tests/test_tce_validation_pilot_run.py",
+      "size_bytes": 90423,
+      "sha256": "2f611a6e5ec72dde0d4af833331854e98363920d05777595871ef1477c179865",
+      "changes": "Remediation regression tests and updated publication assertions."
+    }
+  ],
+  "tests_executed": {
+    "focused_command": "python -B -m unittest tests.test_tce_validation_pilot_run",
+    "focused_result": "Ran 59 tests; OK",
+    "full_command": "python -B -m unittest discover -s tests -p \"test_*.py\"",
+    "full_result": "Ran 126 tests; OK",
+    "syntax_command": "python -B -m py_compile src/features/atomic_io.py src/features/tce_validation_pilot_step6c.py src/features/tce_validation_pilot_run.py scripts/tce_validation_pilot_step6c_canary.py tests/test_tce_validation_pilot_run.py",
+    "syntax_result": "SYNTAX_OK",
+    "isolated_probes": [
+      "F2/F8 process-matching and provenance probe: 11 expected-true and 7 expected-false cases; PROBE_OK",
+      "Read-only baseline, archive, prior-report, target-absence, and process-gate probe: BASELINE_OK"
+    ]
+  },
+  "baseline_integrity": {
+    "baseline_file": "outputs/metrics/tce_validation_pilot_recovery_pre_hashes.json",
+    "baseline_sha256": "f09dac151e0b3d6b056b150abf2fad4740a82574b2938a471f638e1f44e21edb",
+    "plan_file": "outputs/metrics/tce_validation_pilot_step6b_plan.json",
+    "plan_sha256": "259319653d4067177036e2bfd82794295c894ffa7da06aae6211a36ba1eca271",
+    "manifest_file": "data/processed/lightcurves_tce/tce_manifest.jsonl",
+    "manifest_sha256": "5df6ca7f9fa554eea6c5b1e0fc6ed625db2d5f2c1e71656bc1d39ae600fa4d6c",
+    "arrays": 127,
+    "caches": 76,
+    "invalid_backups": 1,
+    "baseline_normalized_counts": {
+      "arrays": 127,
+      "caches": 76,
+      "invalid_backups": 1
+    },
+    "all_checks_pass": true,
+    "modified_arrays": [],
+    "deleted_arrays": [],
+    "unexpected_array_files": [],
+    "unexpected_array_directories": [],
+    "modified_caches": [],
+    "deleted_caches": [],
+    "unexpected_cache_files": [],
+    "unexpected_cache_directories": [],
+    "invalid_backup_match": true,
+    "unexpected_invalid_backups": [],
+    "target_array": "data/processed/lightcurves_tce/validation_pilot/train/q1_q17_dr24_tce__q1_q17_dr24_tce__1724961__1.npz",
+    "target_array_absent": true,
+    "target_cache": "data/raw/lightcurves/kic_1724961.npz",
+    "target_cache_absent": true
+  },
+  "archive_integrity": {
+    "archive_directory": "outputs/metrics/archive",
+    "files": [
+      {
+        "path": "outputs/metrics/archive/tce_validation_pilot_step6c_canary.prior-20261112T055711Z.json",
+        "size_bytes": 13713,
+        "sha256": "c613aa1be2ee3024911f4477e35911498f83d3f49aa29b3a4896f870005ff64d",
+        "matches_pre_remediation": true
+      },
+      {
+        "path": "outputs/metrics/archive/tce_validation_pilot_step6c_canary.prior-20261112T055711Z.md",
+        "size_bytes": 11728,
+        "sha256": "104a0683d156c532aa6f1e431eca10a2b208c57c756b5d70608ee12a37312970",
+        "matches_pre_remediation": true
+      }
+    ],
+    "all_match_pre_remediation": true
+  },
+  "prior_report_integrity": {
+    "step6c5_readiness_json": {
+      "path": "outputs/metrics/tce_validation_pilot_step6c5_readiness.json",
+      "size_bytes": 9018,
+      "sha256": "46a698c184e293a9518ea810ff052b9a355147603bd52ccc680db8a5e72ba256",
+      "matches_pre_remediation": true
+    },
+    "step6c5_readiness_md": {
+      "path": "outputs/metrics/tce_validation_pilot_step6c5_readiness.md",
+      "size_bytes": 3934,
+      "sha256": "92b803080d8f41fedbac852afeb19e8d148df83001f4f1ddcfad749e8c964dd7",
+      "matches_pre_remediation": true
+    },
+    "step6c5_static_audit_json": {
+      "path": "outputs/metrics/tce_validation_pilot_step6c5_static_audit.json",
+      "size_bytes": 7547,
+      "sha256": "6eb196bcaea67d571f2d9a62705f595b77c73b5808d9dbd9f80fef072985f27c",
+      "matches_pre_remediation": true
+    },
+    "step6c5_static_audit_md": {
+      "path": "outputs/metrics/tce_validation_pilot_step6c5_static_audit.md",
+      "size_bytes": 3431,
+      "sha256": "63c00e2a3f1f182b706bccf6c2ec0d7bcc67e15301d7db0d05d82ef849add222",
+      "matches_pre_remediation": true
+    },
+    "all_unchanged": true
+  },
+  "process_gate": {
+    "active_recovery_processes": [],
+    "excluded_pids": [
+      "self",
+      "parent"
+    ],
+    "enumeration_method": "PowerShell Get-CimInstance Win32_Process with JSON-lines parsing",
+    "empty_enumeration_fails_closed": true,
+    "inaccessible_sensitive_process_info_fails_closed": true,
+    "rechecks_before_each_retry": true,
+    "recheck_before_array_publication": true,
+    "recheck_before_report_publication": true
+  },
+  "scope": {
+    "target_kic": "1724961",
+    "target_tce": "q1_q17_dr24_tce:q1_q17_dr24_tce:1724961:1",
+    "execution_scope": "none; no canary or recovery was executed",
+    "remediation_audit_scope": [
+      "src/features/atomic_io.py",
+      "src/features/tce_validation_pilot_step6c.py",
+      "src/features/tce_validation_pilot_run.py",
+      "scripts/tce_validation_pilot_step6c_canary.py",
+      "tests/test_tce_validation_pilot_run.py"
+    ],
+    "scope_expanded_beyond_kic_1724961": false,
+    "other_kics_processed": false,
+    "remaining_71_tces_started": false
+  },
+  "remaining_limitations": [
+    "The JSON and Markdown reports are separate artifacts. PASS authority is the complete authoritative JSON plus its matching commit marker; the Markdown is a derivative and is never the authority.",
+    "A final-Markdown write failure leaves a provisional PENDING Markdown and records markdown_final=failed in the publication status sidecar while the authoritative JSON remains valid.",
+    "Process matching covers the reproduced wrappers, split imports, quoted paths, and encoded commands. Arbitrary runtime obfuscation is not exhaustively detectable.",
+    "The worker result channel uses a Pipe and a bounded 5-second post-join poll/queue fallback. A child that exits without producing a payload is treated as a missing result; a child that hangs is terminated at the configured timeout.",
+    "Baseline integrity is hash-based against the Step 5E pre-recovery inventory; it does not re-validate the scientific content of every historical array.",
+    "No canary, recovery, network retrieval, or model training was performed, so no runtime canary outcome is claimed by this report."
+  ],
+  "authorization_status": {
+    "fresh_independent_audit": "GO",
+    "canary_execution": "NOT AUTHORIZED",
+    "step6c7": "NOT AUTHORIZED",
+    "recovery": "NOT AUTHORIZED",
+    "network_retrieval": "NOT AUTHORIZED",
+    "model_training": "NOT AUTHORIZED",
+    "next_action": "Stop and wait for a new independent audit and separate explicit user approval."
+  }
+}

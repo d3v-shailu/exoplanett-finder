@@ -1,0 +1,43 @@
+{
+  "binary_label_conflict_sample_count": 195,
+  "binary_label_counts": {
+    "0": 12137,
+    "1": 3600
+  },
+  "duplicate_sample_id_check": {
+    "checked": true,
+    "passed": true,
+    "scope": "complete_manifest"
+  },
+  "manifest_path": "data\\processed\\lightcurves_tce\\tce_manifest.jsonl",
+  "manifest_row_count": 15737,
+  "original_label_conflict_sample_count": 1232,
+  "original_label_counts": {
+    "AFP": 9596,
+    "NTP": 2541,
+    "PC": 3600
+  },
+  "raw_row_count": 20367,
+  "rejected_row_count": 4630,
+  "rejection_reason_counts": {
+    "Unsupported original TCE label: UNK": 4630
+  },
+  "rejection_report_path": "outputs\\metrics\\tce_manifest_rejections.json",
+  "split_kic_counts": {
+    "test": 987,
+    "train": 7892,
+    "validation": 986
+  },
+  "split_leakage_check": {
+    "checked": true,
+    "passed": true,
+    "scope": "kepid"
+  },
+  "split_row_counts": {
+    "test": 1587,
+    "train": 12572,
+    "validation": 1578
+  },
+  "unique_kic_count": 9865,
+  "validation_test_data_used": false
+}

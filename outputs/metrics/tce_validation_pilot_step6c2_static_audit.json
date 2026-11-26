@@ -1,0 +1,117 @@
+{
+  "step": "6C.2",
+  "decision": "NO-GO",
+  "execution_performed": false,
+  "network_access": false,
+  "project_data_modified": false,
+  "scope": [
+    "src/features/tce_validation_pilot_step6c.py",
+    "scripts/tce_validation_pilot_step6c_canary.py",
+    "tests/test_tce_validation_pilot_run.py",
+    "outputs/metrics/tce_validation_pilot_step6c_readiness.json",
+    "outputs/metrics/tce_validation_pilot_step6c_readiness.md"
+  ],
+  "confirmed_safeguards": [
+    "The canary target KIC is a fixed constant: 1724961.",
+    "The script selects exactly one manifest TCE and exactly one Step 6B planned TCE before retrieval.",
+    "The target output is rejected if it already exists.",
+    "The retrieval gate is placed immediately before _retrieve_with_retries.",
+    "Original files are compared individually by relative path, size, and SHA-256.",
+    "The invalid backup is compared by size and SHA-256.",
+    "Unexpected files, deletions, and modifications are represented in integrity results.",
+    "Only the caller-supplied expected array/cache paths can be treated as permitted additions.",
+    "Canary metadata checks include sample ID, KIC, split, original label, binary label, and 2001/201 dimensions.",
+    "Atomic array and report writes are reused.",
+    "The canary does not iterate over remaining TCEs or other KICs.",
+    "Offline tests cover permitted additions, unexpected creation, modification, active-process abort, invalid output, and post-publication failure gating."
+  ],
+  "findings": [
+    {
+      "id": "C2-001",
+      "severity": "high",
+      "area": "baseline integrity",
+      "finding": "The verifier does not require exactly 127 baseline arrays and 76 baseline caches, nor does it reject duplicate baseline relative paths. _baseline_map silently overwrites duplicate paths.",
+      "impact": "A truncated or tampered baseline could cause a subset of real files to go unchecked while all_checks_pass remains true.",
+      "recommended_fix": "Validate baseline cardinality, uniqueness, path roots, validation_status, and expected counts before comparison; reject malformed baselines."
+    },
+    {
+      "id": "C2-002",
+      "severity": "high",
+      "area": "failure safety",
+      "finding": "Baseline loading, manifest/plan loading, pre-integrity verification, post-integrity verification, canary validation, and report writes are partly outside a guaranteed finalization boundary.",
+      "impact": "An unexpected exception can terminate without a serialized failure report. A report-write failure raises rather than producing a controlled non-PASS result.",
+      "recommended_fix": "Wrap the complete canary lifecycle in a top-level try/finally, capture all setup/postflight exceptions, and make report publication failure explicit and non-PASS while preserving the original exception diagnostics."
+    },
+    {
+      "id": "C2-003",
+      "severity": "medium",
+      "area": "active process detection",
+      "finding": "Process matching uses substring markers (tce_validation_pilot_run and step6c_canary), not exact module/script identity.",
+      "impact": "False positives are possible for unrelated command lines containing the marker; false negatives remain possible for wrappers or renamed launchers that execute the recovery runner without the marker.",
+      "recommended_fix": "Parse executable/module/script arguments and match approved recovery entry points exactly, while excluding only the current PID. Add tests for wrapper, renamed, substring, and command-line-argument cases."
+    },
+    {
+      "id": "C2-004",
+      "severity": "medium",
+      "area": "canary validation",
+      "finding": "The canary array validator checks identity and dimensions but does not independently validate finite-value/count conventions or all required metadata fields beyond the listed fields.",
+      "impact": "A structurally valid but scientifically invalid array could pass the canary metadata gate.",
+      "recommended_fix": "Reuse or expose a complete array validator that checks required keys, phase shapes, count non-negativity/integer semantics, finite populated flux values, and allowed empty-bin NaN behavior."
+    },
+    {
+      "id": "C2-005",
+      "severity": "medium",
+      "area": "cache/FITS provenance",
+      "finding": "The canary report records cache path/hash/size through integrity output, but does not record retrieval source, FITS validation diagnostics, or an explicit association between the validated FITS attempt and the published cache.",
+      "impact": "Post-run provenance is incomplete even though the lower-level retrieval path performs FITS/cache validation.",
+      "recommended_fix": "Propagate attempt diagnostics, retrieval source, cache validation result, and the isolated-download provenance into the canary report."
+    },
+    {
+      "id": "C2-006",
+      "severity": "low",
+      "area": "test coverage",
+      "finding": "The tests use mocked process lines and temporary files; they do not exercise the real Windows PowerShell process query, baseline cardinality, invalid-backup deletion/change, permitted-path mismatch, report-write failure, or setup-time failure serialization.",
+      "impact": "Windows-specific parsing and several fail-closed requirements remain unverified.",
+      "recommended_fix": "Add offline parser tests with captured PowerShell output and injected subprocess failures, plus fixture tests for every missing/modified/duplicate baseline and report-publication failure."
+    }
+  ],
+  "test_audit": {
+    "focused_reported": "16 passed, 2 warnings",
+    "full_reported": "83 passed, 13 subtests, 3 warnings",
+    "tests_exercise": [
+      "One permitted new array",
+      "One permitted new cache",
+      "Unexpected array creation",
+      "Existing array modification",
+      "Active process positive detection using mocked input",
+      "Invalid canary metadata",
+      "Post-publication failure cannot pass"
+    ],
+    "not_real_windows_behavior": [
+      "PowerShell process enumeration and output parsing",
+      "PID exclusion against real process listings",
+      "Subprocess failure/permission behavior"
+    ],
+    "missing_edge_cases": [
+      "Baseline count and duplicate-path validation",
+      "Deleted original array/cache",
+      "Modified invalid backup",
+      "Unexpected new cache",
+      "Wrong permitted array/cache path",
+      "Report serialization failure",
+      "Unexpected setup/postflight exception",
+      "Malformed NPZ with invalid finite/count conventions"
+    ]
+  },
+  "recommendation": {
+    "status": "NO-GO",
+    "reason": "The current implementation is not sufficiently fail-closed for controlled recovery authorization.",
+    "precise_fixes_required": [
+      "Validate exact baseline inventory cardinality and uniqueness.",
+      "Make all setup, retrieval, publication, verification, and report-finalization errors serialize a failure report where possible.",
+      "Replace substring process matching with exact approved runner identity matching.",
+      "Add complete scientific NPZ validation and provenance diagnostics.",
+      "Add the missing offline edge-case tests."
+    ]
+  }
+}

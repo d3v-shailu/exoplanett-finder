@@ -1,0 +1,12 @@
+[
+  {
+    "kepid": "999",
+    "reasons": [
+      "missing_split_assignment"
+    ],
+    "rowid": "1",
+    "source_row": 161,
+    "tce_delivname": "q1_q17_dr24_tce",
+    "tce_plnt_num": "1"
+  }
+]

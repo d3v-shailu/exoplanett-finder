@@ -1,0 +1,57 @@
+{
+  "step": "6C.3",
+  "decision": "GO_WITH_SEPARATE_APPROVAL",
+  "execution_performed": false,
+  "network_access": false,
+  "project_data_modified": false,
+  "baseline_audit": {
+    "arrays": 127,
+    "caches": 76,
+    "invalid_backups": 1,
+    "schema_and_files_validated": true,
+    "duplicate_paths_rejected": true,
+    "duplicate_sample_identity_rejected": true,
+    "missing_files_rejected": true,
+    "unexpected_entries_rejected": true
+  },
+  "confirmed_fixes": [
+    "Exact baseline counts and accepted status values are enforced.",
+    "Baseline paths, sizes, SHA-256 values, validation statuses, and file existence are checked.",
+    "Duplicate paths and duplicate identity values are rejected.",
+    "Original files are compared individually; deletions, replacements, and modifications fail.",
+    "Additional invalid backups and arbitrary temporary files are rejected.",
+    "Windows process output is parsed as JSON lines and fails closed on malformed or incomplete data.",
+    "Recovery identity matches exact approved modules or the exact Step 6C script name.",
+    "The canary enforces the manifest-derived output path and exact KIC 1724961 cache path.",
+    "Scientific NPZ validation checks schema, metadata, dimensions, phases, counts, populated finiteness, empty-bin NaNs, and ephemeris scalars.",
+    "Retrieval attempts capture isolated download directories, FITS paths, sizes, SHA-256 values, Astropy status, and cache status.",
+    "Setup and processing exceptions are converted to failure reports where the filesystem permits.",
+    "Report publication failure cannot produce PASS.",
+    "The canary remains fixed to one KIC/TCE and never launches the remaining 71 TCEs."
+  ],
+  "tests": {
+    "focused": "22 passed, 2 warnings",
+    "full": "89 passed, 13 subtests, 3 warnings",
+    "syntax": "passed",
+    "offline_only": true,
+    "coverage": [
+      "baseline duplicate, malformed, missing, and unexpected records",
+      "deleted and modified original files",
+      "changed invalid backup",
+      "unexpected array/cache/temp files",
+      "exact and false-positive/false-negative process identities",
+      "malformed Windows process output and enumeration failure",
+      "invalid scientific NPZ values and dimensions",
+      "permitted array/cache additions",
+      "post-publication and report-serialization gating",
+      "isolated FITS provenance capture on timeout"
+    ]
+  },
+  "remaining_limitations": [
+    "No live NASA/MAST retrieval was performed.",
+    "Successful live FITS-to-cache provenance was not exercised against the network.",
+    "If the filesystem prevents all report writes, no tool can guarantee persistence; the process fails non-zero and never returns PASS.",
+    "Windows process tests are offline parser/mocking tests; a read-only real process probe found no active recovery process."
+  ],
+  "recommendation": "GO only after separate explicit approval for the single-KIC canary; do not authorize the remaining 71 TCEs automatically."
+}

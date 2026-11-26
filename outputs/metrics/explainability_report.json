@@ -1,0 +1,31 @@
+{
+  "data_split": "validation",
+  "excluded_columns": [
+    "kepid",
+    "label",
+    "av_training_set",
+    "av_pred_class",
+    "av_pp_*"
+  ],
+  "feature_importance": [
+    {
+      "feature": "tce_period",
+      "mean": 0.3230077256345373,
+      "std": 0.015219886392306264
+    },
+    {
+      "feature": "tce_duration",
+      "mean": 0.10992674545663675,
+      "std": 0.00653599757929505
+    },
+    {
+      "feature": "tce_depth",
+      "mean": 0.10708726324668358,
+      "std": 0.006489689526276538
+    }
+  ],
+  "method": "sklearn.inspection.permutation_importance",
+  "n_repeats": 10,
+  "random_state": 42,
+  "scoring": "roc_auc"
+}

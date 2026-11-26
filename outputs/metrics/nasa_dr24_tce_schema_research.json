@@ -1,0 +1,210 @@
+{
+  "audit_scope": {
+    "code_or_data_modified": false,
+    "local_sources": [
+      "data\\raw\\tce\\q1_q17_dr24_tce.csv",
+      "data\\processed\\train.csv",
+      "outputs\\metrics\\tce_association_audit.json",
+      "outputs\\metrics\\conflicting_tce_label_investigation.json"
+    ],
+    "project": "D:\\Exoplanet-Finder",
+    "read_only": true
+  },
+  "documented_facts": {
+    "av_training_set": "The official TCE column documentation describes this as the training label (PC, AFP, or NTP), if the TCE was in the training set. The local raw comment says Autovetter Training Set Label.",
+    "conflicts": "The official material documents TCE-level labels and multiple TCEs per KIC, but the inspected sources do not document a rule that requires all TCEs for one KIC to share one label, nor do they explain the project-specific conflicting rows observed here.",
+    "kepid": "KepID identifies the Kepler target/star and is the appropriate grouping key for leakage control, not a TCE identity by itself.",
+    "label_limitations": "KSCI-19091 states that training-set labels are treated as ground truth for training the Autovetter. That is a modelling convention for a curated training set, not a claim that every label is an independently confirmed physical truth. The document also states Autovetter and Robovetter are independent approaches and their class definitions differ somewhat.",
+    "multiple_tces": "The official TCE resources state that Data Validation produces a multi-page report for each KIC source with one or more TCEs and a one-page summary for each TCE. This documents multiple TCEs per KIC.",
+    "pc_afp_ntp": "KSCI-19091 describes three Autovetter classes: PC (planet candidate), AFP (astrophysical false positive), and NTP (non-transiting phenomenon). Search evidence from the official document states AFP means astrophysical false positive and NTP means non-transiting phenomenon; PC training labels derive from TCERT planet-candidate dispositions, while AFP labels derive from TCERT false-positive dispositions combined with diagnostics.",
+    "rowid": "The table exposes Row ID. The local export comment identifies it only as the row identifier; the inspected official column documentation does not provide a cross-release stability guarantee.",
+    "tce": "The NASA Exoplanet Archive describes a Threshold-Crossing Event as a sequence of transit-like features in a target light curve that resembles a transiting planet sufficiently to be passed for further analysis. The TCE table is therefore event/candidate-level, not one row per KIC.",
+    "tce_delivname": "Delivery Name identifies the catalogue delivery/table release context. It is necessary to qualify a snapshot-local row identity.",
+    "tce_plnt_num": "The local export and official table expose Planet Number as a TCE-level ordinal within the target/delivery context. It distinguishes multiple TCE rows in the observed snapshot, but no cross-version immutability guarantee was found."
+  },
+  "identity_assessment": {
+    "kepid_tce_plnt_num": {
+      "cross_delivery_stability": "not guaranteed by inspected documentation; ordinal renumbering or table updates remain possible",
+      "recommendation": "use only qualified by delivery/table version and retain as a snapshot key",
+      "scope": "target plus TCE ordinal within a delivery",
+      "unique_in_current_file": true
+    },
+    "recommended_portable_identity": "No single officially guaranteed cross-version immutable TCE ID was found. For cross-version reconciliation, retain the qualified snapshot identity plus rowid, DV links, update date, and an ephemeris/fit signature (period, epoch, duration, depth with uncertainties), then reconcile changes rather than assuming identity.",
+    "recommended_snapshot_identity": "source_table=q1_q17_dr24_tce + tce_delivname + kepid + tce_plnt_num",
+    "rowid": {
+      "cross_delivery_stability": "not documented; do not assume stable",
+      "recommendation": "retain as provenance, not as the sole scientific identity",
+      "scope": "snapshot row identifier",
+      "stable_within_current_file": true
+    },
+    "stable_grouping_identity": "kepid for train/validation/test grouping; never use the TCE identity to permit the same star across splits."
+  },
+  "local_snapshot_evidence": {
+    "binary_conflicting_training_kic_ids": [
+      "10019708",
+      "10091110",
+      "10394802",
+      "10587105",
+      "10619192",
+      "10743597",
+      "11013201",
+      "11069176",
+      "11290515",
+      "11968463",
+      "12885212",
+      "2019477",
+      "2446113",
+      "2692377",
+      "3632418",
+      "3839488",
+      "4253860",
+      "4275721",
+      "4349442",
+      "4472818",
+      "4570949",
+      "4945764",
+      "5020319",
+      "5202905",
+      "5308663",
+      "5385410",
+      "5443837",
+      "5642620",
+      "5780885",
+      "5952366",
+      "6263593",
+      "6525946",
+      "6587796",
+      "6929841",
+      "7032421",
+      "7115785",
+      "7215678",
+      "7287683",
+      "7303287",
+      "7447200",
+      "7877496",
+      "8056665",
+      "8259713",
+      "8266276",
+      "8331612",
+      "8379705",
+      "8552719",
+      "8780959",
+      "8804455",
+      "8894646",
+      "9008220",
+      "9111849",
+      "9244508",
+      "9334893",
+      "9533489",
+      "9718066",
+      "9959492",
+      "9973109"
+    ],
+    "binary_conflicting_training_kics": 58,
+    "observation": "The current local snapshot has unique raw row IDs and no exact duplicates under the full catalogue signature, but this demonstrates uniqueness only for this downloaded delivery, not stability across future catalogue versions.",
+    "raw_catalogue_identity_duplicate_stats": {
+      "duplicate_groups": 0,
+      "duplicate_rows_beyond_first": 0,
+      "max_group_size": 1
+    },
+    "raw_columns_of_interest": [
+      "rowid",
+      "kepid",
+      "tce_plnt_num",
+      "tce_delivname",
+      "rowupdate",
+      "tce_datalink_dvs",
+      "tce_datalink_dvr",
+      "av_training_set"
+    ],
+    "raw_delivery_names": [
+      "q1_q17_dr24_tce"
+    ],
+    "raw_row_count": 20367,
+    "raw_rowid_unique": true,
+    "raw_unique_kic_count": 12669,
+    "training_category_mixed_kics": 323
+  },
+  "official_sources": [
+    {
+      "title": "NASA Exoplanet Archive Kepler TCE Data Resources",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/docs/Kepler_TCE_docs.html",
+      "use": "Defines TCE context, interactive tables, DV products, and Autovetter documentation links."
+    },
+    {
+      "title": "NASA Exoplanet Archive Kepler TCE Data Column Definitions",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/docs/API_tce_columns.html",
+      "use": "Official column definitions and TCE/Autovetter field descriptions."
+    },
+    {
+      "title": "Kepler Project KSCI-19091-001, Autovetter Planet Candidate Catalog for Q1-Q17 DR24",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/docs/KSCI-19091-001.pdf",
+      "use": "Autovetter methodology, training-set construction, and PC/AFP/NTP class descriptions."
+    },
+    {
+      "title": "NASA Exoplanet Archive Q1-Q17 DR24 TCE table",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/cgi-bin/TblView/nph-tblView?app=ExoTbls&config=q1_q17_dr24_tce",
+      "use": "Catalogue table and displayed Row ID/KepID/Planet Number/TCE fields."
+    },
+    {
+      "title": "IPAC DOI record for KSCI-19091",
+      "url": "https://www.ipac.caltech.edu/doi/exoplanet-archive/10.26133/NEA23",
+      "use": "Permanent publication/DOI landing page for the Autovetter document."
+    }
+  ],
+  "recommendation": {
+    "do_not_claim": "Do not describe the Autovetter training label as confirmed-planet truth and do not assume rowid is stable across catalogue versions.",
+    "grouping": "Group by kepid for all split generation, model evaluation, and leakage controls.",
+    "identity": "Use sample_id = q1_q17_dr24_tce:<tce_delivname>:<kepid>:<tce_plnt_num>; retain rowid as source provenance and retain the ephemeris/DV metadata needed for cross-version reconciliation.",
+    "label_policy": "Retain PC, AFP, and NTP as original TCE-level categories; derive binary labels only as an explicit downstream target while preserving original_label and conflict metadata.",
+    "status": "REQUIRE VERSION-QUALIFIED TCE IDENTITY AND SCIENTIFIC REVIEW"
+  },
+  "required_future_metadata": {
+    "identity_and_provenance": [
+      "sample_id",
+      "source_table",
+      "tce_delivname",
+      "rowid",
+      "kepid",
+      "tce_plnt_num",
+      "rowupdate",
+      "tce_datalink_dvs",
+      "tce_datalink_dvr"
+    ],
+    "labels_and_audit": [
+      "av_training_set",
+      "original_label",
+      "binary_label",
+      "label_conflict_with_kic",
+      "original_category_set_for_kic"
+    ],
+    "prohibited_model_inputs": [
+      "av_pred_class",
+      "av_pp_pc",
+      "av_pp_afp",
+      "av_pp_ntp",
+      "all_other_AutoVetter_prediction_fields_unless_explicitly_audited"
+    ],
+    "tce_parameters": [
+      "tce_period",
+      "tce_period_err",
+      "tce_time0bk",
+      "tce_time0bk_err",
+      "tce_time0",
+      "tce_time0_err",
+      "tce_duration",
+      "tce_duration_err",
+      "tce_depth",
+      "tce_depth_err",
+      "tce_num_transits",
+      "tce_quarters"
+    ],
+    "why": "These fields preserve row provenance, allow TCE-specific folding, support later catalogue reconciliation, and keep original labels separate from any binary task label."
+  },
+  "unresolved_questions": [
+    "Whether rowid or tce_plnt_num is preserved across a later DR24 re-export or another delivery is not stated in the inspected official documentation.",
+    "Whether a later catalogue version provides a canonical immutable TCE identifier was not established.",
+    "The local export does not state the adjudication rule for conflicting labels on multiple TCEs from one KIC.",
+    "Mapping a TCE training label to a confirmed physical planet remains outside what the training-label documentation alone can establish."
+  ]
+}

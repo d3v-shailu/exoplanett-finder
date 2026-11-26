@@ -1,0 +1,75 @@
+{
+  "backup_hash_verification": [
+    {
+      "current_sha256": "4345816752443bc06e878e79ea51cbd416b415832b4ed448313f47e7cbb01790",
+      "current_size_bytes": 356215,
+      "path": "data/raw/lightcurves/kic_7025526.npz.invalid",
+      "recorded_sha256": "4345816752443bc06e878e79ea51cbd416b415832b4ed448313f47e7cbb01790",
+      "recorded_size_bytes": 356215,
+      "status": "unchanged"
+    },
+    {
+      "missing_recorded_backups": [],
+      "new_backups": []
+    }
+  ],
+  "decision": "PASS",
+  "network_retrieval_performed": false,
+  "note": "Step 5F verification only; recovery execution was not performed.",
+  "real_file_integrity": {
+    "array_count": 127,
+    "array_hashes_match": true,
+    "cache_count": 76,
+    "cache_hashes_match": true,
+    "changed_arrays": [],
+    "changed_caches": []
+  },
+  "real_pilot_data_modified": false,
+  "source_manifest_modified": false,
+  "synthetic_scenarios": {
+    "failure_isolation": {
+      "VALID_EXISTING": 195,
+      "kic_retrieval_failure": 1,
+      "processing_failure": 1,
+      "success": 2
+    },
+    "integration": {
+      "first_status_counts": {
+        "VALID_EXISTING": 199
+      },
+      "hashes_unchanged": true,
+      "reports_written": true,
+      "retrieval_calls": 0,
+      "second_status_counts": {
+        "VALID_EXISTING": 199
+      }
+    },
+    "missing_cache_timeout": {
+      "VALID_EXISTING": 197,
+      "kic_retrieval_failure": 1,
+      "success": 1
+    },
+    "no_cache_successful_retrieval": {
+      "network_calls": false,
+      "retrieval_calls": 1,
+      "status_counts": {
+        "VALID_EXISTING": 119,
+        "success": 1
+      },
+      "verified": true
+    },
+    "no_network_calls_verified": true,
+    "realistic_manifest": {
+      "duplicate_samples": 0,
+      "kics": 120,
+      "split_kics": {
+        "test": 12,
+        "train": 96,
+        "validation": 12
+      },
+      "split_leakage": false,
+      "tces": 199
+    },
+    "temporary_files_remaining": 0
+  }
+}

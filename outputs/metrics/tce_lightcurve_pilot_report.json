@@ -1,0 +1,986 @@
+{
+  "failed_tce_count": 0,
+  "global_bins": 2001,
+  "kic_outcomes": [
+    {
+      "kepid": "10019708",
+      "observation_count": 65031,
+      "quarter_count": 17,
+      "source": "mast",
+      "status": "download_success",
+      "tce_count": 2
+    },
+    {
+      "kepid": "10091110",
+      "observation_count": 42035,
+      "quarter_count": 11,
+      "source": "mast",
+      "status": "download_success",
+      "tce_count": 2
+    },
+    {
+      "kepid": "10394802",
+      "observation_count": 63405,
+      "quarter_count": 16,
+      "source": "mast",
+      "status": "download_success",
+      "tce_count": 2
+    },
+    {
+      "kepid": "10587105",
+      "observation_count": 51722,
+      "quarter_count": 14,
+      "source": "mast",
+      "status": "download_success",
+      "tce_count": 3
+    },
+    {
+      "kepid": "10619192",
+      "observation_count": 51876,
+      "quarter_count": 14,
+      "source": "mast",
+      "status": "download_success",
+      "tce_count": 3
+    },
+    {
+      "kepid": "10666592",
+      "observation_count": 65504,
+      "quarter_count": 18,
+      "source": "mast",
+      "status": "download_success",
+      "tce_count": 2
+    },
+    {
+      "kepid": "1160891",
+      "observation_count": 65504,
+      "quarter_count": 18,
+      "source": "cache",
+      "status": "cache_hit",
+      "tce_count": 3
+    },
+    {
+      "kepid": "1162345",
+      "observation_count": 65504,
+      "quarter_count": 18,
+      "source": "cache",
+      "status": "cache_hit",
+      "tce_count": 3
+    },
+    {
+      "kepid": "2305866",
+      "observation_count": 65504,
+      "quarter_count": 18,
+      "source": "mast",
+      "status": "download_success",
+      "tce_count": 4
+    },
+    {
+      "kepid": "757450",
+      "observation_count": 65031,
+      "quarter_count": 17,
+      "source": "cache",
+      "status": "cache_hit",
+      "tce_count": 1
+    },
+    {
+      "kepid": "892667",
+      "observation_count": 65031,
+      "quarter_count": 17,
+      "source": "cache",
+      "status": "cache_hit",
+      "tce_count": 1
+    },
+    {
+      "kepid": "892772",
+      "observation_count": 55190,
+      "quarter_count": 14,
+      "source": "cache",
+      "status": "cache_hit",
+      "tce_count": 1
+    }
+  ],
+  "kic_status_counts": {
+    "cache_hit": 5,
+    "download_success": 7
+  },
+  "local_bins": 201,
+  "manifest_path": "data\\processed\\lightcurves_tce\\tce_manifest.jsonl",
+  "output_dir": "data\\processed\\lightcurves_tce\\pilot",
+  "phase_formula": "((time - epoch + period/2) % period) - period/2",
+  "pilot_size_requested": 12,
+  "selected_kic_count": 12,
+  "selected_tce_count": 27,
+  "selection_report_path": "outputs\\metrics\\tce_lightcurve_pilot_selection.json",
+  "successful_tce_count": 27,
+  "tce_outcomes": [
+    {
+      "array_path": "data\\processed\\lightcurves_tce\\pilot\\train\\q1_q17_dr24_tce__q1_q17_dr24_tce__10019708__1.npz",
+      "duration_hours": 3.485,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 134.213,
+      "global_bin_coverage": 2001,
+      "global_shape": [
+        2001
+      ],
+      "kepid": "10019708",
+      "local_bin_coverage": 201,
+      "local_shape": [
+        201
+      ],
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 3.2687,
+      "preprocessing": {
+        "duplicate_timestamps_collapsed": 0,
+        "finite_observations": 64793,
+        "input_observations": 65031,
+        "invalid_removed": 238,
+        "out_of_transit_observations": 61898,
+        "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+        "transit_masked_observations": 2895,
+        "window_length_cadences": 401,
+        "window_length_days_approx": 8.193878055555555
+      },
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:10019708:1",
+      "split": "train",
+      "status": "success",
+      "valid_point_count": 64793
+    },
+    {
+      "array_path": "data\\processed\\lightcurves_tce\\pilot\\train\\q1_q17_dr24_tce__q1_q17_dr24_tce__10019708__2.npz",
+      "duration_hours": 6.696,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 135.374,
+      "global_bin_coverage": 2001,
+      "global_shape": [
+        2001
+      ],
+      "kepid": "10019708",
+      "local_bin_coverage": 201,
+      "local_shape": [
+        201
+      ],
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 8.78475,
+      "preprocessing": {
+        "duplicate_timestamps_collapsed": 0,
+        "finite_observations": 64793,
+        "input_observations": 65031,
+        "invalid_removed": 238,
+        "out_of_transit_observations": 62778,
+        "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+        "transit_masked_observations": 2015,
+        "window_length_cadences": 401,
+        "window_length_days_approx": 8.193878055555555
+      },
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:10019708:2",
+      "split": "train",
+      "status": "success",
+      "valid_point_count": 64793
+    },
+    {
+      "array_path": "data\\processed\\lightcurves_tce\\pilot\\train\\q1_q17_dr24_tce__q1_q17_dr24_tce__10091110__1.npz",
+      "duration_hours": 3.606,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 133.507,
+      "global_bin_coverage": 2001,
+      "global_shape": [
+        2001
+      ],
+      "kepid": "10091110",
+      "local_bin_coverage": 201,
+      "local_shape": [
+        201
+      ],
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 4.21851,
+      "preprocessing": {
+        "duplicate_timestamps_collapsed": 0,
+        "finite_observations": 41904,
+        "input_observations": 42035,
+        "invalid_removed": 131,
+        "out_of_transit_observations": 40390,
+        "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+        "transit_masked_observations": 1514,
+        "window_length_cadences": 401,
+        "window_length_days_approx": 8.193878055555555
+      },
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:10091110:1",
+      "split": "train",
+      "status": "success",
+      "valid_point_count": 41904
+    },
+    {
+      "array_path": "data\\processed\\lightcurves_tce\\pilot\\train\\q1_q17_dr24_tce__q1_q17_dr24_tce__10091110__2.npz",
+      "duration_hours": 3.904,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 137.655,
+      "global_bin_coverage": 2001,
+      "global_shape": [
+        2001
+      ],
+      "kepid": "10091110",
+      "local_bin_coverage": 201,
+      "local_shape": [
+        201
+      ],
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 8.52999,
+      "preprocessing": {
+        "duplicate_timestamps_collapsed": 0,
+        "finite_observations": 41904,
+        "input_observations": 42035,
+        "invalid_removed": 131,
+        "out_of_transit_observations": 41104,
+        "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+        "transit_masked_observations": 800,
+        "window_length_cadences": 401,
+        "window_length_days_approx": 8.193878055555555
+      },
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:10091110:2",
+      "split": "train",
+      "status": "success",
+      "valid_point_count": 41904
+    },
+    {
+      "array_path": "data\\processed\\lightcurves_tce\\pilot\\train\\q1_q17_dr24_tce__q1_q17_dr24_tce__10394802__1.npz",
+      "duration_hours": 4.524,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 259.923,
+      "global_bin_coverage": 2001,
+      "global_shape": [
+        2001
+      ],
+      "kepid": "10394802",
+      "local_bin_coverage": 123,
+      "local_shape": [
+        201
+      ],
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 459.459,
+      "preprocessing": {
+        "duplicate_timestamps_collapsed": 0,
+        "finite_observations": 63167,
+        "input_observations": 63405,
+        "invalid_removed": 238,
+        "out_of_transit_observations": 63150,
+        "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+        "transit_masked_observations": 17,
+        "window_length_cadences": 401,
+        "window_length_days_approx": 8.193878055555555
+      },
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:10394802:1",
+      "split": "train",
+      "status": "success",
+      "valid_point_count": 63167
+    },
+    {
+      "array_path": "data\\processed\\lightcurves_tce\\pilot\\train\\q1_q17_dr24_tce__q1_q17_dr24_tce__10394802__2.npz",
+      "duration_hours": 5.121,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 229.761,
+      "global_bin_coverage": 2001,
+      "global_shape": [
+        2001
+      ],
+      "kepid": "10394802",
+      "local_bin_coverage": 200,
+      "local_shape": [
+        201
+      ],
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 178.267,
+      "preprocessing": {
+        "duplicate_timestamps_collapsed": 0,
+        "finite_observations": 63167,
+        "input_observations": 63405,
+        "invalid_removed": 238,
+        "out_of_transit_observations": 63095,
+        "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+        "transit_masked_observations": 72,
+        "window_length_cadences": 401,
+        "window_length_days_approx": 8.193878055555555
+      },
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:10394802:2",
+      "split": "train",
+      "status": "success",
+      "valid_point_count": 63167
+    },
+    {
+      "array_path": "data\\processed\\lightcurves_tce\\pilot\\train\\q1_q17_dr24_tce__q1_q17_dr24_tce__10587105__1.npz",
+      "duration_hours": 2.377,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 132.512,
+      "global_bin_coverage": 2001,
+      "global_shape": [
+        2001
+      ],
+      "kepid": "10587105",
+      "local_bin_coverage": 201,
+      "local_shape": [
+        201
+      ],
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 1.98036,
+      "preprocessing": {
+        "duplicate_timestamps_collapsed": 0,
+        "finite_observations": 51502,
+        "input_observations": 51722,
+        "invalid_removed": 220,
+        "out_of_transit_observations": 48943,
+        "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+        "transit_masked_observations": 2559,
+        "window_length_cadences": 401,
+        "window_length_days_approx": 8.193878055555555
+      },
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:10587105:1",
+      "split": "train",
+      "status": "success",
+      "valid_point_count": 51502
+    },
+    {
+      "array_path": "data\\processed\\lightcurves_tce\\pilot\\train\\q1_q17_dr24_tce__q1_q17_dr24_tce__10587105__2.npz",
+      "duration_hours": 3.329,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 138.326,
+      "global_bin_coverage": 2001,
+      "global_shape": [
+        2001
+      ],
+      "kepid": "10587105",
+      "local_bin_coverage": 201,
+      "local_shape": [
+        201
+      ],
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 12.8345,
+      "preprocessing": {
+        "duplicate_timestamps_collapsed": 0,
+        "finite_observations": 51502,
+        "input_observations": 51722,
+        "invalid_removed": 220,
+        "out_of_transit_observations": 50919,
+        "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+        "transit_masked_observations": 583,
+        "window_length_cadences": 401,
+        "window_length_days_approx": 8.193878055555555
+      },
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:10587105:2",
+      "split": "train",
+      "status": "success",
+      "valid_point_count": 51502
+    },
+    {
+      "array_path": "data\\processed\\lightcurves_tce\\pilot\\train\\q1_q17_dr24_tce__q1_q17_dr24_tce__10587105__3.npz",
+      "duration_hours": 6.892,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 135.919,
+      "global_bin_coverage": 2001,
+      "global_shape": [
+        2001
+      ],
+      "kepid": "10587105",
+      "local_bin_coverage": 201,
+      "local_shape": [
+        201
+      ],
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 35.8658,
+      "preprocessing": {
+        "duplicate_timestamps_collapsed": 0,
+        "finite_observations": 51502,
+        "input_observations": 51722,
+        "invalid_removed": 220,
+        "out_of_transit_observations": 51086,
+        "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+        "transit_masked_observations": 416,
+        "window_length_cadences": 401,
+        "window_length_days_approx": 8.193878055555555
+      },
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:10587105:3",
+      "split": "train",
+      "status": "success",
+      "valid_point_count": 51502
+    },
+    {
+      "array_path": "data\\processed\\lightcurves_tce\\pilot\\train\\q1_q17_dr24_tce__q1_q17_dr24_tce__10619192__1.npz",
+      "duration_hours": 2.243,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 132.797,
+      "global_bin_coverage": 2001,
+      "global_shape": [
+        2001
+      ],
+      "kepid": "10619192",
+      "local_bin_coverage": 201,
+      "local_shape": [
+        201
+      ],
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 1.4857,
+      "preprocessing": {
+        "duplicate_timestamps_collapsed": 0,
+        "finite_observations": 51733,
+        "input_observations": 51876,
+        "invalid_removed": 143,
+        "out_of_transit_observations": 48456,
+        "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+        "transit_masked_observations": 3277,
+        "window_length_cadences": 401,
+        "window_length_days_approx": 8.193878055555555
+      },
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:10619192:1",
+      "split": "train",
+      "status": "success",
+      "valid_point_count": 51733
+    },
+    {
+      "array_path": "data\\processed\\lightcurves_tce\\pilot\\train\\q1_q17_dr24_tce__q1_q17_dr24_tce__10619192__2.npz",
+      "duration_hours": 6.257,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 290.551,
+      "global_bin_coverage": 1997,
+      "global_shape": [
+        2001
+      ],
+      "kepid": "10619192",
+      "local_bin_coverage": 113,
+      "local_shape": [
+        201
+      ],
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 470.565,
+      "preprocessing": {
+        "duplicate_timestamps_collapsed": 0,
+        "finite_observations": 51733,
+        "input_observations": 51876,
+        "invalid_removed": 143,
+        "out_of_transit_observations": 51712,
+        "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+        "transit_masked_observations": 21,
+        "window_length_cadences": 401,
+        "window_length_days_approx": 8.193878055555555
+      },
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:10619192:2",
+      "split": "train",
+      "status": "success",
+      "valid_point_count": 51733
+    },
+    {
+      "array_path": "data\\processed\\lightcurves_tce\\pilot\\train\\q1_q17_dr24_tce__q1_q17_dr24_tce__10619192__3.npz",
+      "duration_hours": 2.116,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 132.046,
+      "global_bin_coverage": 2001,
+      "global_shape": [
+        2001
+      ],
+      "kepid": "10619192",
+      "local_bin_coverage": 201,
+      "local_shape": [
+        201
+      ],
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 1.48574,
+      "preprocessing": {
+        "duplicate_timestamps_collapsed": 0,
+        "finite_observations": 51733,
+        "input_observations": 51876,
+        "invalid_removed": 143,
+        "out_of_transit_observations": 48666,
+        "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+        "transit_masked_observations": 3067,
+        "window_length_cadences": 401,
+        "window_length_days_approx": 8.193878055555555
+      },
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:10619192:3",
+      "split": "train",
+      "status": "success",
+      "valid_point_count": 51733
+    },
+    {
+      "array_path": "data\\processed\\lightcurves_tce\\pilot\\validation\\q1_q17_dr24_tce__q1_q17_dr24_tce__10666592__1.npz",
+      "duration_hours": 3.86,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 132.381,
+      "global_bin_coverage": 2001,
+      "global_shape": [
+        2001
+      ],
+      "kepid": "10666592",
+      "local_bin_coverage": 201,
+      "local_shape": [
+        201
+      ],
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 2.20474,
+      "preprocessing": {
+        "duplicate_timestamps_collapsed": 0,
+        "finite_observations": 65283,
+        "input_observations": 65504,
+        "invalid_removed": 221,
+        "out_of_transit_observations": 60478,
+        "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+        "transit_masked_observations": 4805,
+        "window_length_cadences": 401,
+        "window_length_days_approx": 8.193878055555555
+      },
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:10666592:1",
+      "split": "validation",
+      "status": "success",
+      "valid_point_count": 65283
+    },
+    {
+      "array_path": "data\\processed\\lightcurves_tce\\pilot\\validation\\q1_q17_dr24_tce__q1_q17_dr24_tce__10666592__2.npz",
+      "duration_hours": 4.5,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 133.479,
+      "global_bin_coverage": 2001,
+      "global_shape": [
+        2001
+      ],
+      "kepid": "10666592",
+      "local_bin_coverage": 201,
+      "local_shape": [
+        201
+      ],
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 2.20475,
+      "preprocessing": {
+        "duplicate_timestamps_collapsed": 0,
+        "finite_observations": 65283,
+        "input_observations": 65504,
+        "invalid_removed": 221,
+        "out_of_transit_observations": 59754,
+        "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+        "transit_masked_observations": 5529,
+        "window_length_cadences": 401,
+        "window_length_days_approx": 8.193878055555555
+      },
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:10666592:2",
+      "split": "validation",
+      "status": "success",
+      "valid_point_count": 65283
+    },
+    {
+      "array_path": "data\\processed\\lightcurves_tce\\pilot\\train\\q1_q17_dr24_tce__q1_q17_dr24_tce__1160891__1.npz",
+      "duration_hours": 3.354,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 132.4,
+      "global_bin_coverage": 2001,
+      "global_shape": [
+        2001
+      ],
+      "kepid": "1160891",
+      "local_bin_coverage": 171,
+      "local_shape": [
+        201
+      ],
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 0.940463,
+      "preprocessing": {
+        "duplicate_timestamps_collapsed": 0,
+        "finite_observations": 65264,
+        "input_observations": 65504,
+        "invalid_removed": 240,
+        "out_of_transit_observations": 55574,
+        "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+        "transit_masked_observations": 9690,
+        "window_length_cadences": 401,
+        "window_length_days_approx": 8.193878055555555
+      },
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:1160891:1",
+      "split": "train",
+      "status": "success",
+      "valid_point_count": 65264
+    },
+    {
+      "array_path": "data\\processed\\lightcurves_tce\\pilot\\train\\q1_q17_dr24_tce__q1_q17_dr24_tce__1160891__2.npz",
+      "duration_hours": 3.332,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 131.66,
+      "global_bin_coverage": 2001,
+      "global_shape": [
+        2001
+      ],
+      "kepid": "1160891",
+      "local_bin_coverage": 171,
+      "local_shape": [
+        201
+      ],
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 0.940463,
+      "preprocessing": {
+        "duplicate_timestamps_collapsed": 0,
+        "finite_observations": 65264,
+        "input_observations": 65504,
+        "invalid_removed": 240,
+        "out_of_transit_observations": 55608,
+        "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+        "transit_masked_observations": 9656,
+        "window_length_cadences": 401,
+        "window_length_days_approx": 8.193878055555555
+      },
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:1160891:2",
+      "split": "train",
+      "status": "success",
+      "valid_point_count": 65264
+    },
+    {
+      "array_path": "data\\processed\\lightcurves_tce\\pilot\\train\\q1_q17_dr24_tce__q1_q17_dr24_tce__1160891__3.npz",
+      "duration_hours": 3.188,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 132.025,
+      "global_bin_coverage": 2001,
+      "global_shape": [
+        2001
+      ],
+      "kepid": "1160891",
+      "local_bin_coverage": 179,
+      "local_shape": [
+        201
+      ],
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 0.94052,
+      "preprocessing": {
+        "duplicate_timestamps_collapsed": 0,
+        "finite_observations": 65264,
+        "input_observations": 65504,
+        "invalid_removed": 240,
+        "out_of_transit_observations": 56078,
+        "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+        "transit_masked_observations": 9186,
+        "window_length_cadences": 401,
+        "window_length_days_approx": 8.193878055555555
+      },
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:1160891:3",
+      "split": "train",
+      "status": "success",
+      "valid_point_count": 65264
+    },
+    {
+      "array_path": "data\\processed\\lightcurves_tce\\pilot\\train\\q1_q17_dr24_tce__q1_q17_dr24_tce__1162345__1.npz",
+      "duration_hours": 2.349,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 131.698,
+      "global_bin_coverage": 2001,
+      "global_shape": [
+        2001
+      ],
+      "kepid": "1162345",
+      "local_bin_coverage": 201,
+      "local_shape": [
+        201
+      ],
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 0.831777,
+      "preprocessing": {
+        "duplicate_timestamps_collapsed": 0,
+        "finite_observations": 65264,
+        "input_observations": 65504,
+        "invalid_removed": 240,
+        "out_of_transit_observations": 57565,
+        "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+        "transit_masked_observations": 7699,
+        "window_length_cadences": 401,
+        "window_length_days_approx": 8.193878055555555
+      },
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:1162345:1",
+      "split": "train",
+      "status": "success",
+      "valid_point_count": 65264
+    },
+    {
+      "array_path": "data\\processed\\lightcurves_tce\\pilot\\train\\q1_q17_dr24_tce__q1_q17_dr24_tce__1162345__2.npz",
+      "duration_hours": 2.392,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 132.227,
+      "global_bin_coverage": 2001,
+      "global_shape": [
+        2001
+      ],
+      "kepid": "1162345",
+      "local_bin_coverage": 201,
+      "local_shape": [
+        201
+      ],
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 0.83185,
+      "preprocessing": {
+        "duplicate_timestamps_collapsed": 0,
+        "finite_observations": 65264,
+        "input_observations": 65504,
+        "invalid_removed": 240,
+        "out_of_transit_observations": 57443,
+        "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+        "transit_masked_observations": 7821,
+        "window_length_cadences": 401,
+        "window_length_days_approx": 8.193878055555555
+      },
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:1162345:2",
+      "split": "train",
+      "status": "success",
+      "valid_point_count": 65264
+    },
+    {
+      "array_path": "data\\processed\\lightcurves_tce\\pilot\\train\\q1_q17_dr24_tce__q1_q17_dr24_tce__1162345__3.npz",
+      "duration_hours": 2.181,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 131.919,
+      "global_bin_coverage": 2001,
+      "global_shape": [
+        2001
+      ],
+      "kepid": "1162345",
+      "local_bin_coverage": 201,
+      "local_shape": [
+        201
+      ],
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 0.831833,
+      "preprocessing": {
+        "duplicate_timestamps_collapsed": 0,
+        "finite_observations": 65264,
+        "input_observations": 65504,
+        "invalid_removed": 240,
+        "out_of_transit_observations": 58146,
+        "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+        "transit_masked_observations": 7118,
+        "window_length_cadences": 401,
+        "window_length_days_approx": 8.193878055555555
+      },
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:1162345:3",
+      "split": "train",
+      "status": "success",
+      "valid_point_count": 65264
+    },
+    {
+      "array_path": "data\\processed\\lightcurves_tce\\pilot\\test\\q1_q17_dr24_tce__q1_q17_dr24_tce__2305866__1.npz",
+      "duration_hours": 10.53,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 145.947,
+      "global_bin_coverage": 2001,
+      "global_shape": [
+        2001
+      ],
+      "kepid": "2305866",
+      "local_bin_coverage": 201,
+      "local_shape": [
+        201
+      ],
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 24.107,
+      "preprocessing": {
+        "duplicate_timestamps_collapsed": 0,
+        "finite_observations": 65264,
+        "input_observations": 65504,
+        "invalid_removed": 240,
+        "out_of_transit_observations": 64066,
+        "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+        "transit_masked_observations": 1198,
+        "window_length_cadences": 401,
+        "window_length_days_approx": 8.193878055555555
+      },
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:2305866:1",
+      "split": "test",
+      "status": "success",
+      "valid_point_count": 65264
+    },
+    {
+      "array_path": "data\\processed\\lightcurves_tce\\pilot\\test\\q1_q17_dr24_tce__q1_q17_dr24_tce__2305866__2.npz",
+      "duration_hours": 14.5,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 176.649,
+      "global_bin_coverage": 2001,
+      "global_shape": [
+        2001
+      ],
+      "kepid": "2305866",
+      "local_bin_coverage": 201,
+      "local_shape": [
+        201
+      ],
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 115.232,
+      "preprocessing": {
+        "duplicate_timestamps_collapsed": 0,
+        "finite_observations": 65264,
+        "input_observations": 65504,
+        "invalid_removed": 240,
+        "out_of_transit_observations": 64918,
+        "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+        "transit_masked_observations": 346,
+        "window_length_cadences": 401,
+        "window_length_days_approx": 8.193878055555555
+      },
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:2305866:2",
+      "split": "test",
+      "status": "success",
+      "valid_point_count": 65264
+    },
+    {
+      "array_path": "data\\processed\\lightcurves_tce\\pilot\\test\\q1_q17_dr24_tce__q1_q17_dr24_tce__2305866__3.npz",
+      "duration_hours": 1.667,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 131.504,
+      "global_bin_coverage": 2001,
+      "global_shape": [
+        2001
+      ],
+      "kepid": "2305866",
+      "local_bin_coverage": 201,
+      "local_shape": [
+        201
+      ],
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 1.2809,
+      "preprocessing": {
+        "duplicate_timestamps_collapsed": 0,
+        "finite_observations": 65264,
+        "input_observations": 65504,
+        "invalid_removed": 240,
+        "out_of_transit_observations": 61704,
+        "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+        "transit_masked_observations": 3560,
+        "window_length_cadences": 401,
+        "window_length_days_approx": 8.193878055555555
+      },
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:2305866:3",
+      "split": "test",
+      "status": "success",
+      "valid_point_count": 65264
+    },
+    {
+      "array_path": "data\\processed\\lightcurves_tce\\pilot\\test\\q1_q17_dr24_tce__q1_q17_dr24_tce__2305866__4.npz",
+      "duration_hours": 1.633,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 132.007,
+      "global_bin_coverage": 2001,
+      "global_shape": [
+        2001
+      ],
+      "kepid": "2305866",
+      "local_bin_coverage": 201,
+      "local_shape": [
+        201
+      ],
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 1.28083,
+      "preprocessing": {
+        "duplicate_timestamps_collapsed": 0,
+        "finite_observations": 65264,
+        "input_observations": 65504,
+        "invalid_removed": 240,
+        "out_of_transit_observations": 61817,
+        "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+        "transit_masked_observations": 3447,
+        "window_length_cadences": 401,
+        "window_length_days_approx": 8.193878055555555
+      },
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:2305866:4",
+      "split": "test",
+      "status": "success",
+      "valid_point_count": 65264
+    },
+    {
+      "array_path": "data\\processed\\lightcurves_tce\\pilot\\train\\q1_q17_dr24_tce__q1_q17_dr24_tce__757450__1.npz",
+      "duration_hours": 2.078,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 134.452,
+      "global_bin_coverage": 2001,
+      "global_shape": [
+        2001
+      ],
+      "kepid": "757450",
+      "local_bin_coverage": 201,
+      "local_shape": [
+        201
+      ],
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 8.88492,
+      "preprocessing": {
+        "duplicate_timestamps_collapsed": 0,
+        "finite_observations": 64795,
+        "input_observations": 65031,
+        "invalid_removed": 236,
+        "out_of_transit_observations": 64159,
+        "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+        "transit_masked_observations": 636,
+        "window_length_cadences": 401,
+        "window_length_days_approx": 8.193878055555555
+      },
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:757450:1",
+      "split": "train",
+      "status": "success",
+      "valid_point_count": 64795
+    },
+    {
+      "array_path": "data\\processed\\lightcurves_tce\\pilot\\train\\q1_q17_dr24_tce__q1_q17_dr24_tce__892667__1.npz",
+      "duration_hours": 7.509,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 132.171,
+      "global_bin_coverage": 2001,
+      "global_shape": [
+        2001
+      ],
+      "kepid": "892667",
+      "local_bin_coverage": 183,
+      "local_shape": [
+        201
+      ],
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 2.26211,
+      "preprocessing": {
+        "duplicate_timestamps_collapsed": 0,
+        "finite_observations": 64795,
+        "input_observations": 65031,
+        "invalid_removed": 236,
+        "out_of_transit_observations": 55824,
+        "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+        "transit_masked_observations": 8971,
+        "window_length_cadences": 401,
+        "window_length_days_approx": 8.193878055555555
+      },
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:892667:1",
+      "split": "train",
+      "status": "success",
+      "valid_point_count": 64795
+    },
+    {
+      "array_path": "data\\processed\\lightcurves_tce\\pilot\\train\\q1_q17_dr24_tce__q1_q17_dr24_tce__892772__1.npz",
+      "duration_hours": 3.399,
+      "empty_bin_strategy": "empty bins are NaN; counts records finite observations per bin",
+      "epoch_bkjd": 133.451,
+      "global_bin_coverage": 2001,
+      "global_shape": [
+        2001
+      ],
+      "kepid": "892772",
+      "local_bin_coverage": 201,
+      "local_shape": [
+        201
+      ],
+      "normalization": "flux / median(finite flux) - 1",
+      "period_days": 5.0926,
+      "preprocessing": {
+        "duplicate_timestamps_collapsed": 0,
+        "finite_observations": 54967,
+        "input_observations": 55190,
+        "invalid_removed": 223,
+        "out_of_transit_observations": 53429,
+        "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+        "transit_masked_observations": 1538,
+        "window_length_cadences": 401,
+        "window_length_days_approx": 8.193878055555555
+      },
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:892772:1",
+      "split": "train",
+      "status": "success",
+      "valid_point_count": 54967
+    }
+  ],
+  "tce_status_counts": {
+    "success": 27
+  },
+  "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+  "validation_test_data_used": false
+}

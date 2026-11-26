@@ -1,0 +1,84 @@
+{
+  "audit_columns": [
+    "kepid",
+    "av_training_set",
+    "label"
+  ],
+  "excluded_columns": [
+    "av_training_set",
+    "kepid",
+    "label"
+  ],
+  "feature_columns": [
+    "tce_period",
+    "tce_duration",
+    "tce_depth"
+  ],
+  "input_paths": {
+    "test": "data\\processed\\test.csv",
+    "train": "data\\processed\\train.csv",
+    "validation": "data\\processed\\validation.csv"
+  },
+  "missing_requested_features": [],
+  "preprocessing": {
+    "fit_on": "train",
+    "imputation": "median",
+    "imputer_statistics": {
+      "tce_depth": 140.6,
+      "tce_duration": 3.322,
+      "tce_period": 2.89706
+    },
+    "scaler_mean": {
+      "tce_depth": 12305.71879122843,
+      "tce_duration": 4.790466775373851,
+      "tce_period": 28.86505095641097
+    },
+    "scaler_scale": {
+      "tce_depth": 60897.47527161623,
+      "tce_duration": 4.263340696554084,
+      "tce_period": 91.94638588539947
+    }
+  },
+  "quality": {
+    "test": {
+      "invalid_numeric_values": {
+        "tce_depth": 0,
+        "tce_duration": 0,
+        "tce_period": 0
+      },
+      "missing_values": {
+        "tce_depth": 0,
+        "tce_duration": 0,
+        "tce_period": 0
+      },
+      "row_count": 1587
+    },
+    "train": {
+      "invalid_numeric_values": {
+        "tce_depth": 0,
+        "tce_duration": 0,
+        "tce_period": 0
+      },
+      "missing_values": {
+        "tce_depth": 0,
+        "tce_duration": 0,
+        "tce_period": 0
+      },
+      "row_count": 12572
+    },
+    "validation": {
+      "invalid_numeric_values": {
+        "tce_depth": 0,
+        "tce_duration": 0,
+        "tce_period": 0
+      },
+      "missing_values": {
+        "tce_depth": 0,
+        "tce_duration": 0,
+        "tce_period": 0
+      },
+      "row_count": 1578
+    }
+  },
+  "target_column": "label"
+}

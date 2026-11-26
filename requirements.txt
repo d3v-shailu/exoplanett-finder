@@ -1,0 +1,14 @@
+# Core pipeline (pinned for reproducibility)
+numpy==2.5.4
+pandas==2.3.3
+scikit-learn==1.9.1
+joblib==1.6.0
+matplotlib==3.11.2
+
+# Kepler light-curve retrieval and FITS handling
+lightkurve==2.6.0
+astropy==8.0.3
+pyyaml==6.0.4
+
+# Dev / test
+pytest==9.2.0

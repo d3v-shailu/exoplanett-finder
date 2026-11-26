@@ -1,0 +1,55 @@
+{
+  "affected_fits": {
+    "actual": {
+      "exists": true,
+      "sha256": "8eea8a5aae7eedde73657f5c420ff35d1bb32c5fa51d3ea52109b58a7ab8b068",
+      "size_bytes": 262144
+    },
+    "expected": {
+      "sha256": "8eea8a5aae7eedde73657f5c420ff35d1bb32c5fa51d3ea52109b58a7ab8b068",
+      "size_bytes": 262144
+    },
+    "matches": true,
+    "path": "C:\\Users\\rootd\\.cache\\lightkurve\\mastDownload\\Kepler\\kplr001724961_lc_Q111111111111111111\\kplr001724961-2011177032512_llc.fits"
+  },
+  "decision": "PASS",
+  "files_changed": [
+    "outputs/metrics/tce_fits_integrity_readiness.json",
+    "outputs/metrics/tce_fits_integrity_readiness.md"
+  ],
+  "real_file_integrity": {
+    "all_comparisons_passed": true,
+    "arrays": {
+      "changed_files": [],
+      "count": 127,
+      "expected_count": 127,
+      "hashes_and_sizes_match": true
+    },
+    "invalid_backup": {
+      "actual": {
+        "exists": true,
+        "sha256": "4345816752443bc06e878e79ea51cbd416b415832b4ed448313f47e7cbb01790",
+        "size_bytes": 356215
+      },
+      "expected": {
+        "sha256": "4345816752443bc06e878e79ea51cbd416b415832b4ed448313f47e7cbb01790",
+        "size_bytes": 356215
+      },
+      "matches": true,
+      "path": "data/raw/lightcurves/kic_7025526.npz.invalid"
+    },
+    "raw_project_caches": {
+      "changed_files": [],
+      "count": 76,
+      "expected_count": 76,
+      "hashes_and_sizes_match": true
+    }
+  },
+  "tests": {
+    "focused": "10 passed, 2 warnings",
+    "full": "77 passed, 13 subtests, 3 warnings",
+    "network_access": false,
+    "recovery_runner_executed": false
+  },
+  "verification_scope": "Step 6A.1 final integrity verification; no runner execution or project-data modification."
+}

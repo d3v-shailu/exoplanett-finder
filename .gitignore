@@ -1,0 +1,24 @@
+# Raw data (large, re-downloadable from NASA MAST)
+data/raw/
+
+# Model artifacts and processed light curves (rebuildable, large)
+models/*.joblib
+data/processed/lightcurves/
+data/processed/lightcurves_tce/**/*.npz
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db

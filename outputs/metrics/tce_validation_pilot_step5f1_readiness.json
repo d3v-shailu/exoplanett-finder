@@ -1,0 +1,34 @@
+{
+  "decision": "PASS",
+  "real_file_integrity": {
+    "array_count": 127,
+    "array_hashes_match": true,
+    "cache_count": 76,
+    "cache_hashes_match": true,
+    "changed_arrays": [],
+    "changed_caches": []
+  },
+  "step5f1_scope": "No real pilot data, caches, backups, manifest, or network were touched.",
+  "synthetic_validation": {
+    "conflict_flag_rule": "original conflict = >1 original labels; binary conflict = >1 mapped binary labels",
+    "conflict_flags_asserted": 199,
+    "duplicate_sample_ids": 0,
+    "failure_status_counts": {
+      "VALID_EXISTING": 196,
+      "kic_retrieval_failure": 1,
+      "processing_failure": 1,
+      "success": 1
+    },
+    "manifest_kics": 120,
+    "manifest_tces": 199,
+    "network_calls": false,
+    "other_tce_success_after_failure": true,
+    "split_kics": {
+      "test": 12,
+      "train": 96,
+      "validation": 12
+    },
+    "split_leakage": false,
+    "temporary_files_remaining": 0
+  }
+}

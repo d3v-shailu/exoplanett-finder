@@ -1,0 +1,66 @@
+{
+  "preprocessing": [
+    {
+      "duplicate_timestamps_collapsed": 0,
+      "finite_observations": 65264,
+      "input_observations": 65504,
+      "invalid_removed": 240,
+      "kepid": "1162345",
+      "out_of_transit_observations": 57443,
+      "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+      "transit_masked_observations": 7821,
+      "window_length_cadences": 401,
+      "window_length_days_approx": 8.193878055555555
+    },
+    {
+      "duplicate_timestamps_collapsed": 0,
+      "finite_observations": 64795,
+      "input_observations": 65031,
+      "invalid_removed": 236,
+      "kepid": "757450",
+      "out_of_transit_observations": 64159,
+      "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+      "transit_masked_observations": 636,
+      "window_length_cadences": 401,
+      "window_length_days_approx": 8.193878055555555
+    },
+    {
+      "duplicate_timestamps_collapsed": 0,
+      "finite_observations": 64795,
+      "input_observations": 65031,
+      "invalid_removed": 236,
+      "kepid": "892667",
+      "out_of_transit_observations": 55824,
+      "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+      "transit_masked_observations": 8971,
+      "window_length_cadences": 401,
+      "window_length_days_approx": 8.193878055555555
+    },
+    {
+      "duplicate_timestamps_collapsed": 0,
+      "finite_observations": 54967,
+      "input_observations": 55190,
+      "invalid_removed": 223,
+      "kepid": "892772",
+      "out_of_transit_observations": 53429,
+      "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+      "transit_masked_observations": 1538,
+      "window_length_cadences": 401,
+      "window_length_days_approx": 8.193878055555555
+    },
+    {
+      "duplicate_timestamps_collapsed": 0,
+      "finite_observations": 65264,
+      "input_observations": 65504,
+      "invalid_removed": 240,
+      "kepid": "1160891",
+      "out_of_transit_observations": 55574,
+      "time_reference": "BKJD = BJD - 2454833; no epoch offset applied",
+      "transit_masked_observations": 9690,
+      "window_length_cadences": 401,
+      "window_length_days_approx": 8.193878055555555
+    }
+  ],
+  "training_input": "data\\processed\\train.csv",
+  "validation_test_data_used": false
+}

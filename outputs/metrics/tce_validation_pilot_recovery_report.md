@@ -1,0 +1,231 @@
+# TCE Validation Pilot Report
+
+- Approved KICs: **120**
+- Approved TCEs: **199**
+- Cache reuse: **12**
+- New downloads: **64**
+- Successful TCE folds: **127**
+- Failed TCE folds: **72**
+
+## Retrieval and processing counts
+
+- KIC outcomes: `{"retrieval_failure": 44}`
+- TCE outcomes: `{"VALID_EXISTING": 127, "kic_retrieval_failure": 72}`
+- Results by split: `{"test": {"VALID_EXISTING": 14}, "train": {"VALID_EXISTING": 101}, "validation": {"VALID_EXISTING": 12}}`
+- Results by original label: `{"AFP": {"VALID_EXISTING": 63}, "NTP": {"VALID_EXISTING": 22}, "PC": {"VALID_EXISTING": 42}}`
+- Results by KIC multiplicity: `{"multi": {"VALID_EXISTING": 87}, "single": {"VALID_EXISTING": 40}}`
+
+## Diagnostic quality flags
+
+Flags are diagnostic only; no sample was automatically excluded.
+`{}`
+
+Near-transit counts are cadence counts, not independent transit-event counts. Transit contrast and SNR values are diagnostic proxies, not formal Kepler MES and do not establish confirmed detections.
+
+## Failed outcomes
+
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10019708:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10019708:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10068919:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10083134:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10083134:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10091110:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10091110:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10148521:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10200627:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10202759:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10220150:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10220150:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10220150:3`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10259301:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10272389:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10357965:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10357965:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10394802:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10394802:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10527135:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10527135:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10551707:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10552700:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10587105:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10587105:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10587105:3`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10619192:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10619192:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10619192:3`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10652379:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10652379:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10663396:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10666592:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10666592:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10724569:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10727668:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10727668:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10788461:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10788461:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10788461:3`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10803371:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10803371:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10843590:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10843590:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10867017:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:10867017:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:11497958:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:11497958:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:11497958:3`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:11497958:4`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:11497958:5`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:11564013:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:11566064:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:11566064:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:1160891:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:1160891:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:1160891:3`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:1162345:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:1162345:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:1162345:3`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:11706658:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:11706658:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:11706658:3`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:11758544:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:12058204:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:12058204:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:12072666:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:12168993:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:12406807:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:12418795:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:12453581:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:1724961:1`: attempt 1: RuntimeError: Failed to retrieve Kepler long-cadence data for KIC 1724961: Error in reading Data product C:\Users\rootd\.cache\lightkurve\mastDownload\Kepler\kplr001724961_lc_Q111111111111111111\kplr001724961-2011177032512_llc.fits of type KeplerLightCurve .
+This file may be corrupt due to an interrupted download. Please remove it from your disk and try again.; attempt 2: RuntimeError: Failed to retrieve Kepler long-cadence data for KIC 1724961: Error in reading Data product C:\Users\rootd\.cache\lightkurve\mastDownload\Kepler\kplr001724961_lc_Q111111111111111111\kplr001724961-2011177032512_llc.fits of type KeplerLightCurve .
+This file may be corrupt due to an interrupted download. Please remove it from your disk and try again.
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:2305866:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:2305866:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:2305866:3`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:2305866:4`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:2708885:1`: attempt 1: RuntimeError: Failed to retrieve Kepler long-cadence data for KIC 2708885: Not recognized as a supported data product:
+C:\Users\rootd\.cache\lightkurve\mastDownload\Kepler\kplr002708885_lc_Q001111111111111111\kplr002708885-2013011073258_llc.fits
+This file may be corrupt due to an interrupted download. Please remove it from your disk and try again.; attempt 2: RuntimeError: Failed to retrieve Kepler long-cadence data for KIC 2708885: Not recognized as a supported data product:
+C:\Users\rootd\.cache\lightkurve\mastDownload\Kepler\kplr002708885_lc_Q001111111111111111\kplr002708885-2013011073258_llc.fits
+This file may be corrupt due to an interrupted download. Please remove it from your disk and try again.
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:2852810:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:2853280:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:2853280:2`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:2853280:3`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:2860114:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:3114667:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:3345675:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:3547315:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:3548044:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:3548044:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:3634051:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:3634051:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:3837702:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:3837702:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:3849155:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:3940372:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:4074294:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:4074294:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:4458984:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:4587528:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:4587528:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:4858610:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:5023948:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:5038443:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:5106292:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:5219234:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:5219234:2`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:5219234:3`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:5219234:4`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:5282345:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:5306383:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:5306383:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:5450428:2`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:5471068:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:5471068:2`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:5551504:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:5565261:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:5598595:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:5636648:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:5653163:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:5774375:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:5817566:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:5873209:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:5873209:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:5972334:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:5972334:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:5972334:3`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:5972334:4`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:5981039:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:5981039:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:5981039:3`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:6220470:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:6220470:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:6266741:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:6266741:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:6388443:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:6388443:3`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:6466583:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:6466583:2`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:6522745:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:6587002:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:6587002:2`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:6587002:3`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:6630943:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:6867555:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:6937131:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:6937131:2`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:7025526:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:7101828:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:7174351:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:7177892:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:7177892:2`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:7177892:3`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:7177892:4`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:7296877:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:7296877:2`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:7296877:3`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:7296877:4`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:7542813:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:757450:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:7672453:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:7672453:2`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:7700880:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:7700880:2`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:7700880:3`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:7977198:4`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:8099138:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:8192637:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:8192637:2`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:8332986:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:8518426:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:8518426:2`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:8589731:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:8616873:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:8618728:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:8631160:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:8652999:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:8757910:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:8766222:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:8842025:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:8842025:2`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:892667:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:892772:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:8953281:1`: KIC retrieval failure
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:9117390:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:9117390:2`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:9117390:3`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:9117390:4`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:9222516:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:9222516:2`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:9278553:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:9304561:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:9395222:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:9395222:3`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:9517393:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:9517393:2`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:9535080:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:9640907:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:9836959:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:9893318:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:9896558:1`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache
+- `q1_q17_dr24_tce:q1_q17_dr24_tce:9896558:2`: attempt 1: Retrieval completed without a valid cache; attempt 2: Retrieval completed without a valid cache

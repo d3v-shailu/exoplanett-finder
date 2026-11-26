@@ -1,0 +1,1514 @@
+{
+  "all_expected_samples_present": true,
+  "audit_type": "read-only scientific and data-quality audit",
+  "cache_reference_consistency": true,
+  "empty_bin_convention": "NaN flux with count zero",
+  "ephemeris_units": {
+    "duration": "hours; local window uses duration_hours/24 and +/- 4 duration_days",
+    "epoch": "BKJD (BJD - 2454833), no offset",
+    "period": "days"
+  },
+  "expected_sample_count": 27,
+  "global_bins": 2001,
+  "local_bins": 201,
+  "manifest_path": "data\\processed\\lightcurves_tce\\tce_manifest.jsonl",
+  "no_downloads_or_regeneration": true,
+  "phase_formula": "((time - epoch + period/2) % period) - period/2",
+  "pilot_report_path": "outputs/metrics/tce_lightcurve_pilot_report.json",
+  "raw_cache_count": 12,
+  "recomputation_mismatch_count": 0,
+  "samples": [
+    {
+      "accepted_duration_hours": 3.485,
+      "accepted_epoch_bkjd": 134.213,
+      "accepted_period_days": 3.2687,
+      "cache_kepid": "10019708",
+      "cache_path": "data\\raw\\lightcurves\\kic_10019708.npz",
+      "central_minus_outside_local_flux": -0.009303678726848674,
+      "kepid": "10019708",
+      "quarter_count": 17,
+      "raw_duplicate_timestamps": 0,
+      "raw_finite_observations": 64793,
+      "raw_invalid_observations": 238,
+      "raw_observations": 65031,
+      "reasons": [],
+      "recomputed_out_of_transit": 61898,
+      "recomputed_transit_masked": 2895,
+      "recomputed_valid_observations": 64793,
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:10019708:1",
+      "split": "train",
+      "stats": {
+        "global": {
+          "count_total": 64793,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.0002651795652508504,
+          "mean": -0.00034557953388154807,
+          "median": 1.5378392549725284e-05,
+          "min": -0.010181884853936896,
+          "nan_count": 0,
+          "populated_bins": 2001,
+          "shape": [
+            2001
+          ],
+          "std": 0.0017642719528876477
+        },
+        "local": {
+          "count_total": 23089,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.0001041278781357402,
+          "mean": -0.0010063942114737492,
+          "median": 1.0669449545197551e-05,
+          "min": -0.01013530710210142,
+          "nan_count": 0,
+          "populated_bins": 201,
+          "shape": [
+            201
+          ],
+          "std": 0.0028371178522902042
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "accepted_duration_hours": 6.696,
+      "accepted_epoch_bkjd": 135.374,
+      "accepted_period_days": 8.78475,
+      "cache_kepid": "10019708",
+      "cache_path": "data\\raw\\lightcurves\\kic_10019708.npz",
+      "central_minus_outside_local_flux": -0.0002051363405073392,
+      "kepid": "10019708",
+      "quarter_count": 17,
+      "raw_duplicate_timestamps": 0,
+      "raw_finite_observations": 64793,
+      "raw_invalid_observations": 238,
+      "raw_observations": 65031,
+      "reasons": [],
+      "recomputed_out_of_transit": 62778,
+      "recomputed_transit_masked": 2015,
+      "recomputed_valid_observations": 64793,
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:10019708:2",
+      "split": "train",
+      "stats": {
+        "global": {
+          "count_total": 64793,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.0002891655260137682,
+          "mean": -3.908638465299614e-06,
+          "median": 1.6093962684760044e-06,
+          "min": -0.00039080993136364484,
+          "nan_count": 0,
+          "populated_bins": 2001,
+          "shape": [
+            2001
+          ],
+          "std": 8.297158981072354e-05
+        },
+        "local": {
+          "count_total": 16291,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.00018429502928152264,
+          "mean": -2.577595868006968e-05,
+          "median": -9.357862131076367e-06,
+          "min": -0.0002974111145366276,
+          "nan_count": 0,
+          "populated_bins": 201,
+          "shape": [
+            201
+          ],
+          "std": 8.039176383509199e-05
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "accepted_duration_hours": 3.606,
+      "accepted_epoch_bkjd": 133.507,
+      "accepted_period_days": 4.21851,
+      "cache_kepid": "10091110",
+      "cache_path": "data\\raw\\lightcurves\\kic_10091110.npz",
+      "central_minus_outside_local_flux": -0.019182377984177768,
+      "kepid": "10091110",
+      "quarter_count": 11,
+      "raw_duplicate_timestamps": 0,
+      "raw_finite_observations": 41904,
+      "raw_invalid_observations": 131,
+      "raw_observations": 42035,
+      "reasons": [],
+      "recomputed_out_of_transit": 40390,
+      "recomputed_transit_masked": 1514,
+      "recomputed_valid_observations": 41904,
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:10091110:1",
+      "split": "train",
+      "stats": {
+        "global": {
+          "count_total": 41904,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.001730001194038433,
+          "mean": -0.0004903879564763318,
+          "median": 7.876802451445286e-05,
+          "min": -0.02446286415269694,
+          "nan_count": 0,
+          "populated_bins": 2001,
+          "shape": [
+            2001
+          ],
+          "std": 0.003306620309809537
+        },
+        "local": {
+          "count_total": 12012,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.0005087404522532424,
+          "mean": -0.001967982079387219,
+          "median": -6.363104813006393e-05,
+          "min": -0.02339570957852849,
+          "nan_count": 0,
+          "populated_bins": 201,
+          "shape": [
+            201
+          ],
+          "std": 0.005867662138229963
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "accepted_duration_hours": 3.904,
+      "accepted_epoch_bkjd": 137.655,
+      "accepted_period_days": 8.52999,
+      "cache_kepid": "10091110",
+      "cache_path": "data\\raw\\lightcurves\\kic_10091110.npz",
+      "central_minus_outside_local_flux": -0.013153770371379131,
+      "kepid": "10091110",
+      "quarter_count": 11,
+      "raw_duplicate_timestamps": 0,
+      "raw_finite_observations": 41904,
+      "raw_invalid_observations": 131,
+      "raw_observations": 42035,
+      "reasons": [],
+      "recomputed_out_of_transit": 41104,
+      "recomputed_transit_masked": 800,
+      "recomputed_valid_observations": 41904,
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:10091110:2",
+      "split": "train",
+      "stats": {
+        "global": {
+          "count_total": 41904,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.0016843090740491506,
+          "mean": -0.00017755815981866695,
+          "median": 2.7472348617774145e-05,
+          "min": -0.02009251818215496,
+          "nan_count": 0,
+          "populated_bins": 2001,
+          "shape": [
+            2001
+          ],
+          "std": 0.0018768776061227966
+        },
+        "local": {
+          "count_total": 6401,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.0004595287835137407,
+          "mean": -0.0015932819800731173,
+          "median": -0.0002124641649286496,
+          "min": -0.020119103148588946,
+          "nan_count": 0,
+          "populated_bins": 201,
+          "shape": [
+            201
+          ],
+          "std": 0.004433877808025825
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "accepted_duration_hours": 4.524,
+      "accepted_epoch_bkjd": 259.923,
+      "accepted_period_days": 459.459,
+      "cache_kepid": "10394802",
+      "cache_path": "data\\raw\\lightcurves\\kic_10394802.npz",
+      "central_minus_outside_local_flux": 8.711223106128152e-05,
+      "kepid": "10394802",
+      "quarter_count": 16,
+      "raw_duplicate_timestamps": 0,
+      "raw_finite_observations": 63167,
+      "raw_invalid_observations": 238,
+      "raw_observations": 63405,
+      "reasons": [],
+      "recomputed_out_of_transit": 63150,
+      "recomputed_transit_masked": 17,
+      "recomputed_valid_observations": 63167,
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:10394802:1",
+      "split": "train",
+      "stats": {
+        "global": {
+          "count_total": 63167,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.004132281627146739,
+          "mean": 2.7958694314312782e-06,
+          "median": 0.0,
+          "min": -0.003291724460075085,
+          "nan_count": 0,
+          "populated_bins": 2001,
+          "shape": [
+            2001
+          ],
+          "std": 0.000550205820812523
+        },
+        "local": {
+          "count_total": 140,
+          "dtype": "float64",
+          "empty_bins": 78,
+          "inf_count": 0,
+          "max": 0.0035844027434874803,
+          "mean": 0.001126924091919168,
+          "median": 0.0013363631219529548,
+          "min": -0.004401006792517537,
+          "nan_count": 78,
+          "populated_bins": 123,
+          "shape": [
+            201
+          ],
+          "std": 0.0013360959571861062
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "accepted_duration_hours": 5.121,
+      "accepted_epoch_bkjd": 229.761,
+      "accepted_period_days": 178.267,
+      "cache_kepid": "10394802",
+      "cache_path": "data\\raw\\lightcurves\\kic_10394802.npz",
+      "central_minus_outside_local_flux": -0.001318473761286687,
+      "kepid": "10394802",
+      "quarter_count": 16,
+      "raw_duplicate_timestamps": 0,
+      "raw_finite_observations": 63167,
+      "raw_invalid_observations": 238,
+      "raw_observations": 63405,
+      "reasons": [],
+      "recomputed_out_of_transit": 63095,
+      "recomputed_transit_masked": 72,
+      "recomputed_valid_observations": 63167,
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:10394802:2",
+      "split": "train",
+      "stats": {
+        "global": {
+          "count_total": 63167,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.0015685644429086487,
+          "mean": -3.176979740096102e-06,
+          "median": 0.0,
+          "min": -0.0015378837438164705,
+          "nan_count": 0,
+          "populated_bins": 2001,
+          "shape": [
+            2001
+          ],
+          "std": 0.0003481535045836325
+        },
+        "local": {
+          "count_total": 558,
+          "dtype": "float64",
+          "empty_bins": 1,
+          "inf_count": 0,
+          "max": 0.004755392431210703,
+          "mean": 0.00035889572244154953,
+          "median": 0.00019561460382055973,
+          "min": -0.001875841407333545,
+          "nan_count": 1,
+          "populated_bins": 200,
+          "shape": [
+            201
+          ],
+          "std": 0.00115637317296974
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "accepted_duration_hours": 2.377,
+      "accepted_epoch_bkjd": 132.512,
+      "accepted_period_days": 1.98036,
+      "cache_kepid": "10587105",
+      "cache_path": "data\\raw\\lightcurves\\kic_10587105.npz",
+      "central_minus_outside_local_flux": -0.0002554479484034311,
+      "kepid": "10587105",
+      "quarter_count": 14,
+      "raw_duplicate_timestamps": 0,
+      "raw_finite_observations": 51502,
+      "raw_invalid_observations": 220,
+      "raw_observations": 51722,
+      "reasons": [],
+      "recomputed_out_of_transit": 48943,
+      "recomputed_transit_masked": 2559,
+      "recomputed_valid_observations": 51502,
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:10587105:1",
+      "split": "train",
+      "stats": {
+        "global": {
+          "count_total": 51502,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.00013887828265102264,
+          "mean": -2.9367579093701395e-06,
+          "median": 6.914491734955064e-06,
+          "min": -0.00037536166215890177,
+          "nan_count": 0,
+          "populated_bins": 2001,
+          "shape": [
+            2001
+          ],
+          "std": 7.021866612762769e-05
+        },
+        "local": {
+          "count_total": 20552,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 6.726302956916452e-05,
+          "mean": -2.6605902586284206e-05,
+          "median": -6.555520627449241e-07,
+          "min": -0.00030868701832043044,
+          "nan_count": 0,
+          "populated_bins": 201,
+          "shape": [
+            201
+          ],
+          "std": 8.352707092378701e-05
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "accepted_duration_hours": 3.329,
+      "accepted_epoch_bkjd": 138.326,
+      "accepted_period_days": 12.8345,
+      "cache_kepid": "10587105",
+      "cache_path": "data\\raw\\lightcurves\\kic_10587105.npz",
+      "central_minus_outside_local_flux": -0.0002574134042144238,
+      "kepid": "10587105",
+      "quarter_count": 14,
+      "raw_duplicate_timestamps": 0,
+      "raw_finite_observations": 51502,
+      "raw_invalid_observations": 220,
+      "raw_observations": 51722,
+      "reasons": [],
+      "recomputed_out_of_transit": 50919,
+      "recomputed_transit_masked": 583,
+      "recomputed_valid_observations": 51502,
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:10587105:2",
+      "split": "train",
+      "stats": {
+        "global": {
+          "count_total": 51502,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.00015717029368034208,
+          "mean": -1.3911613899922535e-06,
+          "median": 4.767633013380568e-07,
+          "min": -0.000363030408114251,
+          "nan_count": 0,
+          "populated_bins": 2001,
+          "shape": [
+            2001
+          ],
+          "std": 5.27052463784095e-05
+        },
+        "local": {
+          "count_total": 4626,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.0001426868816498672,
+          "mean": -3.27206983250776e-05,
+          "median": -1.2456178426378806e-05,
+          "min": -0.00036870189419258015,
+          "nan_count": 0,
+          "populated_bins": 201,
+          "shape": [
+            201
+          ],
+          "std": 9.514185080098265e-05
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "accepted_duration_hours": 6.892,
+      "accepted_epoch_bkjd": 135.919,
+      "accepted_period_days": 35.8658,
+      "cache_kepid": "10587105",
+      "cache_path": "data\\raw\\lightcurves\\kic_10587105.npz",
+      "central_minus_outside_local_flux": -0.00020250566196428066,
+      "kepid": "10587105",
+      "quarter_count": 14,
+      "raw_duplicate_timestamps": 0,
+      "raw_finite_observations": 51502,
+      "raw_invalid_observations": 220,
+      "raw_observations": 51722,
+      "reasons": [],
+      "recomputed_out_of_transit": 51086,
+      "recomputed_transit_masked": 416,
+      "recomputed_valid_observations": 51502,
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:10587105:3",
+      "split": "train",
+      "stats": {
+        "global": {
+          "count_total": 51502,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.00016530158458083477,
+          "mean": -9.399955218980904e-08,
+          "median": 8.344285786221484e-07,
+          "min": -0.0003327191062085233,
+          "nan_count": 0,
+          "populated_bins": 2001,
+          "shape": [
+            2001
+          ],
+          "std": 4.862914807123487e-05
+        },
+        "local": {
+          "count_total": 3369,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.0001629439538322064,
+          "mean": -1.4148335381430927e-05,
+          "median": 3.904636615703616e-06,
+          "min": -0.0003270021702607151,
+          "nan_count": 0,
+          "populated_bins": 201,
+          "shape": [
+            201
+          ],
+          "std": 9.105765740114277e-05
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "accepted_duration_hours": 2.243,
+      "accepted_epoch_bkjd": 132.797,
+      "accepted_period_days": 1.4857,
+      "cache_kepid": "10619192",
+      "cache_path": "data\\raw\\lightcurves\\kic_10619192.npz",
+      "central_minus_outside_local_flux": -0.01825206740777585,
+      "kepid": "10619192",
+      "quarter_count": 14,
+      "raw_duplicate_timestamps": 0,
+      "raw_finite_observations": 51733,
+      "raw_invalid_observations": 143,
+      "raw_observations": 51876,
+      "reasons": [],
+      "recomputed_out_of_transit": 48456,
+      "recomputed_transit_masked": 3277,
+      "recomputed_valid_observations": 51733,
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:10619192:1",
+      "split": "train",
+      "stats": {
+        "global": {
+          "count_total": 51733,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.004565982517023004,
+          "mean": -0.0008943923462463762,
+          "median": 8.229781174273754e-05,
+          "min": -0.024729271115987106,
+          "nan_count": 0,
+          "populated_bins": 2001,
+          "shape": [
+            2001
+          ],
+          "std": 0.0042560056688783505
+        },
+        "local": {
+          "count_total": 26084,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.001265701452906498,
+          "mean": -0.0019360965646311925,
+          "median": 8.229781174273754e-05,
+          "min": -0.021030904911895798,
+          "nan_count": 0,
+          "populated_bins": 201,
+          "shape": [
+            201
+          ],
+          "std": 0.005653423762068087
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "accepted_duration_hours": 6.257,
+      "accepted_epoch_bkjd": 290.551,
+      "accepted_period_days": 470.565,
+      "cache_kepid": "10619192",
+      "cache_path": "data\\raw\\lightcurves\\kic_10619192.npz",
+      "central_minus_outside_local_flux": -0.006054208314036302,
+      "kepid": "10619192",
+      "quarter_count": 14,
+      "raw_duplicate_timestamps": 0,
+      "raw_finite_observations": 51733,
+      "raw_invalid_observations": 143,
+      "raw_observations": 51876,
+      "reasons": [],
+      "recomputed_out_of_transit": 51712,
+      "recomputed_transit_masked": 21,
+      "recomputed_valid_observations": 51733,
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:10619192:2",
+      "split": "train",
+      "stats": {
+        "global": {
+          "count_total": 51733,
+          "dtype": "float64",
+          "empty_bins": 4,
+          "inf_count": 0,
+          "max": 0.019507660732983823,
+          "mean": -0.0006357708263737931,
+          "median": -0.00012479638315360253,
+          "min": -0.025537914844295684,
+          "nan_count": 4,
+          "populated_bins": 1997,
+          "shape": [
+            2001
+          ],
+          "std": 0.005445821139515919
+        },
+        "local": {
+          "count_total": 205,
+          "dtype": "float64",
+          "empty_bins": 88,
+          "inf_count": 0,
+          "max": 0.01619315764448337,
+          "mean": -0.0013985621131944296,
+          "median": -0.0007131823552654071,
+          "min": -0.02533251066302611,
+          "nan_count": 88,
+          "populated_bins": 113,
+          "shape": [
+            201
+          ],
+          "std": 0.006173264444724245
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "accepted_duration_hours": 2.116,
+      "accepted_epoch_bkjd": 132.046,
+      "accepted_period_days": 1.48574,
+      "cache_kepid": "10619192",
+      "cache_path": "data\\raw\\lightcurves\\kic_10619192.npz",
+      "central_minus_outside_local_flux": -6.362072231147486e-05,
+      "kepid": "10619192",
+      "quarter_count": 14,
+      "raw_duplicate_timestamps": 0,
+      "raw_finite_observations": 51733,
+      "raw_invalid_observations": 143,
+      "raw_observations": 51876,
+      "reasons": [],
+      "recomputed_out_of_transit": 48666,
+      "recomputed_transit_masked": 3067,
+      "recomputed_valid_observations": 51733,
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:10619192:3",
+      "split": "train",
+      "stats": {
+        "global": {
+          "count_total": 51733,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.003008259109162692,
+          "mean": -0.0007613879670994314,
+          "median": 0.0002501510829217013,
+          "min": -0.023210580535704017,
+          "nan_count": 0,
+          "populated_bins": 2001,
+          "shape": [
+            2001
+          ],
+          "std": 0.004243351938987618
+        },
+        "local": {
+          "count_total": 24509,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.001227723438398054,
+          "mean": 0.00036472449833640374,
+          "median": 0.0004035027482568454,
+          "min": -0.0005642319618791025,
+          "nan_count": 0,
+          "populated_bins": 201,
+          "shape": [
+            201
+          ],
+          "std": 0.0003564976413058926
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "accepted_duration_hours": 3.86,
+      "accepted_epoch_bkjd": 132.381,
+      "accepted_period_days": 2.20474,
+      "cache_kepid": "10666592",
+      "cache_path": "data\\raw\\lightcurves\\kic_10666592.npz",
+      "central_minus_outside_local_flux": -0.006351046110829872,
+      "kepid": "10666592",
+      "quarter_count": 18,
+      "raw_duplicate_timestamps": 0,
+      "raw_finite_observations": 65283,
+      "raw_invalid_observations": 221,
+      "raw_observations": 65504,
+      "reasons": [],
+      "recomputed_out_of_transit": 60478,
+      "recomputed_transit_masked": 4805,
+      "recomputed_valid_observations": 65283,
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:10666592:1",
+      "split": "validation",
+      "stats": {
+        "global": {
+          "count_total": 65283,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 9.46439584887937e-05,
+          "mean": -0.0004047323940644046,
+          "median": 8.429968828660428e-06,
+          "min": -0.0067549316061895626,
+          "nan_count": 0,
+          "populated_bins": 2001,
+          "shape": [
+            2001
+          ],
+          "std": 0.001517751184591082
+        },
+        "local": {
+          "count_total": 38173,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 5.030431179364747e-05,
+          "mean": -0.000709189830916715,
+          "median": -5.245186870950214e-06,
+          "min": -0.006721131019025162,
+          "nan_count": 0,
+          "populated_bins": 201,
+          "shape": [
+            201
+          ],
+          "std": 0.0019297221627779136
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "accepted_duration_hours": 4.5,
+      "accepted_epoch_bkjd": 133.479,
+      "accepted_period_days": 2.20475,
+      "cache_kepid": "10666592",
+      "cache_path": "data\\raw\\lightcurves\\kic_10666592.npz",
+      "central_minus_outside_local_flux": -5.653985123510452e-05,
+      "kepid": "10666592",
+      "quarter_count": 18,
+      "raw_duplicate_timestamps": 0,
+      "raw_finite_observations": 65283,
+      "raw_invalid_observations": 221,
+      "raw_observations": 65504,
+      "reasons": [],
+      "recomputed_out_of_transit": 59754,
+      "recomputed_transit_masked": 5529,
+      "recomputed_valid_observations": 65283,
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:10666592:2",
+      "split": "validation",
+      "stats": {
+        "global": {
+          "count_total": 65283,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 8.791548858277931e-05,
+          "mean": -0.0004050546771181221,
+          "median": 8.809620246186256e-06,
+          "min": -0.006753142119746425,
+          "nan_count": 0,
+          "populated_bins": 2001,
+          "shape": [
+            2001
+          ],
+          "std": 0.0015179335291393235
+        },
+        "local": {
+          "count_total": 44362,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 5.400303526237327e-05,
+          "mean": 2.0200835834022847e-05,
+          "median": 2.5928129038899073e-05,
+          "min": -4.7298628091108075e-05,
+          "nan_count": 0,
+          "populated_bins": 201,
+          "shape": [
+            201
+          ],
+          "std": 2.2332198391041353e-05
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "accepted_duration_hours": 3.354,
+      "accepted_epoch_bkjd": 132.4,
+      "accepted_period_days": 0.940463,
+      "cache_kepid": "1160891",
+      "cache_path": "data\\raw\\lightcurves\\kic_1160891.npz",
+      "central_minus_outside_local_flux": -0.00010371754677784839,
+      "kepid": "1160891",
+      "quarter_count": 18,
+      "raw_duplicate_timestamps": 0,
+      "raw_finite_observations": 65264,
+      "raw_invalid_observations": 240,
+      "raw_observations": 65504,
+      "reasons": [],
+      "recomputed_out_of_transit": 55574,
+      "recomputed_transit_masked": 9690,
+      "recomputed_valid_observations": 65264,
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:1160891:1",
+      "split": "train",
+      "stats": {
+        "global": {
+          "count_total": 65264,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.0014977122282069377,
+          "mean": 9.419152074977703e-06,
+          "median": -1.526014274938481e-05,
+          "min": -0.001300167748089276,
+          "nan_count": 0,
+          "populated_bins": 2001,
+          "shape": [
+            2001
+          ],
+          "std": 0.0005676455548903918
+        },
+        "local": {
+          "count_total": 65264,
+          "dtype": "float64",
+          "empty_bins": 30,
+          "inf_count": 0,
+          "max": 0.0005662493470128815,
+          "mean": -4.282495419853641e-06,
+          "median": -2.0566996146609284e-05,
+          "min": -0.0005206266061428266,
+          "nan_count": 30,
+          "populated_bins": 171,
+          "shape": [
+            201
+          ],
+          "std": 0.0003079241907598493
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "accepted_duration_hours": 3.332,
+      "accepted_epoch_bkjd": 131.66,
+      "accepted_period_days": 0.940463,
+      "cache_kepid": "1160891",
+      "cache_path": "data\\raw\\lightcurves\\kic_1160891.npz",
+      "central_minus_outside_local_flux": 5.195530639320878e-05,
+      "kepid": "1160891",
+      "quarter_count": 18,
+      "raw_duplicate_timestamps": 0,
+      "raw_finite_observations": 65264,
+      "raw_invalid_observations": 240,
+      "raw_observations": 65504,
+      "reasons": [],
+      "recomputed_out_of_transit": 55608,
+      "recomputed_transit_masked": 9656,
+      "recomputed_valid_observations": 65264,
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:1160891:2",
+      "split": "train",
+      "stats": {
+        "global": {
+          "count_total": 65264,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.0015814883778100253,
+          "mean": 1.3253598746416386e-05,
+          "median": -4.7677912813348655e-06,
+          "min": -0.001359414121599567,
+          "nan_count": 0,
+          "populated_bins": 2001,
+          "shape": [
+            2001
+          ],
+          "std": 0.0005636223467243302
+        },
+        "local": {
+          "count_total": 65264,
+          "dtype": "float64",
+          "empty_bins": 30,
+          "inf_count": 0,
+          "max": 0.0006216385381863088,
+          "mean": 8.414886453624727e-06,
+          "median": -2.2065189634878912e-06,
+          "min": -0.000506015588904285,
+          "nan_count": 30,
+          "populated_bins": 171,
+          "shape": [
+            201
+          ],
+          "std": 0.0003033460499769477
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "accepted_duration_hours": 3.188,
+      "accepted_epoch_bkjd": 132.025,
+      "accepted_period_days": 0.94052,
+      "cache_kepid": "1160891",
+      "cache_path": "data\\raw\\lightcurves\\kic_1160891.npz",
+      "central_minus_outside_local_flux": -3.5412746600654854e-05,
+      "kepid": "1160891",
+      "quarter_count": 18,
+      "raw_duplicate_timestamps": 0,
+      "raw_finite_observations": 65264,
+      "raw_invalid_observations": 240,
+      "raw_observations": 65504,
+      "reasons": [],
+      "recomputed_out_of_transit": 56078,
+      "recomputed_transit_masked": 9186,
+      "recomputed_valid_observations": 65264,
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:1160891:3",
+      "split": "train",
+      "stats": {
+        "global": {
+          "count_total": 65264,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.001231756633756076,
+          "mean": 7.5245360271065864e-06,
+          "median": 1.1938166484259938e-06,
+          "min": -0.0013477171427829227,
+          "nan_count": 0,
+          "populated_bins": 2001,
+          "shape": [
+            2001
+          ],
+          "std": 0.0004109688817808961
+        },
+        "local": {
+          "count_total": 65264,
+          "dtype": "float64",
+          "empty_bins": 22,
+          "inf_count": 0,
+          "max": 0.0004174629144539921,
+          "mean": -2.2914776423840687e-07,
+          "median": 7.765269421922127e-07,
+          "min": -0.00046939348315211404,
+          "nan_count": 22,
+          "populated_bins": 179,
+          "shape": [
+            201
+          ],
+          "std": 0.00020839170841879597
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "accepted_duration_hours": 2.349,
+      "accepted_epoch_bkjd": 131.698,
+      "accepted_period_days": 0.831777,
+      "cache_kepid": "1162345",
+      "cache_path": "data\\raw\\lightcurves\\kic_1162345.npz",
+      "central_minus_outside_local_flux": -2.0668136101104073e-05,
+      "kepid": "1162345",
+      "quarter_count": 18,
+      "raw_duplicate_timestamps": 0,
+      "raw_finite_observations": 65264,
+      "raw_invalid_observations": 240,
+      "raw_observations": 65504,
+      "reasons": [],
+      "recomputed_out_of_transit": 57565,
+      "recomputed_transit_masked": 7699,
+      "recomputed_valid_observations": 65264,
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:1162345:1",
+      "split": "train",
+      "stats": {
+        "global": {
+          "count_total": 65264,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.0001764392940049042,
+          "mean": -3.928096512547088e-07,
+          "median": 7.152214198669071e-07,
+          "min": -0.00016064515082014896,
+          "nan_count": 0,
+          "populated_bins": 2001,
+          "shape": [
+            2001
+          ],
+          "std": 5.1169368676305675e-05
+        },
+        "local": {
+          "count_total": 61445,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 6.353852450002861e-05,
+          "mean": -1.812548257681252e-06,
+          "median": -2.056609779088614e-06,
+          "min": -6.16309149965577e-05,
+          "nan_count": 0,
+          "populated_bins": 201,
+          "shape": [
+            201
+          ],
+          "std": 2.3528106288924188e-05
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "accepted_duration_hours": 2.392,
+      "accepted_epoch_bkjd": 132.227,
+      "accepted_period_days": 0.83185,
+      "cache_kepid": "1162345",
+      "cache_path": "data\\raw\\lightcurves\\kic_1162345.npz",
+      "central_minus_outside_local_flux": -1.668815317157346e-06,
+      "kepid": "1162345",
+      "quarter_count": 18,
+      "raw_duplicate_timestamps": 0,
+      "raw_finite_observations": 65264,
+      "raw_invalid_observations": 240,
+      "raw_observations": 65504,
+      "reasons": [],
+      "recomputed_out_of_transit": 57443,
+      "recomputed_transit_masked": 7821,
+      "recomputed_valid_observations": 65264,
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:1162345:2",
+      "split": "train",
+      "stats": {
+        "global": {
+          "count_total": 65264,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.00019879058641913971,
+          "mean": -8.024121387854597e-07,
+          "median": -1.0666051708518864e-06,
+          "min": -0.00018901140720473109,
+          "nan_count": 0,
+          "populated_bins": 2001,
+          "shape": [
+            2001
+          ],
+          "std": 5.2688904123474534e-05
+        },
+        "local": {
+          "count_total": 62564,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 7.20940245649837e-05,
+          "mean": -1.958539749212514e-06,
+          "median": -4.917474058729887e-06,
+          "min": -6.187065597595964e-05,
+          "nan_count": 0,
+          "populated_bins": 201,
+          "shape": [
+            201
+          ],
+          "std": 2.9288187781085797e-05
+        }
+      },
+      "status": "INCONCLUSIVE"
+    },
+    {
+      "accepted_duration_hours": 2.181,
+      "accepted_epoch_bkjd": 131.919,
+      "accepted_period_days": 0.831833,
+      "cache_kepid": "1162345",
+      "cache_path": "data\\raw\\lightcurves\\kic_1162345.npz",
+      "central_minus_outside_local_flux": -9.879083312486214e-06,
+      "kepid": "1162345",
+      "quarter_count": 18,
+      "raw_duplicate_timestamps": 0,
+      "raw_finite_observations": 65264,
+      "raw_invalid_observations": 240,
+      "raw_observations": 65504,
+      "reasons": [],
+      "recomputed_out_of_transit": 58146,
+      "recomputed_transit_masked": 7118,
+      "recomputed_valid_observations": 65264,
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:1162345:3",
+      "split": "train",
+      "stats": {
+        "global": {
+          "count_total": 65264,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.0001636413985157681,
+          "mean": -1.356142287930064e-06,
+          "median": -1.5337185719777047e-06,
+          "min": -0.0001877477769265945,
+          "nan_count": 0,
+          "populated_bins": 2001,
+          "shape": [
+            2001
+          ],
+          "std": 5.3087813662533185e-05
+        },
+        "local": {
+          "count_total": 57051,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 6.154684339809702e-05,
+          "mean": -5.497384918190987e-06,
+          "median": -9.677907625071924e-06,
+          "min": -6.838670076136921e-05,
+          "nan_count": 0,
+          "populated_bins": 201,
+          "shape": [
+            201
+          ],
+          "std": 2.878217875044344e-05
+        }
+      },
+      "status": "INCONCLUSIVE"
+    },
+    {
+      "accepted_duration_hours": 10.53,
+      "accepted_epoch_bkjd": 145.947,
+      "accepted_period_days": 24.107,
+      "cache_kepid": "2305866",
+      "cache_path": "data\\raw\\lightcurves\\kic_2305866.npz",
+      "central_minus_outside_local_flux": -8.593399722628403e-05,
+      "kepid": "2305866",
+      "quarter_count": 18,
+      "raw_duplicate_timestamps": 0,
+      "raw_finite_observations": 65264,
+      "raw_invalid_observations": 240,
+      "raw_observations": 65504,
+      "reasons": [],
+      "recomputed_out_of_transit": 64066,
+      "recomputed_transit_masked": 1198,
+      "recomputed_valid_observations": 65264,
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:2305866:1",
+      "split": "test",
+      "stats": {
+        "global": {
+          "count_total": 65264,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.00011021017075441009,
+          "mean": -1.0207901474492214e-06,
+          "median": 4.767966323981909e-07,
+          "min": -0.00020336945554805252,
+          "nan_count": 0,
+          "populated_bins": 2001,
+          "shape": [
+            2001
+          ],
+          "std": 3.842516740808373e-05
+        },
+        "local": {
+          "count_total": 9899,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 7.10497897273843e-05,
+          "mean": -1.1020387029876146e-05,
+          "median": -4.768449311964851e-06,
+          "min": -0.00013114175467288103,
+          "nan_count": 0,
+          "populated_bins": 201,
+          "shape": [
+            201
+          ],
+          "std": 3.890405289017802e-05
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "accepted_duration_hours": 14.5,
+      "accepted_epoch_bkjd": 176.649,
+      "accepted_period_days": 115.232,
+      "cache_kepid": "2305866",
+      "cache_path": "data\\raw\\lightcurves\\kic_2305866.npz",
+      "central_minus_outside_local_flux": -0.0002491762893164218,
+      "kepid": "2305866",
+      "quarter_count": 18,
+      "raw_duplicate_timestamps": 0,
+      "raw_finite_observations": 65264,
+      "raw_invalid_observations": 240,
+      "raw_observations": 65504,
+      "reasons": [],
+      "recomputed_out_of_transit": 64918,
+      "recomputed_transit_masked": 346,
+      "recomputed_valid_observations": 65264,
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:2305866:2",
+      "split": "test",
+      "stats": {
+        "global": {
+          "count_total": 65264,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.00018798794016228193,
+          "mean": -5.009817724389381e-06,
+          "median": 6.794825013534123e-06,
+          "min": -0.00035374186358416715,
+          "nan_count": 0,
+          "populated_bins": 2001,
+          "shape": [
+            2001
+          ],
+          "std": 8.728543193635131e-05
+        },
+        "local": {
+          "count_total": 2845,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.00020074632716837737,
+          "mean": -1.0456840296378674e-05,
+          "median": 2.1338315293606414e-05,
+          "min": -0.000392840603857747,
+          "nan_count": 0,
+          "populated_bins": 201,
+          "shape": [
+            201
+          ],
+          "std": 0.00011822216024387875
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "accepted_duration_hours": 1.667,
+      "accepted_epoch_bkjd": 131.504,
+      "accepted_period_days": 1.2809,
+      "cache_kepid": "2305866",
+      "cache_path": "data\\raw\\lightcurves\\kic_2305866.npz",
+      "central_minus_outside_local_flux": -0.00011963182442373266,
+      "kepid": "2305866",
+      "quarter_count": 18,
+      "raw_duplicate_timestamps": 0,
+      "raw_finite_observations": 65264,
+      "raw_invalid_observations": 240,
+      "raw_observations": 65504,
+      "reasons": [],
+      "recomputed_out_of_transit": 61704,
+      "recomputed_transit_masked": 3560,
+      "recomputed_valid_observations": 65264,
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:2305866:3",
+      "split": "test",
+      "stats": {
+        "global": {
+          "count_total": 65264,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.0001919860883343727,
+          "mean": -2.704513548346299e-06,
+          "median": 1.1921507825363165e-05,
+          "min": -0.0002610175347776966,
+          "nan_count": 0,
+          "populated_bins": 2001,
+          "shape": [
+            2001
+          ],
+          "std": 8.917883482031458e-05
+        },
+        "local": {
+          "count_total": 28336,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 2.3484723914446448e-05,
+          "mean": -8.387369585451572e-05,
+          "median": -8.702127024784456e-05,
+          "min": -0.0001862609456499964,
+          "nan_count": 0,
+          "populated_bins": 201,
+          "shape": [
+            201
+          ],
+          "std": 5.636837240751166e-05
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "accepted_duration_hours": 1.633,
+      "accepted_epoch_bkjd": 132.007,
+      "accepted_period_days": 1.28083,
+      "cache_kepid": "2305866",
+      "cache_path": "data\\raw\\lightcurves\\kic_2305866.npz",
+      "central_minus_outside_local_flux": -3.197629016404857e-05,
+      "kepid": "2305866",
+      "quarter_count": 18,
+      "raw_duplicate_timestamps": 0,
+      "raw_finite_observations": 65264,
+      "raw_invalid_observations": 240,
+      "raw_observations": 65504,
+      "reasons": [],
+      "recomputed_out_of_transit": 61817,
+      "recomputed_transit_masked": 3447,
+      "recomputed_valid_observations": 65264,
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:2305866:4",
+      "split": "test",
+      "stats": {
+        "global": {
+          "count_total": 65264,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.00019144390399827849,
+          "mean": -4.502866314890432e-06,
+          "median": 1.3947146577653058e-05,
+          "min": -0.00024592010195778613,
+          "nan_count": 0,
+          "populated_bins": 2001,
+          "shape": [
+            2001
+          ],
+          "std": 9.22292145525105e-05
+        },
+        "local": {
+          "count_total": 27666,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.00012815302079238755,
+          "mean": 4.201394963180736e-05,
+          "median": 3.4243759632457405e-05,
+          "min": -5.126023128132484e-05,
+          "nan_count": 0,
+          "populated_bins": 201,
+          "shape": [
+            201
+          ],
+          "std": 3.984875647735929e-05
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "accepted_duration_hours": 2.078,
+      "accepted_epoch_bkjd": 134.452,
+      "accepted_period_days": 8.88492,
+      "cache_kepid": "757450",
+      "cache_path": "data\\raw\\lightcurves\\kic_757450.npz",
+      "central_minus_outside_local_flux": -0.014383202418500024,
+      "kepid": "757450",
+      "quarter_count": 17,
+      "raw_duplicate_timestamps": 0,
+      "raw_finite_observations": 64795,
+      "raw_invalid_observations": 236,
+      "raw_observations": 65031,
+      "reasons": [],
+      "recomputed_out_of_transit": 64159,
+      "recomputed_transit_masked": 636,
+      "recomputed_valid_observations": 64795,
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:757450:1",
+      "split": "train",
+      "stats": {
+        "global": {
+          "count_total": 64795,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.0007810185310606066,
+          "mean": -0.00012870732436093298,
+          "median": 1.087279175027156e-05,
+          "min": -0.01599165166255123,
+          "nan_count": 0,
+          "populated_bins": 2001,
+          "shape": [
+            2001
+          ],
+          "std": 0.0012958208451906747
+        },
+        "local": {
+          "count_total": 5102,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.0006699149127820103,
+          "mean": -0.001514652281051873,
+          "median": 1.8231807783708476e-05,
+          "min": -0.0161525047679274,
+          "nan_count": 0,
+          "populated_bins": 201,
+          "shape": [
+            201
+          ],
+          "std": 0.004340767253884597
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "accepted_duration_hours": 7.509,
+      "accepted_epoch_bkjd": 132.171,
+      "accepted_period_days": 2.26211,
+      "cache_kepid": "892667",
+      "cache_path": "data\\raw\\lightcurves\\kic_892667.npz",
+      "central_minus_outside_local_flux": -0.0003092731386785119,
+      "kepid": "892667",
+      "quarter_count": 17,
+      "raw_duplicate_timestamps": 0,
+      "raw_finite_observations": 64795,
+      "raw_invalid_observations": 236,
+      "raw_observations": 65031,
+      "reasons": [],
+      "recomputed_out_of_transit": 55824,
+      "recomputed_transit_masked": 8971,
+      "recomputed_valid_observations": 64795,
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:892667:1",
+      "split": "train",
+      "stats": {
+        "global": {
+          "count_total": 64795,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.0002460384500806434,
+          "mean": -3.8497473821229755e-06,
+          "median": 3.1084886593424343e-05,
+          "min": -0.00032553814238789336,
+          "nan_count": 0,
+          "populated_bins": 2001,
+          "shape": [
+            2001
+          ],
+          "std": 0.00012441523663806817
+        },
+        "local": {
+          "count_total": 64795,
+          "dtype": "float64",
+          "empty_bins": 18,
+          "inf_count": 0,
+          "max": 0.00013320971940744553,
+          "mean": -3.6357118759607405e-06,
+          "median": 5.581301045753939e-05,
+          "min": -0.00024303433424038845,
+          "nan_count": 18,
+          "populated_bins": 183,
+          "shape": [
+            201
+          ],
+          "std": 0.00011722514810724041
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "accepted_duration_hours": 3.399,
+      "accepted_epoch_bkjd": 133.451,
+      "accepted_period_days": 5.0926,
+      "cache_kepid": "892772",
+      "cache_path": "data\\raw\\lightcurves\\kic_892772.npz",
+      "central_minus_outside_local_flux": -0.0002039383353369395,
+      "kepid": "892772",
+      "quarter_count": 14,
+      "raw_duplicate_timestamps": 0,
+      "raw_finite_observations": 54967,
+      "raw_invalid_observations": 223,
+      "raw_observations": 55190,
+      "reasons": [],
+      "recomputed_out_of_transit": 53429,
+      "recomputed_transit_masked": 1538,
+      "recomputed_valid_observations": 54967,
+      "sample_id": "q1_q17_dr24_tce:q1_q17_dr24_tce:892772:1",
+      "split": "train",
+      "stats": {
+        "global": {
+          "count_total": 54967,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.00045942245504781987,
+          "mean": -2.582398598423343e-06,
+          "median": 1.549617131280101e-06,
+          "min": -0.000442835925471341,
+          "nan_count": 0,
+          "populated_bins": 2001,
+          "shape": [
+            2001
+          ],
+          "std": 0.00012769204850196346
+        },
+        "local": {
+          "count_total": 12291,
+          "dtype": "float64",
+          "empty_bins": 0,
+          "inf_count": 0,
+          "max": 0.00026498680646147577,
+          "mean": -2.4755750369912825e-05,
+          "median": -5.482705689896505e-06,
+          "min": -0.0003798647586075732,
+          "nan_count": 0,
+          "populated_bins": 201,
+          "shape": [
+            201
+          ],
+          "std": 0.00010667445126863311
+        }
+      },
+      "status": "PASS"
+    }
+  ],
+  "samples_audited": 27,
+  "selection_report_path": "outputs/metrics/tce_lightcurve_pilot_selection.json",
+  "status_counts": {
+    "FAIL": 0,
+    "INCONCLUSIVE": 2,
+    "PASS": 25
+  }
+}

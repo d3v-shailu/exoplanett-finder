@@ -1,0 +1,811 @@
+{
+  "array_shapes": {
+    "1160891": {
+      "flux_flattened": [
+        65264
+      ],
+      "global_counts": [
+        2001
+      ],
+      "global_flux": [
+        2001
+      ],
+      "global_phase": [
+        2001
+      ],
+      "kepid": [],
+      "local_counts": [
+        201
+      ],
+      "local_flux": [
+        201
+      ],
+      "local_phase": [
+        201
+      ],
+      "time_bkjd": [
+        65264
+      ]
+    },
+    "1162345": {
+      "flux_flattened": [
+        65264
+      ],
+      "global_counts": [
+        2001
+      ],
+      "global_flux": [
+        2001
+      ],
+      "global_phase": [
+        2001
+      ],
+      "kepid": [],
+      "local_counts": [
+        201
+      ],
+      "local_flux": [
+        201
+      ],
+      "local_phase": [
+        201
+      ],
+      "time_bkjd": [
+        65264
+      ]
+    },
+    "757450": {
+      "flux_flattened": [
+        64795
+      ],
+      "global_counts": [
+        2001
+      ],
+      "global_flux": [
+        2001
+      ],
+      "global_phase": [
+        2001
+      ],
+      "kepid": [],
+      "local_counts": [
+        201
+      ],
+      "local_flux": [
+        201
+      ],
+      "local_phase": [
+        201
+      ],
+      "time_bkjd": [
+        64795
+      ]
+    },
+    "892667": {
+      "flux_flattened": [
+        64795
+      ],
+      "global_counts": [
+        2001
+      ],
+      "global_flux": [
+        2001
+      ],
+      "global_phase": [
+        2001
+      ],
+      "kepid": [],
+      "local_counts": [
+        201
+      ],
+      "local_flux": [
+        201
+      ],
+      "local_phase": [
+        201
+      ],
+      "time_bkjd": [
+        64795
+      ]
+    },
+    "892772": {
+      "flux_flattened": [
+        54967
+      ],
+      "global_counts": [
+        2001
+      ],
+      "global_flux": [
+        2001
+      ],
+      "global_phase": [
+        2001
+      ],
+      "kepid": [],
+      "local_counts": [
+        201
+      ],
+      "local_flux": [
+        201
+      ],
+      "local_phase": [
+        201
+      ],
+      "time_bkjd": [
+        54967
+      ]
+    }
+  },
+  "audit_scope": {
+    "read_only": true,
+    "training_split": "data\\processed\\train.csv",
+    "validation_test_used": false
+  },
+  "class_distribution_percent": {
+    "PC": 20.0,
+    "non_PC": 80.0
+  },
+  "class_distribution_processed_stars": {
+    "PC": 1,
+    "non_PC": 4
+  },
+  "counts": {
+    "cached_kics": [
+      "1160891",
+      "1162345",
+      "757450",
+      "892667",
+      "892772"
+    ],
+    "cached_lightcurves": 5,
+    "failed_processing": 0,
+    "phase_folded_samples": 5,
+    "processed_kics": [
+      "1160891",
+      "1162345",
+      "757450",
+      "892667",
+      "892772"
+    ],
+    "successful_processing": 5,
+    "training_rows": 12572,
+    "unique_training_kics": 7892
+  },
+  "coverage": {
+    "global_coverage_fraction": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "global_coverage_min_fraction": 1.0,
+    "global_empty_bin_percent": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "global_empty_mean_percent": 0.0,
+    "local_coverage_fraction": [
+      0.8507462686567164,
+      1.0,
+      1.0,
+      0.9104477611940298,
+      1.0
+    ],
+    "local_coverage_min_fraction": 0.8507462686567164,
+    "local_empty_bin_percent": [
+      14.925373134328357,
+      0.0,
+      0.0,
+      8.955223880597014,
+      0.0
+    ],
+    "local_empty_mean_percent": 4.776119402985074
+  },
+  "integrity": {
+    "all_processed_kics_in_training": true,
+    "any_infinite": false,
+    "any_nan": true,
+    "constant_arrays": [],
+    "duplicate_kics_in_processed_files": [],
+    "duplicate_sample_hashes": [],
+    "expected_empty_bin_nan": [
+      {
+        "arrays": [
+          {
+            "array": "local_flux",
+            "nan_count": 30
+          }
+        ],
+        "kepid": "1160891"
+      },
+      {
+        "arrays": [
+          {
+            "array": "local_flux",
+            "nan_count": 18
+          }
+        ],
+        "kepid": "892667"
+      }
+    ],
+    "nan_assessment": "NaNs occur only in global_flux/local_flux entries corresponding to empty bins; no unexpected NaNs were found.",
+    "samples": [
+      {
+        "constant_arrays": [],
+        "dtypes": {
+          "flux_flattened": "float64",
+          "global_counts": "int64",
+          "global_flux": "float64",
+          "global_phase": "float64",
+          "kepid": "<U7",
+          "local_counts": "int64",
+          "local_flux": "float64",
+          "local_phase": "float64",
+          "time_bkjd": "float64"
+        },
+        "duration_hours": 3.354,
+        "epoch_bkjd": 132.4,
+        "file": "data\\processed\\lightcurves\\kic_1160891.npz",
+        "file_bytes": 819889,
+        "finite_issues": {
+          "flux_flattened": {
+            "inf": 0,
+            "nan": 0
+          },
+          "global_counts": {
+            "inf": 0,
+            "nan": 0
+          },
+          "global_flux": {
+            "inf": 0,
+            "nan": 0
+          },
+          "global_phase": {
+            "inf": 0,
+            "nan": 0
+          },
+          "local_counts": {
+            "inf": 0,
+            "nan": 0
+          },
+          "local_flux": {
+            "inf": 0,
+            "nan": 30
+          },
+          "local_phase": {
+            "inf": 0,
+            "nan": 0
+          },
+          "time_bkjd": {
+            "inf": 0,
+            "nan": 0
+          }
+        },
+        "global_bins": 2001,
+        "global_count_max": 40,
+        "global_count_min_nonzero": 24,
+        "global_covered_bins": 2001,
+        "global_empty_bins": 0,
+        "global_empty_pct": 0.0,
+        "hash": "4e23c6989d7e5e6704497a088cd5d8f7c28fbf7c16367c099f58479913963ac4",
+        "kepid": "1160891",
+        "keys": [
+          "kepid",
+          "time_bkjd",
+          "flux_flattened",
+          "global_phase",
+          "global_flux",
+          "global_counts",
+          "local_phase",
+          "local_flux",
+          "local_counts"
+        ],
+        "label": 0,
+        "local_bins": 201,
+        "local_count_max": 409,
+        "local_count_min_nonzero": 13,
+        "local_covered_bins": 171,
+        "local_empty_bins": 30,
+        "local_empty_pct": 14.925373134328357,
+        "metadata_match": true,
+        "period_days": 0.940463,
+        "shapes": {
+          "flux_flattened": [
+            65264
+          ],
+          "global_counts": [
+            2001
+          ],
+          "global_flux": [
+            2001
+          ],
+          "global_phase": [
+            2001
+          ],
+          "kepid": [],
+          "local_counts": [
+            201
+          ],
+          "local_flux": [
+            201
+          ],
+          "local_phase": [
+            201
+          ],
+          "time_bkjd": [
+            65264
+          ]
+        }
+      },
+      {
+        "constant_arrays": [],
+        "dtypes": {
+          "flux_flattened": "float64",
+          "global_counts": "int64",
+          "global_flux": "float64",
+          "global_phase": "float64",
+          "kepid": "<U7",
+          "local_counts": "int64",
+          "local_flux": "float64",
+          "local_phase": "float64",
+          "time_bkjd": "float64"
+        },
+        "duration_hours": 2.392,
+        "epoch_bkjd": 132.227,
+        "file": "data\\processed\\lightcurves\\kic_1162345.npz",
+        "file_bytes": 796060,
+        "finite_issues": {
+          "flux_flattened": {
+            "inf": 0,
+            "nan": 0
+          },
+          "global_counts": {
+            "inf": 0,
+            "nan": 0
+          },
+          "global_flux": {
+            "inf": 0,
+            "nan": 0
+          },
+          "global_phase": {
+            "inf": 0,
+            "nan": 0
+          },
+          "local_counts": {
+            "inf": 0,
+            "nan": 0
+          },
+          "local_flux": {
+            "inf": 0,
+            "nan": 0
+          },
+          "local_phase": {
+            "inf": 0,
+            "nan": 0
+          },
+          "time_bkjd": {
+            "inf": 0,
+            "nan": 0
+          }
+        },
+        "global_bins": 2001,
+        "global_count_max": 41,
+        "global_count_min_nonzero": 24,
+        "global_covered_bins": 2001,
+        "global_empty_bins": 0,
+        "global_empty_pct": 0.0,
+        "hash": "e3ec00e5f3e1e6f4219c6d93746c3e6bd9c661371646e36a2d6f6ee6982d0add",
+        "kepid": "1162345",
+        "keys": [
+          "kepid",
+          "time_bkjd",
+          "flux_flattened",
+          "global_phase",
+          "global_flux",
+          "global_counts",
+          "local_phase",
+          "local_flux",
+          "local_counts"
+        ],
+        "label": 0,
+        "local_bins": 201,
+        "local_count_max": 322,
+        "local_count_min_nonzero": 299,
+        "local_covered_bins": 201,
+        "local_empty_bins": 0,
+        "local_empty_pct": 0.0,
+        "metadata_match": true,
+        "period_days": 0.83185,
+        "shapes": {
+          "flux_flattened": [
+            65264
+          ],
+          "global_counts": [
+            2001
+          ],
+          "global_flux": [
+            2001
+          ],
+          "global_phase": [
+            2001
+          ],
+          "kepid": [],
+          "local_counts": [
+            201
+          ],
+          "local_flux": [
+            201
+          ],
+          "local_phase": [
+            201
+          ],
+          "time_bkjd": [
+            65264
+          ]
+        }
+      },
+      {
+        "constant_arrays": [],
+        "dtypes": {
+          "flux_flattened": "float64",
+          "global_counts": "int64",
+          "global_flux": "float64",
+          "global_phase": "float64",
+          "kepid": "<U6",
+          "local_counts": "int64",
+          "local_flux": "float64",
+          "local_phase": "float64",
+          "time_bkjd": "float64"
+        },
+        "duration_hours": 2.078,
+        "epoch_bkjd": 134.452,
+        "file": "data\\processed\\lightcurves\\kic_757450.npz",
+        "file_bytes": 814316,
+        "finite_issues": {
+          "flux_flattened": {
+            "inf": 0,
+            "nan": 0
+          },
+          "global_counts": {
+            "inf": 0,
+            "nan": 0
+          },
+          "global_flux": {
+            "inf": 0,
+            "nan": 0
+          },
+          "global_phase": {
+            "inf": 0,
+            "nan": 0
+          },
+          "local_counts": {
+            "inf": 0,
+            "nan": 0
+          },
+          "local_flux": {
+            "inf": 0,
+            "nan": 0
+          },
+          "local_phase": {
+            "inf": 0,
+            "nan": 0
+          },
+          "time_bkjd": {
+            "inf": 0,
+            "nan": 0
+          }
+        },
+        "global_bins": 2001,
+        "global_count_max": 45,
+        "global_count_min_nonzero": 25,
+        "global_covered_bins": 2001,
+        "global_empty_bins": 0,
+        "global_empty_pct": 0.0,
+        "hash": "9191f135a74d807d778f8c69ee35dfaefe8a9458c045b2b717f2f9a775335715",
+        "kepid": "757450",
+        "keys": [
+          "kepid",
+          "time_bkjd",
+          "flux_flattened",
+          "global_phase",
+          "global_flux",
+          "global_counts",
+          "local_phase",
+          "local_flux",
+          "local_counts"
+        ],
+        "label": 1,
+        "local_bins": 201,
+        "local_count_max": 31,
+        "local_count_min_nonzero": 15,
+        "local_covered_bins": 201,
+        "local_empty_bins": 0,
+        "local_empty_pct": 0.0,
+        "metadata_match": true,
+        "period_days": 8.88492,
+        "shapes": {
+          "flux_flattened": [
+            64795
+          ],
+          "global_counts": [
+            2001
+          ],
+          "global_flux": [
+            2001
+          ],
+          "global_phase": [
+            2001
+          ],
+          "kepid": [],
+          "local_counts": [
+            201
+          ],
+          "local_flux": [
+            201
+          ],
+          "local_phase": [
+            201
+          ],
+          "time_bkjd": [
+            64795
+          ]
+        }
+      },
+      {
+        "constant_arrays": [],
+        "dtypes": {
+          "flux_flattened": "float64",
+          "global_counts": "int64",
+          "global_flux": "float64",
+          "global_phase": "float64",
+          "kepid": "<U6",
+          "local_counts": "int64",
+          "local_flux": "float64",
+          "local_phase": "float64",
+          "time_bkjd": "float64"
+        },
+        "duration_hours": 7.509,
+        "epoch_bkjd": 132.171,
+        "file": "data\\processed\\lightcurves\\kic_892667.npz",
+        "file_bytes": 792289,
+        "finite_issues": {
+          "flux_flattened": {
+            "inf": 0,
+            "nan": 0
+          },
+          "global_counts": {
+            "inf": 0,
+            "nan": 0
+          },
+          "global_flux": {
+            "inf": 0,
+            "nan": 0
+          },
+          "global_phase": {
+            "inf": 0,
+            "nan": 0
+          },
+          "local_counts": {
+            "inf": 0,
+            "nan": 0
+          },
+          "local_flux": {
+            "inf": 0,
+            "nan": 18
+          },
+          "local_phase": {
+            "inf": 0,
+            "nan": 0
+          },
+          "time_bkjd": {
+            "inf": 0,
+            "nan": 0
+          }
+        },
+        "global_bins": 2001,
+        "global_count_max": 43,
+        "global_count_min_nonzero": 20,
+        "global_covered_bins": 2001,
+        "global_empty_bins": 0,
+        "global_empty_pct": 0.0,
+        "hash": "c77253f571fbb99d7995ed3f159e61505b193b9e18c0b6b6cb4b4c4c24f36031",
+        "kepid": "892667",
+        "keys": [
+          "kepid",
+          "time_bkjd",
+          "flux_flattened",
+          "global_phase",
+          "global_flux",
+          "global_counts",
+          "local_phase",
+          "local_flux",
+          "local_counts"
+        ],
+        "label": 0,
+        "local_bins": 201,
+        "local_count_max": 367,
+        "local_count_min_nonzero": 118,
+        "local_covered_bins": 183,
+        "local_empty_bins": 18,
+        "local_empty_pct": 8.955223880597014,
+        "metadata_match": true,
+        "period_days": 2.26211,
+        "shapes": {
+          "flux_flattened": [
+            64795
+          ],
+          "global_counts": [
+            2001
+          ],
+          "global_flux": [
+            2001
+          ],
+          "global_phase": [
+            2001
+          ],
+          "kepid": [],
+          "local_counts": [
+            201
+          ],
+          "local_flux": [
+            201
+          ],
+          "local_phase": [
+            201
+          ],
+          "time_bkjd": [
+            64795
+          ]
+        }
+      },
+      {
+        "constant_arrays": [],
+        "dtypes": {
+          "flux_flattened": "float64",
+          "global_counts": "int64",
+          "global_flux": "float64",
+          "global_phase": "float64",
+          "kepid": "<U6",
+          "local_counts": "int64",
+          "local_flux": "float64",
+          "local_phase": "float64",
+          "time_bkjd": "float64"
+        },
+        "duration_hours": 3.399,
+        "epoch_bkjd": 133.451,
+        "file": "data\\processed\\lightcurves\\kic_892772.npz",
+        "file_bytes": 685600,
+        "finite_issues": {
+          "flux_flattened": {
+            "inf": 0,
+            "nan": 0
+          },
+          "global_counts": {
+            "inf": 0,
+            "nan": 0
+          },
+          "global_flux": {
+            "inf": 0,
+            "nan": 0
+          },
+          "global_phase": {
+            "inf": 0,
+            "nan": 0
+          },
+          "local_counts": {
+            "inf": 0,
+            "nan": 0
+          },
+          "local_flux": {
+            "inf": 0,
+            "nan": 0
+          },
+          "local_phase": {
+            "inf": 0,
+            "nan": 0
+          },
+          "time_bkjd": {
+            "inf": 0,
+            "nan": 0
+          }
+        },
+        "global_bins": 2001,
+        "global_count_max": 34,
+        "global_count_min_nonzero": 21,
+        "global_covered_bins": 2001,
+        "global_empty_bins": 0,
+        "global_empty_pct": 0.0,
+        "hash": "bf839593fbe84213d9ef95399b69b40256f0605835b25f188f24603f36771264",
+        "kepid": "892772",
+        "keys": [
+          "kepid",
+          "time_bkjd",
+          "flux_flattened",
+          "global_phase",
+          "global_flux",
+          "global_counts",
+          "local_phase",
+          "local_flux",
+          "local_counts"
+        ],
+        "label": 0,
+        "local_bins": 201,
+        "local_count_max": 69,
+        "local_count_min_nonzero": 52,
+        "local_covered_bins": 201,
+        "local_empty_bins": 0,
+        "local_empty_pct": 0.0,
+        "metadata_match": true,
+        "period_days": 5.0926,
+        "shapes": {
+          "flux_flattened": [
+            54967
+          ],
+          "global_counts": [
+            2001
+          ],
+          "global_flux": [
+            2001
+          ],
+          "global_phase": [
+            2001
+          ],
+          "kepid": [],
+          "local_counts": [
+            201
+          ],
+          "local_flux": [
+            201
+          ],
+          "local_phase": [
+            201
+          ],
+          "time_bkjd": [
+            54967
+          ]
+        }
+      }
+    ],
+    "tce_metadata_matches_training_first_row": true,
+    "unexpected_nan": []
+  },
+  "leakage_assessment": [
+    "The five-star pilot is not a complete training set; full-generation coverage is not yet demonstrated.",
+    "The dataset builder uses the first TCE row per KIC, while stars can have multiple TCE rows. Full generation must define and validate the TCE selection policy.",
+    "Labels are not stored in NPZ arrays, which is correct; labels remain available from the training split for supervised assembly.",
+    "Phase-folded arrays are generated from each star's own TCE period/epoch/duration and do not use validation/test data.",
+    "Preprocessing is deterministic and uses no fitted transform learned across stars."
+  ],
+  "observation_and_coverage_flags": {
+    "insufficient_observation_kics": [],
+    "insufficient_observations_threshold": 1000,
+    "poor_phase_coverage_kics": [
+      "1160891"
+    ],
+    "poor_phase_coverage_threshold": "less than 90% non-empty bins in either view"
+  },
+  "recommendation": {
+    "reasons": [
+      "Only 5 of 7892 unique training KICs have phase-folded samples.",
+      "Pilot class distribution is not representative enough to validate full training balance.",
+      "Multiple TCE rows per KIC require an explicit full-dataset TCE association policy and validation.",
+      "Full-scale resource and quality behavior remain unverified."
+    ],
+    "status": "NOT READY"
+  },
+  "storage": {
+    "estimated_full_training_processed_bytes": 6168630273.6,
+    "estimated_full_training_processed_gib": 5.744984628260136,
+    "estimated_full_training_raw_cache_bytes": 4077867428.0,
+    "estimated_full_training_raw_cache_gib": 3.7978099919855595,
+    "method": "mean pilot file size multiplied by unique training KIC count; excludes plots and temporary files",
+    "pilot_processed_bytes": 3908154,
+    "pilot_processed_mib": 3.7271060943603516,
+    "pilot_raw_cache_bytes": 2583545,
+    "pilot_raw_cache_mib": 2.463860511779785
+  }
+}
