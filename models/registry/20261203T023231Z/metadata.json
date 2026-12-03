@@ -1,0 +1,166 @@
+{
+  "artifacts": {
+    "cnn_best.pt": {
+      "bytes": 83675,
+      "sha256": "28d47495d568664679dc5408e148a4ab3cac24e7838dfd9b815582369b88b2ea",
+      "source": "models\\cnn\\cnn_best.pt",
+      "source_sha256": "28d47495d568664679dc5408e148a4ab3cac24e7838dfd9b815582369b88b2ea"
+    },
+    "fusion_meta.pt": {
+      "bytes": 81605,
+      "sha256": "fde90c59e79b0b3e2681300a8736ee59013e247c75e19214be461f9c26844d0b",
+      "source": "models\\fusion\\fusion_meta.pt",
+      "source_sha256": "fde90c59e79b0b3e2681300a8736ee59013e247c75e19214be461f9c26844d0b"
+    },
+    "tabular.joblib": {
+      "bytes": 284300,
+      "sha256": "b7cf549f562dd5b1bbe68db9e643d1be095b0fdbbecf2732a000d2bf3396c7cd",
+      "source": "models\\baseline_histgb.joblib",
+      "source_sha256": "b7cf549f562dd5b1bbe68db9e643d1be095b0fdbbecf2732a000d2bf3396c7cd"
+    }
+  },
+  "created_utc": "2026-12-03T02:32:31+00:00",
+  "feature_columns": [
+    "tce_period",
+    "tce_duration",
+    "tce_depth"
+  ],
+  "git_sha": "d461745",
+  "metrics": {
+    "fusion": {
+      "comparison": {
+        "baseline_tabular": {
+          "test_average_precision": 0.7786982259879709,
+          "test_roc_auc": 0.9397121450206098,
+          "validation_roc_auc": 0.9265022333410015
+        },
+        "fusion": {
+          "test_average_precision": 0.10989010989010989,
+          "test_roc_auc": 0.0,
+          "validation_roc_auc": 0.36363636363636365
+        }
+      },
+      "folds": 5,
+      "meta_coefficients": {
+        "cnn": 1.4020828914466588,
+        "tabular": 2.25728019847023
+      },
+      "meta_intercept": -1.8555403739297296,
+      "model": "Fusion: LogisticRegression(CNN prob, HistGB prob) + Platt calibration",
+      "rows": {
+        "test": 14,
+        "train": 113,
+        "validation": 12
+      },
+      "test": {
+        "accuracy_at_threshold": 0.0,
+        "average_precision": 0.10989010989010989,
+        "f1_at_threshold": 0.0,
+        "roc_auc": 0.0,
+        "rows": 14,
+        "threshold": 0.05
+      },
+      "threshold": 0.05,
+      "validation": {
+        "accuracy_at_threshold": 0.3333333333333333,
+        "average_precision": 0.125,
+        "f1_at_threshold": 0.2,
+        "roc_auc": 0.36363636363636365,
+        "rows": 12,
+        "threshold": 0.05
+      }
+    },
+    "tabular": {
+      "evaluation_policy": {
+        "test_evaluated_once_after_configuration_fixed": true,
+        "test_used_for_tuning": false,
+        "threshold": 0.5
+      },
+      "excluded_model_columns": [
+        "kepid",
+        "label",
+        "av_training_set",
+        "av_pred_class",
+        "av_pp_*"
+      ],
+      "feature_columns": [
+        "tce_period",
+        "tce_duration",
+        "tce_depth"
+      ],
+      "model": "sklearn.ensemble.HistGradientBoostingClassifier",
+      "model_parameters": {
+        "l2_regularization": 0.0,
+        "learning_rate": 0.1,
+        "max_iter": 100,
+        "max_leaf_nodes": 31,
+        "random_state": 42
+      },
+      "preprocessing": {
+        "fit_on": "train",
+        "reused_without_refitting": true,
+        "source": "outputs\\metrics\\feature_report.json",
+        "strategy": "median"
+      },
+      "test": {
+        "accuracy": 0.8897290485192186,
+        "average_precision": 0.7786982259879709,
+        "class_distribution": {
+          "counts": {
+            "0": 1230,
+            "1": 357
+          },
+          "positive_class_prevalence": 0.22495274102079396,
+          "row_count": 1587
+        },
+        "confusion_matrix": [
+          [
+            1124,
+            106
+          ],
+          [
+            69,
+            288
+          ]
+        ],
+        "f1": 0.7669773635153129,
+        "precision": 0.7309644670050761,
+        "recall": 0.8067226890756303,
+        "roc_auc": 0.9397121450206098,
+        "threshold": 0.5
+      },
+      "validation": {
+        "accuracy": 0.8688212927756654,
+        "average_precision": 0.7362740148003282,
+        "class_distribution": {
+          "counts": {
+            "0": 1242,
+            "1": 336
+          },
+          "positive_class_prevalence": 0.21292775665399238,
+          "row_count": 1578
+        },
+        "confusion_matrix": [
+          [
+            1112,
+            130
+          ],
+          [
+            77,
+            259
+          ]
+        ],
+        "f1": 0.7144827586206897,
+        "precision": 0.6658097686375322,
+        "recall": 0.7708333333333334,
+        "roc_auc": 0.9265022333410015,
+        "threshold": 0.5
+      }
+    }
+  },
+  "thresholds": {
+    "fusion": 0.05,
+    "tabular": 0.5
+  },
+  "version": "20261203T023231Z"
+}

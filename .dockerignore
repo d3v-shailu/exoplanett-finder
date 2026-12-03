@@ -1,0 +1,16 @@
+.git
+.gitignore
+.pytest_cache
+.vscode
+.venv
+__pycache__
+*.pyc
+data
+docs
+notebooks
+outputs
+models/cnn
+models/fusion
+models/*.joblib
+tests
+artifacts

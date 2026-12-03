@@ -1,0 +1,10 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Pin the served version; use "latest" or leave unset for the newest.
+      EXO_MODEL_VERSION: "latest"
+      EXO_REGISTRY_DIR: "models/registry"
+    restart: unless-stopped

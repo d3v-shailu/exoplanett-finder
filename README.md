@@ -62,6 +62,7 @@ src/
   features/      feature building, TCE manifest, light-curve pilot, atomic IO
   models/        baseline HistGB training/evaluation
   evaluation/    error analysis and explainability
+  serving/       model registry + FastAPI prediction API
 scripts/         audited canary runs (e.g. step-6c light-curve pilot)
 tests/           126 tests covering every stage
 data/            raw (gitignored) and processed data
@@ -110,6 +111,49 @@ python -m src.data.split             # -> train/validation/test.csv (grouped by 
 python -m src.features.build_features
 python -m src.models.baseline        # -> model, metrics, figures, test predictions
 ```
+
+## Serving (Phase 3)
+
+Models are served from a **versioned registry**: `python -m src.serving.registry build`
+copies the current artifacts into an immutable `models/registry/<version>/` with a
+`metadata.json` recording the git SHA, artifact SHA-256 hashes, test metrics, and
+thresholds. The API loads one pinned version at startup (`EXO_MODEL_VERSION`,
+default: latest).
+
+```bash
+python -m src.serving.registry build          # register current artifacts
+python -m src.serving.registry list           # list versions
+uvicorn src.serving.api:app --port 8000       # serve locally
+# or
+docker compose up                             # serve via Docker
+```
+
+Endpoints:
+
+```bash
+# Liveness + loaded version
+curl http://localhost:8000/health
+
+# Metrics/thresholds/artifacts of the pinned version
+curl http://localhost:8000/model-info
+
+# Tabular prediction (period in days, duration in hours, depth in ppm)
+curl -X POST http://localhost:8000/predict \
+  -H "Content-Type: application/json" \
+  -d '{"tce_period": 12.5, "tce_duration": 3.2, "tce_depth": 500.0}'
+
+# Batch prediction
+curl -X POST http://localhost:8000/predict/batch \
+  -H "Content-Type: application/json" \
+  -d '{"items": [{"tce_period": 12.5, "tce_duration": 3.2, "tce_depth": 500.0}]}'
+
+# Fusion prediction (CNN + tabular) from a phase-view npz:
+curl -X POST "http://localhost:8000/predict/lightcurve?tce_period=12.5&tce_duration=3.2&tce_depth=500.0" \
+  --data-binary @tce_views.npz
+```
+
+Every response carries `model_version`, the decision threshold, and the request
+latency; requests are logged as structured JSON.
 
 ## Tests
 

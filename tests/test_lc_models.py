@@ -141,7 +141,7 @@ def test_grouped_folds_disjoint_by_star() -> None:
     from src.models.fusion import grouped_folds
 
     rows = [
-        {"kepid": str(100 + (i % 12)), "label": i % 2, "split": "train"} for i in range(48)
+        {"kepid": str(100 + (i % 12)), "label": (i // 12) % 2, "split": "train"} for i in range(48)
     ]
     folds = grouped_folds(rows, k=4)
     seen_val: set[int] = set()
