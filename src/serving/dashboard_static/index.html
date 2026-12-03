@@ -8,47 +8,86 @@
 </head>
 <body data-page="predict">
 <main>
-  <div class="panel">
-    <h2>Classify a TCE</h2>
-    <p class="muted">Enter Threshold Crossing Event parameters on the <strong>model scale</strong>
-    (standardized values as consumed by the tabular HistGradientBoosting model — they may be negative)
-    and score it against the pinned registry version.</p>
-    <div class="grid three">
-      <div><label for="period">Orbital period (model scale)</label><input type="number" id="period" step="any" value="-0.31"></div>
-      <div><label for="duration">Transit duration (model scale)</label><input type="number" id="duration" step="any" value="-0.79"></div>
-      <div><label for="depth">Transit depth (model scale)</label><input type="number" id="depth" step="any" value="-0.20"></div>
+  <section class="hero">
+    <div class="reveal">
+      <div class="kicker">Kepler DR24 · TCE classifier</div>
+      <h2>Is it a planet,<br>or a false alarm?</h2>
+      <p class="lead">Score a Kepler Threshold Crossing Event against a leakage-safe,
+      star-grouped machine-learning pipeline — from raw NASA light curves to a
+      calibrated probability.</p>
+      <div class="stats">
+        <div class="stat"><b>1,587</b><span>test TCEs</span></div>
+        <div class="stat"><b>0.940</b><span>ROC-AUC</span></div>
+        <div class="stat"><b>3</b><span>model views</span></div>
+      </div>
     </div>
-    <div style="margin-top:0.8rem; display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap;">
-      <button id="predict-btn">Score TCE</button>
-      <button id="random-btn" style="background:var(--border)">Pick a random test TCE</button>
+    <div class="transit-demo reveal d2">
+      <canvas id="transit-canvas"></canvas>
+      <div class="caption">a planet crossing its star dims the light curve — that dip is what the model reads</div>
+    </div>
+  </section>
+
+  <section class="panel reveal d2">
+    <h2>Classify a TCE <span class="tag">tabular model</span></h2>
+    <p class="muted" style="margin-top:-0.3rem">Enter parameters on the <strong>model scale</strong>
+    (standardized values as consumed by the tabular HistGradientBoosting model — they may be negative).</p>
+    <div class="grid three">
+      <div><label for="period">Orbital period · model scale</label>
+        <div class="field"><input type="number" id="period" step="any" value="-0.31"></div></div>
+      <div><label for="duration">Transit duration · model scale</label>
+        <div class="field"><input type="number" id="duration" step="any" value="-0.79"></div></div>
+      <div><label for="depth">Transit depth · model scale</label>
+        <div class="field"><input type="number" id="depth" step="any" value="-0.20"></div></div>
+    </div>
+    <div style="margin-top:1rem; display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap;">
+      <button class="btn" id="predict-btn">✦ Score TCE</button>
+      <button class="btn ghost" id="random-btn">🎲 Pick a random test TCE</button>
       <span id="predict-error" class="err"></span>
     </div>
-  </div>
+  </section>
 
-  <div class="panel" id="result-panel" style="display:none">
-    <h2>Result</h2>
-    <div class="grid two">
-      <div>
-        <div class="big-number" id="prob">–</div>
-        <div class="muted">predicted probability of being a planet candidate</div>
-        <div style="margin:0.8rem 0" id="verdict"></div>
+  <section class="panel" id="result-panel" style="display:none">
+    <h2>Result <span class="tag" id="result-version"></span></h2>
+    <div class="result-grid">
+      <div class="gauge-wrap">
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(122,148,214,0.15)" stroke-width="10"/>
+          <circle class="ring" cx="60" cy="60" r="52" fill="none" stroke="var(--accent)" stroke-width="10"
+                  stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+        </svg>
+        <div class="gauge-center">
+          <div class="value" id="prob">–</div>
+          <div class="unit">P(planet)</div>
+        </div>
       </div>
       <div>
-        <label for="threshold">Decision threshold: <span id="threshold-value">0.50</span></label>
-        <input type="range" id="threshold" min="0.05" max="0.95" step="0.05" value="0.5" style="width:100%">
-        <div class="muted" style="margin-top:0.4rem">Slide to re-diagnose the same probability at a different
-        operating point (missed planet vs. wasted follow-up).</div>
+        <div id="verdict" style="margin-bottom:0.7rem"></div>
+        <div class="threshold-row">
+          <span class="muted" style="white-space:nowrap">threshold</span>
+          <input type="range" id="threshold" min="0.05" max="0.95" step="0.05" value="0.5">
+          <span class="mono" id="threshold-value" style="font-size:0.85rem; min-width:3.2ch">0.50</span>
+        </div>
+        <p class="muted" style="margin:0.2rem 0 0">Slide to re-diagnose the same probability at a different
+        operating point — trade missed planets against wasted follow-up telescope time.</p>
+        <p class="faint mono" id="latency" style="font-size:0.72rem; margin-bottom:0"></p>
       </div>
     </div>
-    <div style="margin-top:0.9rem">
-      <div class="bar-outer"><div class="bar-inner" id="prob-bar" style="width:0%"></div><div class="bar-marker" id="thr-marker"></div></div>
-    </div>
-    <p class="muted" id="latency" style="margin-bottom:0"></p>
-  </div>
+  </section>
+
+  <section class="panel">
+    <h2>How the verdict is made <span class="tag">pipeline</span></h2>
+    <ul class="feature-list">
+      <li><span class="ico">🛰️</span><span><strong>Ingest &amp; gate</strong> — NASA DR24 TCE catalog validated with fail-closed quality gates (row counts, PC prevalence, leakage columns).</span></li>
+      <li><span class="ico">⭐</span><span><strong>Star-grouped splits</strong> — every TCE of one <code>kepid</code> stays in the same fold; the test set is scored exactly once.</span></li>
+      <li><span class="ico">🧠</span><span><strong>Models</strong> — HistGradientBoosting on tabular features, a two-branch CNN on phase-folded light curves, and a calibrated fusion of both.</span></li>
+    </ul>
+  </section>
 </main>
+<footer>DATA · NASA EXOPLANET ARCHIVE DR24 · KEPLER LONG-CADENCE LIGHT CURVES (MAST)</footer>
 <script src="app.js"></script>
 <script>
 initHeader("predict");
+initTransitDemo(document.getElementById("transit-canvas"));
 
 const $ = (id) => document.getElementById(id);
 let lastProbability = null;
@@ -57,24 +96,25 @@ function render() {
   if (lastProbability === null) return;
   const t = parseFloat($("threshold").value);
   $("threshold-value").textContent = t.toFixed(2);
-  $("prob").textContent = lastProbability.toFixed(4);
+  $("prob").textContent = lastProbability.toFixed(3);
   const label = lastProbability >= t ? 1 : 0;
   const verdict = $("verdict");
   verdict.innerHTML = "";
   verdict.appendChild(verdictChip(label));
-  $("prob-bar").style.width = (lastProbability * 100).toFixed(1) + "%";
-  $("thr-marker").style.left = `calc(${t * 100}% - 1px)`;
+  setGauge($("result-panel").querySelector("svg"), lastProbability, gaugeColor(lastProbability));
 }
 
 $("threshold").addEventListener("input", render);
 
-$("predict-btn").addEventListener("click", async () => {
+$("predict-btn").addEventListener("click", async (event) => {
+  const btn = event.currentTarget;
   $("predict-error").textContent = "";
   const body = {
     tce_period: parseFloat($("period").value),
     tce_duration: parseFloat($("duration").value),
     tce_depth: parseFloat($("depth").value),
   };
+  btn.disabled = true;
   try {
     const result = await api("/predict", {
       method: "POST",
@@ -84,10 +124,14 @@ $("predict-btn").addEventListener("click", async () => {
     lastProbability = result.probability;
     $("result-panel").style.display = "";
     $("latency").textContent = `model ${result.model_version} · threshold ${result.threshold} · ${result.latency_ms} ms`;
+    $("result-version").textContent = result.model_version;
     $("threshold").value = result.threshold;
     render();
+    $("result-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
   } catch (error) {
     $("predict-error").textContent = String(error);
+  } finally {
+    btn.disabled = false;
   }
 });
 

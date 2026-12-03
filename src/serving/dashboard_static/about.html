@@ -8,51 +8,56 @@
 </head>
 <body data-page="about">
 <main>
-  <div class="panel">
-    <h2>What this is</h2>
-    <p>A production-style machine-learning pipeline that classifies Kepler
-    <strong>Threshold Crossing Events (TCEs)</strong> as planet candidates (PC) versus
-    false positives (astrophysical false positives, AFP, or not-transit-like, NTP).
-    Binary label mapping: PC = 1, AFP = 0, NTP = 0.</p>
-  </div>
+  <section class="hero">
+    <div class="reveal">
+      <div class="kicker">Mission briefing</div>
+      <h2>A machine-learning pipeline<br>built like a production system.</h2>
+      <p class="lead">This project classifies Kepler <strong>Threshold Crossing Events (TCEs)</strong> as
+      planet candidates (PC) versus false positives (astrophysical false positives, AFP, or
+      not-transit-like, NTP). Binary label mapping: PC = 1, AFP = 0, NTP = 0.</p>
+    </div>
+    <div class="transit-demo reveal d2">
+      <canvas id="transit-canvas"></canvas>
+      <div class="caption">transit photometry — the signal behind the labels</div>
+    </div>
+  </section>
 
-  <div class="panel">
-    <h2>Data provenance</h2>
-    <ul>
-      <li><strong>TCE catalog:</strong> NASA Exoplanet Archive — Kepler Q1-Q17 DR24 TCE table (KOI catalog).</li>
-      <li><strong>Light curves:</strong> Kepler long-cadence pixels from MAST, retrieved via <code>lightkurve</code>.</li>
-      <li><strong>Phase views:</strong> each TCE is reduced to a global view (full period, 2001 bins) and a
-      local view (transit window, 201 bins) by a fail-closed, hash-verified pipeline.</li>
+  <section class="panel reveal d2">
+    <h2>Data provenance <span class="tag">sources</span></h2>
+    <ul class="feature-list">
+      <li><span class="ico">🛰️</span><span><strong>TCE catalog</strong> — NASA Exoplanet Archive, Kepler Q1-Q17 DR24 TCE table (KOI catalog).</span></li>
+      <li><span class="ico">🔭</span><span><strong>Light curves</strong> — Kepler long-cadence pixels from MAST, retrieved via <code>lightkurve</code>.</span></li>
+      <li><span class="ico">📈</span><span><strong>Phase views</strong> — each TCE is reduced to a global view (full period, 2001 bins) and a local view (transit window, 201 bins) by a fail-closed, hash-verified pipeline.</span></li>
     </ul>
-  </div>
+  </section>
 
-  <div class="panel">
-    <h2>Leakage policy</h2>
-    <ul>
-      <li>AutoVetter columns (<code>av_pred_class</code>, <code>av_pp_*</code>) are detected and rejected as
-      features — they encode the label of a different vetting pipeline.</li>
-      <li>All TCEs of one star (<code>kepid</code>) stay in the same fold; splits are grouped by star so no
-      star leaks across train/validation/test.</li>
-      <li>The test split is touched exactly once, at a fixed threshold, after configuration is frozen;
-      every run writes a JSON manifest recording git SHA, config hash, and data hashes.</li>
-      <li>Imputation statistics are fit on train only and reused without refitting.</li>
+  <section class="panel reveal d3">
+    <h2>Leakage policy <span class="tag">the discipline</span></h2>
+    <ul class="feature-list">
+      <li><span class="ico">🚫</span><span>AutoVetter columns (<code>av_pred_class</code>, <code>av_pp_*</code>) are detected and rejected as features — they encode the verdict of a different vetting pipeline.</span></li>
+      <li><span class="ico">⭐</span><span>All TCEs of one star (<code>kepid</code>) stay in the same fold; splits are grouped by star so no star leaks across train/validation/test.</span></li>
+      <li><span class="ico">🔒</span><span>The test split is touched exactly once, at a fixed threshold, after configuration is frozen; every run writes a JSON manifest recording git SHA, config hash, and data hashes.</span></li>
+      <li><span class="ico">📊</span><span>Imputation statistics are fit on train only and reused without refitting.</span></li>
     </ul>
-  </div>
+  </section>
 
-  <div class="panel">
-    <h2>Models</h2>
-    <ul>
-      <li><strong>Tabular baseline:</strong> HistGradientBoosting on period / duration / depth.</li>
-      <li><strong>TceCNN:</strong> two-branch 1D CNN over the global + local phase views.</li>
-      <li><strong>Fusion:</strong> logistic-regression stacking of CNN and tabular probabilities,
-      fitted on grouped out-of-fold train predictions, Platt-calibrated and threshold-tuned on validation only.</li>
+  <section class="panel reveal d4">
+    <h2>Models <span class="tag">three views</span></h2>
+    <ul class="feature-list">
+      <li><span class="ico">🌲</span><span><strong>Tabular baseline</strong> — HistGradientBoosting on period / duration / depth.</span></li>
+      <li><span class="ico">🧠</span><span><strong>TceCNN</strong> — two-branch 1D CNN over the global + local phase views.</span></li>
+      <li><span class="ico">⚖️</span><span><strong>Fusion</strong> — logistic-regression stacking of CNN and tabular probabilities, fitted on grouped out-of-fold train predictions, Platt-calibrated and threshold-tuned on validation only.</span></li>
     </ul>
     <p class="muted">Pilot-scale caveat: the light-curve cache currently covers a subset of TCEs; the
-    fusion comparison becomes meaningful as the bulk download fills the cache. See the model card for
-    status and caveats.</p>
-  </div>
+    fusion comparison becomes meaningful as the bulk download fills the cache. See the
+    model card for status and caveats.</p>
+  </section>
 </main>
+<footer>DATA · NASA EXOPLANET ARCHIVE DR24 · KEPLER LONG-CADENCE LIGHT CURVES (MAST)</footer>
 <script src="app.js"></script>
-<script>initHeader("about");</script>
+<script>
+initHeader("about");
+initTransitDemo(document.getElementById("transit-canvas"));
+</script>
 </body>
 </html>

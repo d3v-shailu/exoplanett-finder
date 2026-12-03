@@ -8,69 +8,94 @@
 </head>
 <body data-page="explore">
 <main>
-  <div class="panel">
-    <h2>Test set — predicted vs. true</h2>
-    <p class="muted" id="summary"></p>
-    <div style="display:flex; gap:0.8rem; flex-wrap:wrap; margin-bottom:0.7rem">
-      <div><label for="band">Score band</label>
-        <select id="band">
-          <option value="">all</option>
+  <section class="panel reveal">
+    <h2>Test set — predicted vs. true <span class="tag">1,587 TCEs</span></h2>
+    <div id="summary-cards" class="grid four" style="margin-bottom:0.9rem"></div>
+    <div id="distribution"></div>
+  </section>
+
+  <section class="panel reveal d1">
+    <h2>Browse <span class="tag">grouped by star</span></h2>
+    <div style="display:flex; gap:0.8rem; flex-wrap:wrap; margin-bottom:0.8rem">
+      <div style="min-width:150px"><label for="band">Score band</label>
+        <div class="field"><select id="band">
+          <option value="">all bands</option>
           <option value="0">0.00 – 0.25</option>
           <option value="1">0.25 – 0.50</option>
           <option value="2">0.50 – 0.75</option>
           <option value="3">0.75 – 1.00</option>
-        </select>
+        </select></div>
       </div>
-      <div><label for="correct">Prediction</label>
-        <select id="correct">
+      <div style="min-width:150px"><label for="correct">Prediction</label>
+        <div class="field"><select id="correct">
           <option value="">all</option>
           <option value="true">correct only</option>
           <option value="false">errors only</option>
-        </select>
+        </select></div>
       </div>
-      <div style="align-self:flex-end"><button id="apply">Apply</button></div>
+      <div style="align-self:flex-end"><button class="btn" id="apply">Apply</button></div>
     </div>
-    <table>
-      <thead><tr>
-        <th>kepid</th><th>period</th><th>duration</th><th>depth</th>
-        <th>true</th><th>probability</th><th>predicted</th><th>✓</th><th>LC</th>
-      </tr></thead>
-      <tbody id="rows"></tbody>
-    </table>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>kepid</th><th>period</th><th>duration</th><th>depth</th>
+          <th>true</th><th>probability</th><th>predicted</th><th>✓</th><th>LC</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
     <div class="pager">
-      <button id="prev">← prev</button>
-      <span class="muted" id="page-label"></span>
-      <button id="next">next →</button>
+      <button class="btn ghost" id="prev">← prev</button>
+      <span class="faint mono" id="page-label" style="font-size:0.75rem"></span>
+      <button class="btn ghost" id="next">next →</button>
     </div>
-  </div>
+  </section>
 
-  <div class="panel" id="detail" style="display:none">
-    <h2>TCE detail <span class="muted" id="detail-title"></span></h2>
+  <section class="panel reveal d2" id="detail" style="display:none">
+    <h2>TCE detail <span class="tag" id="detail-kepid"></span></h2>
     <div class="grid two">
       <div>
-        <h2 style="font-size:0.85rem; color:var(--muted)">Global view (full period)</h2>
-        <canvas id="global-canvas"></canvas>
+        <h2 style="font-size:0.8rem; color:var(--faint)">GLOBAL VIEW · full period</h2>
+        <canvas class="plot" id="global-canvas"></canvas>
       </div>
       <div>
-        <h2 style="font-size:0.85rem; color:var(--muted)">Local view (transit)</h2>
-        <canvas id="local-canvas"></canvas>
+        <h2 style="font-size:0.8rem; color:var(--faint)">LOCAL VIEW · transit window</h2>
+        <canvas class="plot" id="local-canvas"></canvas>
       </div>
     </div>
     <p class="muted" id="detail-meta"></p>
-  </div>
+  </section>
 </main>
+<footer>DATA · NASA EXOPLANET ARCHIVE DR24 · KEPLER LONG-CADENCE LIGHT CURVES (MAST)</footer>
 <script src="app.js"></script>
 <script>
 initHeader("explore");
 const $ = (id) => document.getElementById(id);
 let page = 0;
 
+function metricCard(value, caption, color) {
+  return `<div class="metric-card">
+    <div class="big" ${color ? `style="color:${color}"` : ""}>${value}</div>
+    <div class="cap">${caption}</div>
+  </div>`;
+}
+
 async function loadSummary() {
   const s = await api("/explore/summary");
-  $("summary").textContent =
-    `${s.total} test TCEs · ${s.true_planets} true planets · ` +
-    `accuracy at threshold ${(s.accuracy_at_threshold * 100).toFixed(1)}% · ` +
-    `${s.with_lightcurve} with cached light curve`;
+  $("summary-cards").innerHTML =
+    metricCard(s.total, "test TCEs") +
+    metricCard(s.true_planets, "true planets", "var(--good)") +
+    metricCard((s.accuracy_at_threshold * 100).toFixed(1) + "%", "accuracy @ threshold", "var(--accent)") +
+    metricCard(s.with_lightcurve, "with light curve", "var(--accent-2)");
+  const maxCount = Math.max(...s.bands.map((b) => b.count), 1);
+  $("distribution").innerHTML = s.bands.map((b) => {
+    const planetShare = b.count ? (b.true_planets / b.count) * 100 : 0;
+    return `<div class="dist-row">
+      <span class="band-label">${b.lo.toFixed(2)} – ${b.hi.toFixed(2)}</span>
+      <div class="dist-track"><div class="dist-fill" style="width:${(b.count / maxCount) * 100}%"><span class="planet-part" style="width:${planetShare}%"></span></div></div>
+      <span class="dist-count">${b.count} TCEs · ${b.true_planets} PC</span>
+    </div>`;
+  }).join("");
 }
 
 async function loadRows() {
@@ -88,12 +113,16 @@ async function loadRows() {
       <td>${r.tce_period.toFixed(3)}</td>
       <td>${r.tce_duration.toFixed(3)}</td>
       <td>${r.tce_depth.toFixed(3)}</td>
-      <td>${r.label === 1 ? "PC" : "FP"}</td>
+      <td><span class="badge ${r.label === 1 ? "pc" : "fp"}">${r.label === 1 ? "PC" : "FP"}</span></td>
       <td>${r.probability.toFixed(4)}</td>
-      <td>${r.predicted_label === 1 ? "PC" : "FP"}</td>
+      <td><span class="badge ${r.predicted_label === 1 ? "pc" : "fp"}">${r.predicted_label === 1 ? "PC" : "FP"}</span></td>
       <td class="${r.correct ? "ok" : "err"}">${r.correct ? "✓" : "✗"}</td>
       <td>${r.sample_id ? "📊" : "—"}</td>`;
-    tr.addEventListener("click", () => showDetail(r));
+    tr.addEventListener("click", () => {
+      document.querySelectorAll("tr.selected").forEach((el) => el.classList.remove("selected"));
+      tr.classList.add("selected");
+      showDetail(r);
+    });
     tbody.appendChild(tr);
   }
   const from = data.total_filtered === 0 ? 0 : page * data.page_size + 1;
@@ -105,16 +134,16 @@ async function loadRows() {
 
 async function showDetail(row) {
   $("detail").style.display = "";
-  $("detail-title").textContent = `— kepid ${row.kepid}`;
+  $("detail-kepid").textContent = `kepid ${row.kepid}`;
   $("detail-meta").textContent = "loading light curve…";
   try {
     const lc = await api(`/explore/lightcurve/${row.kepid}`);
-    plotLine($("global-canvas"), lc.views.global.flux, "#4f8ef7");
-    plotLine($("local-canvas"), lc.views.local.flux, "#e0a94f");
-    $("detail-meta").textContent =
-      `period ${lc.tce_period} d · duration ${lc.tce_duration} h · depth ${lc.tce_depth} ppm · ` +
-      `true label ${lc.label === 1 ? "PC" : "FP"} · split ${lc.split} · ` +
-      `${lc.views.global.n_bins} global bins, ${lc.views.local.n_bins} local bins (downsampled ×${lc.views.global.step} / ×${lc.views.local.step})`;
+    plotLine($("global-canvas"), lc.views.global.flux, "#56b9ff");
+    plotLine($("local-canvas"), lc.views.local.flux, "#ffc555");
+    $("detail-meta").innerHTML =
+      `period <span class="mono">${lc.tce_period}</span> d · duration <span class="mono">${lc.tce_duration}</span> h · ` +
+      `depth <span class="mono">${lc.tce_depth}</span> ppm · true label ` +
+      `<span class="badge ${lc.label === 1 ? "pc" : "fp"}">${lc.label === 1 ? "PC" : "FP"}</span> · split ${lc.split}`;
   } catch (error) {
     $("detail-meta").textContent = String(error);
   }
@@ -125,7 +154,7 @@ $("apply").addEventListener("click", () => { page = 0; loadRows(); });
 $("prev").addEventListener("click", () => { page--; loadRows(); });
 $("next").addEventListener("click", () => { page++; loadRows(); });
 
-loadSummary().catch((e) => { $("summary").textContent = String(e); });
+loadSummary().catch((e) => { $("summary-cards").innerHTML = `<div class="err">${e}</div>`; });
 loadRows().catch((e) => { $("page-label").textContent = String(e); });
 </script>
 </body>

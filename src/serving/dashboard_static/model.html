@@ -8,29 +8,51 @@
 </head>
 <body data-page="model">
 <main>
-  <div class="panel">
-    <h2>Pinned model</h2>
+  <section class="panel reveal">
+    <h2>Pinned model <span class="tag">registry</span></h2>
     <div id="info" class="muted">loading…</div>
-  </div>
+  </section>
 
-  <div class="panel">
-    <h2>Test metrics</h2>
-    <div class="grid three" id="metric-cards"></div>
-    <div class="grid two" style="margin-top:1rem">
-      <div><h2 style="font-size:0.85rem; color:var(--muted)">Tabular model — test</h2><div id="tabular-metrics"></div></div>
-      <div><h2 style="font-size:0.85rem; color:var(--muted)">Fusion (CNN + tabular) — test</h2><div id="fusion-metrics"></div></div>
+  <section class="panel reveal d1">
+    <h2>Headline metrics <span class="tag">test split · touched once</span></h2>
+    <div class="grid three" id="ring-cards"></div>
+  </section>
+
+  <section class="panel reveal d2">
+    <h2>Full metrics <span class="tag">tabular vs fusion</span></h2>
+    <div class="grid two">
+      <div><h2 style="font-size:0.8rem; color:var(--faint)">TABULAR · HistGradientBoosting</h2><div id="tabular-metrics"></div></div>
+      <div><h2 style="font-size:0.8rem; color:var(--faint)">FUSION · TceCNN + tabular stacking</h2><div id="fusion-metrics"></div>
+        <p class="faint" style="font-size:0.72rem; margin-top:0.4rem">Pilot-scale caveat: the light-curve cache is still small; fusion metrics improve as the bulk download fills it.</p></div>
     </div>
-  </div>
+  </section>
 
-  <div class="panel">
-    <h2>Figures (test split)</h2>
+  <section class="panel reveal d3">
+    <h2>Diagnostics <span class="tag">test split figures</span></h2>
     <div class="grid two" id="figures"></div>
-  </div>
+  </section>
 </main>
+<footer>EVALUATION POLICY · TEST USED FOR TUNING: NEVER · SINGLE FIXED-THRESHOLD EVALUATION</footer>
 <script src="app.js"></script>
 <script>
 initHeader("model");
 const $ = (id) => document.getElementById(id);
+
+function ringCard(value, caption) {
+  const pct = value === null ? 0 : value * 100;
+  const color = value === null ? "var(--faint)" : gaugeColor(value);
+  return `<div class="metric-card">
+    <div class="ring-wrap">
+      <svg viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(122,148,214,0.15)" stroke-width="9"/>
+        <circle class="ring" cx="60" cy="60" r="50" fill="none" stroke="${color}" stroke-width="9"
+                stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100 - pct}"/>
+      </svg>
+      <div class="ring-val" style="color:${color}">${value === null ? "n/a" : value.toFixed(3)}</div>
+    </div>
+    <div class="cap">${caption}</div>
+  </div>`;
+}
 
 function metricsTable(m) {
   if (!m || !Object.keys(m).length) return "<p class='muted'>not available</p>";
@@ -40,34 +62,33 @@ function metricsTable(m) {
     ["Accuracy", m.accuracy], ["Threshold", m.threshold],
   ];
   return "<table><tbody>" + rows.map(([k, v]) =>
-    `<tr><th>${k}</th><td>${v === undefined || v === null ? "n/a" : Number(v).toFixed(4)}</td></tr>`
+    `<tr><th>${k}</th><td class="mono">${v === undefined || v === null ? "n/a" : Number(v).toFixed(4)}</td></tr>`
   ).join("") + "</tbody></table>";
 }
 
 async function load() {
   const info = await api("/model-info");
   const test = info.test_metrics || {};
-  const cards = [
-    ["Tabular ROC-AUC", test.tabular?.roc_auc],
-    ["Tabular avg precision", test.tabular?.average_precision],
-    ["Fusion ROC-AUC", test.fusion?.roc_auc],
-  ];
-  $("metric-cards").innerHTML = cards.map(([k, v]) => `
-    <div><div class="big-number">${v === undefined || v === null ? "n/a" : Number(v).toFixed(4)}</div>
-    <div class="muted">${k}</div></div>`).join("");
+  $("ring-cards").innerHTML =
+    ringCard(test.tabular?.roc_auc ?? null, "Tabular ROC-AUC") +
+    ringCard(test.tabular?.average_precision ?? null, "Tabular avg precision") +
+    ringCard(test.fusion?.roc_auc ?? null, "Fusion ROC-AUC");
   $("tabular-metrics").innerHTML = metricsTable(test.tabular);
   $("fusion-metrics").innerHTML = metricsTable(test.fusion);
-
   $("info").innerHTML =
     `version <code>${info.version}</code> · git <code>${info.git_sha || "n/a"}</code> · ` +
-    `built ${info.created_utc || "n/a"} · artifacts: ${info.artifacts.join(", ")}`;
+    `built ${info.created_utc || "n/a"} · artifacts: ${info.artifacts.map((a) => `<code>${a}</code>`).join(" ")}`;
 
   const dash = await api("/dashboard-info");
-  const wanted = ["baseline_roc_curve.png", "baseline_confusion_matrix.png",
-                  "error_analysis_precision_recall_curve.png", "error_analysis_roc_curve.png"];
+  const wanted = [
+    ["baseline_roc_curve.png", "ROC curve — tabular baseline"],
+    ["baseline_confusion_matrix.png", "Confusion matrix — tabular baseline"],
+    ["error_analysis_precision_recall_curve.png", "Precision-recall curve"],
+    ["error_analysis_roc_curve.png", "ROC curve — error analysis"],
+  ];
   $("figures").innerHTML = wanted
-    .filter((f) => dash.figures.includes(f))
-    .map((f) => `<div><img class="metric-img" src="/figures/${f}" alt="${f}"><div class="muted">${f.replace(/_/g, " ").replace(".png", "")}</div></div>`)
+    .filter(([f]) => dash.figures.includes(f))
+    .map(([f, cap]) => `<figure><img class="metric-img" src="/figures/${f}" alt="${cap}"><figcaption>${cap}</figcaption></figure>`)
     .join("") || "<p class='muted'>no figures found</p>";
 }
 load().catch((e) => { $("info").textContent = String(e); });
