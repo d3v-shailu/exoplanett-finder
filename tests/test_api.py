@@ -157,10 +157,16 @@ def test_predict_returns_valid_probability(client: TestClient) -> None:
     assert body["latency_ms"] >= 0
 
 
-def test_predict_rejects_non_positive_features(client: TestClient) -> None:
-    for field in ("tce_period", "tce_duration", "tce_depth"):
-        payload = {**FEATURES_OK, field: 0.0}
-        assert client.post("/predict", json=payload).status_code == 422
+def test_predict_accepts_negative_model_scale_features(client: TestClient) -> None:
+    """Standardized features are legitimately negative and must be accepted."""
+    body = client.post("/predict", json={"tce_period": -0.31, "tce_duration": -0.79, "tce_depth": -0.20}).json()
+    assert 0.0 <= body["probability"] <= 1.0
+
+
+def test_predict_rejects_non_finite_and_non_numeric(client: TestClient) -> None:
+    assert client.post("/predict", json={**FEATURES_OK, "tce_period": "abc"}).status_code == 422
+    body = b'{"tce_period": 1.0, "tce_duration": 1.0, "tce_depth": Infinity}'
+    assert client.post("/predict", content=body).status_code == 422
 
 
 def test_predict_batch_matches_single_predictions(client: TestClient) -> None:

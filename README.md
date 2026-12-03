@@ -137,17 +137,20 @@ curl http://localhost:8000/health
 # Metrics/thresholds/artifacts of the pinned version
 curl http://localhost:8000/model-info
 
-# Tabular prediction (period in days, duration in hours, depth in ppm)
+# Tabular prediction. NOTE: the tabular model consumes standardized
+# (model-scale) features, which may be negative.
 curl -X POST http://localhost:8000/predict \
   -H "Content-Type: application/json" \
-  -d '{"tce_period": 12.5, "tce_duration": 3.2, "tce_depth": 500.0}'
+  -d '{"tce_period": -0.31, "tce_duration": -0.79, "tce_depth": -0.20}'
 
 # Batch prediction
 curl -X POST http://localhost:8000/predict/batch \
   -H "Content-Type: application/json" \
   -d '{"items": [{"tce_period": 12.5, "tce_duration": 3.2, "tce_depth": 500.0}]}'
 
-# Fusion prediction (CNN + tabular) from a phase-view npz:
+# Fusion prediction (CNN + tabular) from a phase-view npz.
+# Query params here are RAW physical values (period days, duration hours,
+# depth ppm) because the fusion tabular branch was trained on raw features.
 curl -X POST "http://localhost:8000/predict/lightcurve?tce_period=12.5&tce_duration=3.2&tce_depth=500.0" \
   --data-binary @tce_views.npz
 ```

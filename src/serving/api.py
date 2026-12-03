@@ -21,6 +21,7 @@ from __future__ import annotations
 import io
 import json
 import logging
+import math
 import os
 import time
 from contextlib import asynccontextmanager
@@ -32,7 +33,7 @@ import numpy as np
 import torch
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from src.models.cnn import TceCNN
 from src.models.lc_dataset import GLOBAL_BINS, LOCAL_BINS, _normalize_view, tab_vector
@@ -48,11 +49,18 @@ TAB_FEATURES = ("tce_period", "tce_duration", "tce_depth")
 
 
 class TceFeatures(BaseModel):
-    """Tabular TCE features required by the served model."""
+    """Tabular TCE features on the model scale (standardized, may be negative)."""
 
-    tce_period: float = Field(gt=0, description="Orbital period in days")
-    tce_duration: float = Field(gt=0, description="Transit duration in hours")
-    tce_depth: float = Field(gt=0, description="Transit depth in ppm")
+    tce_period: float = Field(description="Orbital period, model scale (standardized)")
+    tce_duration: float = Field(description="Transit duration, model scale (standardized)")
+    tce_depth: float = Field(description="Transit depth, model scale (standardized)")
+
+    @field_validator("*", mode="after")
+    @classmethod
+    def finite(cls, v: float) -> float:
+        if not math.isfinite(v):
+            raise ValueError("value must be finite")
+        return v
 
 
 class BatchRequest(BaseModel):

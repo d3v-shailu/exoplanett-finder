@@ -4,7 +4,12 @@ async function api(path, options) {
   const response = await fetch(path, options);
   if (!response.ok) {
     let detail = response.statusText;
-    try { detail = (await response.json()).detail || detail; } catch (e) { /* keep statusText */ }
+    try {
+      const body = await response.json();
+      detail = Array.isArray(body.detail)
+        ? body.detail.map((e) => `${(e.loc || []).slice(1).join(".")}: ${e.msg}`).join("; ")
+        : body.detail || detail;
+    } catch (e) { /* keep statusText */ }
     throw new Error(`${response.status}: ${detail}`);
   }
   return response.json();

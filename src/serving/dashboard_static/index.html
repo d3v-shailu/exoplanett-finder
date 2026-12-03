@@ -10,12 +10,13 @@
 <main>
   <div class="panel">
     <h2>Classify a TCE</h2>
-    <p class="muted">Enter Threshold Crossing Event parameters (model scale as used by the tabular
-    HistGradientBoosting model) and score it against the pinned registry version.</p>
+    <p class="muted">Enter Threshold Crossing Event parameters on the <strong>model scale</strong>
+    (standardized values as consumed by the tabular HistGradientBoosting model — they may be negative)
+    and score it against the pinned registry version.</p>
     <div class="grid three">
-      <div><label for="period">Orbital period</label><input type="number" id="period" step="any" value="-0.31"></div>
-      <div><label for="duration">Transit duration</label><input type="number" id="duration" step="any" value="-0.79"></div>
-      <div><label for="depth">Transit depth</label><input type="number" id="depth" step="any" value="-0.20"></div>
+      <div><label for="period">Orbital period (model scale)</label><input type="number" id="period" step="any" value="-0.31"></div>
+      <div><label for="duration">Transit duration (model scale)</label><input type="number" id="duration" step="any" value="-0.79"></div>
+      <div><label for="depth">Transit depth (model scale)</label><input type="number" id="depth" step="any" value="-0.20"></div>
     </div>
     <div style="margin-top:0.8rem; display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap;">
       <button id="predict-btn">Score TCE</button>
