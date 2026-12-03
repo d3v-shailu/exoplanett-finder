@@ -31,10 +31,12 @@ import joblib
 import numpy as np
 import torch
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from src.models.cnn import TceCNN
 from src.models.lc_dataset import GLOBAL_BINS, LOCAL_BINS, _normalize_view, tab_vector
+from src.serving.dashboard import FIGURES_DIR, router as dashboard_router
 from src.serving.registry import resolve_version
 
 LOGGER = logging.getLogger("exoplanet.api")
@@ -161,6 +163,9 @@ class ModelBundle:
 
 def _verdict(label: int) -> str:
     return "planet_candidate" if label == 1 else "not_transit_like_or_fp"
+
+
+DASHBOARD_DIR = Path(__file__).parent / "dashboard_static"
 
 
 def create_app() -> FastAPI:
@@ -298,6 +303,12 @@ def create_app() -> FastAPI:
                 status_code=422, detail=f"Invalid npz phase views: {error}"
             ) from error
         return _prediction_response(probability, threshold, (time.perf_counter() - start) * 1000)
+
+    # --- dashboard ---
+    app.include_router(dashboard_router, tags=["dashboard"])
+    if FIGURES_DIR.is_dir():
+        app.mount("/figures", StaticFiles(directory=FIGURES_DIR), name="figures")
+    app.mount("/dashboard", StaticFiles(directory=DASHBOARD_DIR, html=True), name="dashboard")
 
     return app
 

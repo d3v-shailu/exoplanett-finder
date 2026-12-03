@@ -155,6 +155,26 @@ curl -X POST "http://localhost:8000/predict/lightcurve?tce_period=12.5&tce_durat
 Every response carries `model_version`, the decision threshold, and the request
 latency; requests are logged as structured JSON.
 
+## Web dashboard (Phase 4)
+
+The same service also hosts a four-page dashboard (vanilla JS, no build step):
+
+- **Predict** — score a TCE, with a threshold slider to re-diagnose the same
+  probability at different operating points.
+- **Explore** — browse all 1587 test TCEs with predicted vs. true labels,
+  filter by score band or errors, and click a star to see its phase-folded
+  global/local light-curve views (for TCEs in the pilot cache).
+- **Model** — pinned version, test metrics for tabular vs. fusion, and the
+  ROC / PR / confusion-matrix figures.
+- **About / Data** — provenance, label definitions, and the leakage policy.
+
+```bash
+uvicorn src.serving.api:app --port 8000
+# then open http://localhost:8000/dashboard/
+```
+
+`docker compose up` serves both the API and the dashboard.
+
 ## Tests
 
 ```bash

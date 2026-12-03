@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore — Exoplanet Finder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="explore">
+<main>
+  <div class="panel">
+    <h2>Test set — predicted vs. true</h2>
+    <p class="muted" id="summary"></p>
+    <div style="display:flex; gap:0.8rem; flex-wrap:wrap; margin-bottom:0.7rem">
+      <div><label for="band">Score band</label>
+        <select id="band">
+          <option value="">all</option>
+          <option value="0">0.00 – 0.25</option>
+          <option value="1">0.25 – 0.50</option>
+          <option value="2">0.50 – 0.75</option>
+          <option value="3">0.75 – 1.00</option>
+        </select>
+      </div>
+      <div><label for="correct">Prediction</label>
+        <select id="correct">
+          <option value="">all</option>
+          <option value="true">correct only</option>
+          <option value="false">errors only</option>
+        </select>
+      </div>
+      <div style="align-self:flex-end"><button id="apply">Apply</button></div>
+    </div>
+    <table>
+      <thead><tr>
+        <th>kepid</th><th>period</th><th>duration</th><th>depth</th>
+        <th>true</th><th>probability</th><th>predicted</th><th>✓</th><th>LC</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="pager">
+      <button id="prev">← prev</button>
+      <span class="muted" id="page-label"></span>
+      <button id="next">next →</button>
+    </div>
+  </div>
+
+  <div class="panel" id="detail" style="display:none">
+    <h2>TCE detail <span class="muted" id="detail-title"></span></h2>
+    <div class="grid two">
+      <div>
+        <h2 style="font-size:0.85rem; color:var(--muted)">Global view (full period)</h2>
+        <canvas id="global-canvas"></canvas>
+      </div>
+      <div>
+        <h2 style="font-size:0.85rem; color:var(--muted)">Local view (transit)</h2>
+        <canvas id="local-canvas"></canvas>
+      </div>
+    </div>
+    <p class="muted" id="detail-meta"></p>
+  </div>
+</main>
+<script src="app.js"></script>
+<script>
+initHeader("explore");
+const $ = (id) => document.getElementById(id);
+let page = 0;
+
+async function loadSummary() {
+  const s = await api("/explore/summary");
+  $("summary").textContent =
+    `${s.total} test TCEs · ${s.true_planets} true planets · ` +
+    `accuracy at threshold ${(s.accuracy_at_threshold * 100).toFixed(1)}% · ` +
+    `${s.with_lightcurve} with cached light curve`;
+}
+
+async function loadRows() {
+  const params = new URLSearchParams({ page });
+  if ($("band").value !== "") params.set("band", $("band").value);
+  if ($("correct").value !== "") params.set("correct", $("correct").value);
+  const data = await api("/explore/rows?" + params);
+  const tbody = $("rows");
+  tbody.innerHTML = "";
+  for (const r of data.rows) {
+    const tr = document.createElement("tr");
+    tr.className = "clickable";
+    tr.innerHTML = `
+      <td>${r.kepid}</td>
+      <td>${r.tce_period.toFixed(3)}</td>
+      <td>${r.tce_duration.toFixed(3)}</td>
+      <td>${r.tce_depth.toFixed(3)}</td>
+      <td>${r.label === 1 ? "PC" : "FP"}</td>
+      <td>${r.probability.toFixed(4)}</td>
+      <td>${r.predicted_label === 1 ? "PC" : "FP"}</td>
+      <td class="${r.correct ? "ok" : "err"}">${r.correct ? "✓" : "✗"}</td>
+      <td>${r.sample_id ? "📊" : "—"}</td>`;
+    tr.addEventListener("click", () => showDetail(r));
+    tbody.appendChild(tr);
+  }
+  const from = data.total_filtered === 0 ? 0 : page * data.page_size + 1;
+  const to = Math.min((page + 1) * data.page_size, data.total_filtered);
+  $("page-label").textContent = `rows ${from}–${to} of ${data.total_filtered}`;
+  $("prev").disabled = page === 0;
+  $("next").disabled = to >= data.total_filtered;
+}
+
+async function showDetail(row) {
+  $("detail").style.display = "";
+  $("detail-title").textContent = `— kepid ${row.kepid}`;
+  $("detail-meta").textContent = "loading light curve…";
+  try {
+    const lc = await api(`/explore/lightcurve/${row.kepid}`);
+    plotLine($("global-canvas"), lc.views.global.flux, "#4f8ef7");
+    plotLine($("local-canvas"), lc.views.local.flux, "#e0a94f");
+    $("detail-meta").textContent =
+      `period ${lc.tce_period} d · duration ${lc.tce_duration} h · depth ${lc.tce_depth} ppm · ` +
+      `true label ${lc.label === 1 ? "PC" : "FP"} · split ${lc.split} · ` +
+      `${lc.views.global.n_bins} global bins, ${lc.views.local.n_bins} local bins (downsampled ×${lc.views.global.step} / ×${lc.views.local.step})`;
+  } catch (error) {
+    $("detail-meta").textContent = String(error);
+  }
+  $("detail").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+$("apply").addEventListener("click", () => { page = 0; loadRows(); });
+$("prev").addEventListener("click", () => { page--; loadRows(); });
+$("next").addEventListener("click", () => { page++; loadRows(); });
+
+loadSummary().catch((e) => { $("summary").textContent = String(e); });
+loadRows().catch((e) => { $("page-label").textContent = String(e); });
+</script>
+</body>
+</html>

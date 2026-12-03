@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model — Exoplanet Finder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="model">
+<main>
+  <div class="panel">
+    <h2>Pinned model</h2>
+    <div id="info" class="muted">loading…</div>
+  </div>
+
+  <div class="panel">
+    <h2>Test metrics</h2>
+    <div class="grid three" id="metric-cards"></div>
+    <div class="grid two" style="margin-top:1rem">
+      <div><h2 style="font-size:0.85rem; color:var(--muted)">Tabular model — test</h2><div id="tabular-metrics"></div></div>
+      <div><h2 style="font-size:0.85rem; color:var(--muted)">Fusion (CNN + tabular) — test</h2><div id="fusion-metrics"></div></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Figures (test split)</h2>
+    <div class="grid two" id="figures"></div>
+  </div>
+</main>
+<script src="app.js"></script>
+<script>
+initHeader("model");
+const $ = (id) => document.getElementById(id);
+
+function metricsTable(m) {
+  if (!m || !Object.keys(m).length) return "<p class='muted'>not available</p>";
+  const rows = [
+    ["ROC-AUC", m.roc_auc], ["Average precision", m.average_precision],
+    ["Precision", m.precision], ["Recall", m.recall], ["F1", m.f1],
+    ["Accuracy", m.accuracy], ["Threshold", m.threshold],
+  ];
+  return "<table><tbody>" + rows.map(([k, v]) =>
+    `<tr><th>${k}</th><td>${v === undefined || v === null ? "n/a" : Number(v).toFixed(4)}</td></tr>`
+  ).join("") + "</tbody></table>";
+}
+
+async function load() {
+  const info = await api("/model-info");
+  const test = info.test_metrics || {};
+  const cards = [
+    ["Tabular ROC-AUC", test.tabular?.roc_auc],
+    ["Tabular avg precision", test.tabular?.average_precision],
+    ["Fusion ROC-AUC", test.fusion?.roc_auc],
+  ];
+  $("metric-cards").innerHTML = cards.map(([k, v]) => `
+    <div><div class="big-number">${v === undefined || v === null ? "n/a" : Number(v).toFixed(4)}</div>
+    <div class="muted">${k}</div></div>`).join("");
+  $("tabular-metrics").innerHTML = metricsTable(test.tabular);
+  $("fusion-metrics").innerHTML = metricsTable(test.fusion);
+
+  $("info").innerHTML =
+    `version <code>${info.version}</code> · git <code>${info.git_sha || "n/a"}</code> · ` +
+    `built ${info.created_utc || "n/a"} · artifacts: ${info.artifacts.join(", ")}`;
+
+  const dash = await api("/dashboard-info");
+  const wanted = ["baseline_roc_curve.png", "baseline_confusion_matrix.png",
+                  "error_analysis_precision_recall_curve.png", "error_analysis_roc_curve.png"];
+  $("figures").innerHTML = wanted
+    .filter((f) => dash.figures.includes(f))
+    .map((f) => `<div><img class="metric-img" src="/figures/${f}" alt="${f}"><div class="muted">${f.replace(/_/g, " ").replace(".png", "")}</div></div>`)
+    .join("") || "<p class='muted'>no figures found</p>";
+}
+load().catch((e) => { $("info").textContent = String(e); });
+</script>
+</body>
+</html>

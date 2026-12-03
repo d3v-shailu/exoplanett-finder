@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Predict — Exoplanet Finder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="predict">
+<main>
+  <div class="panel">
+    <h2>Classify a TCE</h2>
+    <p class="muted">Enter Threshold Crossing Event parameters (model scale as used by the tabular
+    HistGradientBoosting model) and score it against the pinned registry version.</p>
+    <div class="grid three">
+      <div><label for="period">Orbital period</label><input type="number" id="period" step="any" value="-0.31"></div>
+      <div><label for="duration">Transit duration</label><input type="number" id="duration" step="any" value="-0.79"></div>
+      <div><label for="depth">Transit depth</label><input type="number" id="depth" step="any" value="-0.20"></div>
+    </div>
+    <div style="margin-top:0.8rem; display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap;">
+      <button id="predict-btn">Score TCE</button>
+      <button id="random-btn" style="background:var(--border)">Pick a random test TCE</button>
+      <span id="predict-error" class="err"></span>
+    </div>
+  </div>
+
+  <div class="panel" id="result-panel" style="display:none">
+    <h2>Result</h2>
+    <div class="grid two">
+      <div>
+        <div class="big-number" id="prob">–</div>
+        <div class="muted">predicted probability of being a planet candidate</div>
+        <div style="margin:0.8rem 0" id="verdict"></div>
+      </div>
+      <div>
+        <label for="threshold">Decision threshold: <span id="threshold-value">0.50</span></label>
+        <input type="range" id="threshold" min="0.05" max="0.95" step="0.05" value="0.5" style="width:100%">
+        <div class="muted" style="margin-top:0.4rem">Slide to re-diagnose the same probability at a different
+        operating point (missed planet vs. wasted follow-up).</div>
+      </div>
+    </div>
+    <div style="margin-top:0.9rem">
+      <div class="bar-outer"><div class="bar-inner" id="prob-bar" style="width:0%"></div><div class="bar-marker" id="thr-marker"></div></div>
+    </div>
+    <p class="muted" id="latency" style="margin-bottom:0"></p>
+  </div>
+</main>
+<script src="app.js"></script>
+<script>
+initHeader("predict");
+
+const $ = (id) => document.getElementById(id);
+let lastProbability = null;
+
+function render() {
+  if (lastProbability === null) return;
+  const t = parseFloat($("threshold").value);
+  $("threshold-value").textContent = t.toFixed(2);
+  $("prob").textContent = lastProbability.toFixed(4);
+  const label = lastProbability >= t ? 1 : 0;
+  const verdict = $("verdict");
+  verdict.innerHTML = "";
+  verdict.appendChild(verdictChip(label));
+  $("prob-bar").style.width = (lastProbability * 100).toFixed(1) + "%";
+  $("thr-marker").style.left = `calc(${t * 100}% - 1px)`;
+}
+
+$("threshold").addEventListener("input", render);
+
+$("predict-btn").addEventListener("click", async () => {
+  $("predict-error").textContent = "";
+  const body = {
+    tce_period: parseFloat($("period").value),
+    tce_duration: parseFloat($("duration").value),
+    tce_depth: parseFloat($("depth").value),
+  };
+  try {
+    const result = await api("/predict", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    lastProbability = result.probability;
+    $("result-panel").style.display = "";
+    $("latency").textContent = `model ${result.model_version} · threshold ${result.threshold} · ${result.latency_ms} ms`;
+    $("threshold").value = result.threshold;
+    render();
+  } catch (error) {
+    $("predict-error").textContent = String(error);
+  }
+});
+
+$("random-btn").addEventListener("click", async () => {
+  try {
+    const data = await api("/explore/rows?page=" + Math.floor(Math.random() * 32));
+    const row = data.rows[Math.floor(Math.random() * data.rows.length)];
+    $("period").value = row.tce_period;
+    $("duration").value = row.tce_duration;
+    $("depth").value = row.tce_depth;
+  } catch (error) {
+    $("predict-error").textContent = String(error);
+  }
+});
+</script>
+</body>
+</html>
