@@ -1,12 +1,13 @@
-# Model Comparison
+# U3 Fusion v2 Comparison
 
-- Rows: train 113, validation 12, test 14
-- Fusion threshold: 0.05 (tuned on validation)
+- Rows: train 127, validation 12, test 17
+- Meta features: 25 (CNN prob + grouped-OOF tab prob + 23 U1 features)
+- Calibration: isotonic (validation Brier-selected)
+- Threshold: 0.500 (cost-based, FN:FP = 5:1, tuned on validation)
 
-| Model | Val ROC-AUC | Test ROC-AUC | Test AP |
-|---|---|---|---|
-| Tabular baseline (HistGB) | 0.9265 | 0.9397 | 0.7787 |
-| Fusion (CNN + tabular) | 0.3636 | 0.0000 | 0.1099 |
+| Model | Test ROC-AUC | Test AP |
+|---|---|---|
+| U2 best tabular (lightgbm, full split) | 0.9782 | 0.8930 |
+| Fusion v2 (light-curve subset) | 1.0000 | 1.0000 |
 
-> Pilot-scale caveat: the light-curve set is still small; the fusion
-> comparison becomes meaningful as the bulk download fills the cache.
+> fusion is trained on the light-curve subset only; the tabular model sees the full training split, so this comparison is indicative until the cache reaches scale

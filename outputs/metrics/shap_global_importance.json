@@ -1,0 +1,128 @@
+{
+  "feature_columns": [
+    "tce_period",
+    "tce_duration",
+    "tce_depth",
+    "tce_time0bk",
+    "tce_period_err",
+    "tce_duration_err",
+    "tce_depth_err",
+    "tce_model_snr",
+    "tce_mesmad",
+    "tce_maxmes",
+    "tce_minmes",
+    "tce_prad",
+    "tce_sma",
+    "tce_eqt",
+    "tce_steff",
+    "tce_sradius",
+    "tce_slogg",
+    "planet_radius_est",
+    "stellar_mass_est",
+    "semi_major_axis",
+    "insolation",
+    "depth_duration_ratio",
+    "snr_proxy"
+  ],
+  "model_output": "raw margin of the underlying boosting model",
+  "ranking": [
+    {
+      "feature": "tce_mesmad",
+      "mean_abs_shap": 1.133324962247115
+    },
+    {
+      "feature": "tce_maxmes",
+      "mean_abs_shap": 0.7706097136181088
+    },
+    {
+      "feature": "snr_proxy",
+      "mean_abs_shap": 0.5168330415663084
+    },
+    {
+      "feature": "tce_steff",
+      "mean_abs_shap": 0.47824930963000767
+    },
+    {
+      "feature": "tce_minmes",
+      "mean_abs_shap": 0.4635227503980637
+    },
+    {
+      "feature": "tce_prad",
+      "mean_abs_shap": 0.4396824244078876
+    },
+    {
+      "feature": "insolation",
+      "mean_abs_shap": 0.34068943349055
+    },
+    {
+      "feature": "tce_eqt",
+      "mean_abs_shap": 0.2731407322959968
+    },
+    {
+      "feature": "tce_model_snr",
+      "mean_abs_shap": 0.2338693272854511
+    },
+    {
+      "feature": "tce_duration_err",
+      "mean_abs_shap": 0.21616763675872772
+    },
+    {
+      "feature": "tce_duration",
+      "mean_abs_shap": 0.20719862268791162
+    },
+    {
+      "feature": "stellar_mass_est",
+      "mean_abs_shap": 0.16923001926937029
+    },
+    {
+      "feature": "tce_depth_err",
+      "mean_abs_shap": 0.12985964442490736
+    },
+    {
+      "feature": "tce_time0bk",
+      "mean_abs_shap": 0.09922766381156875
+    },
+    {
+      "feature": "tce_period",
+      "mean_abs_shap": 0.09562084562312893
+    },
+    {
+      "feature": "semi_major_axis",
+      "mean_abs_shap": 0.09386333544012523
+    },
+    {
+      "feature": "tce_sma",
+      "mean_abs_shap": 0.09131699456394185
+    },
+    {
+      "feature": "tce_slogg",
+      "mean_abs_shap": 0.07341624119735334
+    },
+    {
+      "feature": "planet_radius_est",
+      "mean_abs_shap": 0.07083134700915555
+    },
+    {
+      "feature": "tce_sradius",
+      "mean_abs_shap": 0.069941245189748
+    },
+    {
+      "feature": "tce_period_err",
+      "mean_abs_shap": 0.06867498305085923
+    },
+    {
+      "feature": "depth_duration_ratio",
+      "mean_abs_shap": 0.06108151782617877
+    },
+    {
+      "feature": "tce_depth",
+      "mean_abs_shap": 0.04892397533450431
+    }
+  ],
+  "rows": 1578,
+  "source": {
+    "bundle": "models\\best_tabular.joblib",
+    "features": "data\\processed\\features\\validation.csv",
+    "rows_used": 1578
+  }
+}

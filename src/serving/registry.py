@@ -105,8 +105,8 @@ def build_version(
     metric_sources: dict[str, Path] | None = None,
 ) -> dict[str, Any]:
     """Copy current artifacts into a new immutable version and write metadata."""
-    artifact_sources = artifact_sources or TABULAR_SOURCES
-    metric_sources = metric_sources or METRIC_SOURCES
+    artifact_sources = artifact_sources if artifact_sources is not None else TABULAR_SOURCES
+    metric_sources = metric_sources if metric_sources is not None else METRIC_SOURCES
     version = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     out_dir = registry_dir / version
     if out_dir.exists():

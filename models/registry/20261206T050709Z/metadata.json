@@ -1,0 +1,297 @@
+{
+  "artifacts": {
+    "cnn_best.pt": {
+      "bytes": 412352,
+      "sha256": "43532b0e25be8949a319b09d58f97778bcf4f950a35c23a904810687a99ec093",
+      "source": "models\\cnn\\cnn_best.pt",
+      "source_sha256": "43532b0e25be8949a319b09d58f97778bcf4f950a35c23a904810687a99ec093"
+    },
+    "fusion_meta.pt": {
+      "bytes": 123717,
+      "sha256": "832c9db088d43ea5964ced76a09a867f1a744e0bb5171ff2d575df5740e68f64",
+      "source": "models\\fusion\\fusion_meta.pt",
+      "source_sha256": "832c9db088d43ea5964ced76a09a867f1a744e0bb5171ff2d575df5740e68f64"
+    },
+    "tabular.joblib": {
+      "bytes": 380459,
+      "sha256": "bce4b9689af5fe1b2219e3e26f35f015d5d9256496f10495bc17053775b95b7a",
+      "source": "models\\baseline_histgb.joblib",
+      "source_sha256": "bce4b9689af5fe1b2219e3e26f35f015d5d9256496f10495bc17053775b95b7a"
+    }
+  },
+  "created_utc": "2026-12-06T05:07:09+00:00",
+  "feature_columns": [
+    "tce_period",
+    "tce_duration",
+    "tce_depth",
+    "tce_time0bk",
+    "tce_period_err",
+    "tce_duration_err",
+    "tce_depth_err",
+    "tce_model_snr",
+    "tce_mesmad",
+    "tce_maxmes",
+    "tce_minmes",
+    "tce_prad",
+    "tce_sma",
+    "tce_eqt",
+    "tce_steff",
+    "tce_sradius",
+    "tce_slogg",
+    "planet_radius_est",
+    "stellar_mass_est",
+    "semi_major_axis",
+    "insolation",
+    "depth_duration_ratio",
+    "snr_proxy"
+  ],
+  "git_sha": "e0ff1a0",
+  "metrics": {
+    "fusion": {
+      "calibration_method": "isotonic",
+      "comparison": {
+        "fusion_v2": {
+          "test_average_precision": 1.0,
+          "test_roc_auc": 1.0
+        },
+        "note": "fusion is trained on the light-curve subset only; the tabular model sees the full training split, so this comparison is indicative until the cache reaches scale",
+        "u2_best_tabular": {
+          "name": "lightgbm",
+          "test_average_precision": 0.8929810261950034,
+          "test_roc_auc": 0.9781785885085741
+        }
+      },
+      "feature_join_matched": {
+        "test": 1.0,
+        "train": 0.9921259842519685,
+        "validation": 0.9166666666666666
+      },
+      "folds": 5,
+      "meta_features": [
+        "p_cnn",
+        "p_tab_grouped_oof",
+        "tce_period",
+        "tce_duration",
+        "tce_depth",
+        "tce_time0bk",
+        "tce_period_err",
+        "tce_duration_err",
+        "tce_depth_err",
+        "tce_model_snr",
+        "tce_mesmad",
+        "tce_maxmes",
+        "tce_minmes",
+        "tce_prad",
+        "tce_sma",
+        "tce_eqt",
+        "tce_steff",
+        "tce_sradius",
+        "tce_slogg",
+        "planet_radius_est",
+        "stellar_mass_est",
+        "semi_major_axis",
+        "insolation",
+        "depth_duration_ratio",
+        "snr_proxy"
+      ],
+      "model": "Fusion v2: LogisticRegression(CNN prob, tab HistGB prob, 23 U1 features) + isotonic calibration",
+      "rows": {
+        "test": 17,
+        "train": 127,
+        "validation": 12
+      },
+      "test": {
+        "accuracy_at_threshold": 1.0,
+        "average_precision": 1.0,
+        "brier": 0.029411764705882353,
+        "roc_auc": 1.0,
+        "rows": 17,
+        "threshold": 0.5
+      },
+      "threshold": 0.5,
+      "threshold_policy": {
+        "cost_false_negative": 5.0,
+        "cost_false_positive": 1.0,
+        "validation_expected_cost": 1.0,
+        "validation_false_negatives": 0.0,
+        "validation_false_positives": 1.0,
+        "validation_negative_count": 11.0,
+        "validation_positive_count": 1.0
+      },
+      "validation": {
+        "accuracy_at_threshold": 0.9166666666666666,
+        "average_precision": 0.5,
+        "brier": 0.041666666666666664,
+        "roc_auc": 0.9545454545454545,
+        "rows": 12,
+        "threshold": 0.5
+      }
+    },
+    "tabular": {
+      "baseline_comparison": {
+        "full_feature": {
+          "feature_columns": [
+            "tce_period",
+            "tce_duration",
+            "tce_depth",
+            "tce_time0bk",
+            "tce_period_err",
+            "tce_duration_err",
+            "tce_depth_err",
+            "tce_model_snr",
+            "tce_mesmad",
+            "tce_maxmes",
+            "tce_minmes",
+            "tce_prad",
+            "tce_sma",
+            "tce_eqt",
+            "tce_steff",
+            "tce_sradius",
+            "tce_slogg",
+            "planet_radius_est",
+            "stellar_mass_est",
+            "semi_major_axis",
+            "insolation",
+            "depth_duration_ratio",
+            "snr_proxy"
+          ],
+          "feature_count": 23,
+          "test": {
+            "average_precision": 0.9028335222362479,
+            "roc_auc": 0.9778552071234999
+          },
+          "validation": {
+            "average_precision": 0.885263045430482,
+            "roc_auc": 0.9699768997776244
+          }
+        },
+        "three_feature_baseline": {
+          "feature_columns": [
+            "tce_period",
+            "tce_duration",
+            "tce_depth"
+          ],
+          "feature_count": 3,
+          "test": {
+            "average_precision": 0.7786982259879709,
+            "roc_auc": 0.9397121450206098
+          },
+          "validation": {
+            "average_precision": 0.7362740148003282,
+            "roc_auc": 0.9265022333410015
+          }
+        }
+      },
+      "evaluation_policy": {
+        "test_evaluated_once_after_configuration_fixed": true,
+        "test_used_for_tuning": false,
+        "threshold": 0.5
+      },
+      "excluded_model_columns": [
+        "kepid",
+        "label",
+        "av_training_set",
+        "av_pred_class",
+        "av_pp_*"
+      ],
+      "feature_columns": [
+        "tce_period",
+        "tce_duration",
+        "tce_depth",
+        "tce_time0bk",
+        "tce_period_err",
+        "tce_duration_err",
+        "tce_depth_err",
+        "tce_model_snr",
+        "tce_mesmad",
+        "tce_maxmes",
+        "tce_minmes",
+        "tce_prad",
+        "tce_sma",
+        "tce_eqt",
+        "tce_steff",
+        "tce_sradius",
+        "tce_slogg",
+        "planet_radius_est",
+        "stellar_mass_est",
+        "semi_major_axis",
+        "insolation",
+        "depth_duration_ratio",
+        "snr_proxy"
+      ],
+      "model": "sklearn.ensemble.HistGradientBoostingClassifier",
+      "model_parameters": {
+        "l2_regularization": 0.0,
+        "learning_rate": 0.1,
+        "max_iter": 100,
+        "max_leaf_nodes": 31,
+        "random_state": 42
+      },
+      "preprocessing": {
+        "fit_on": "train",
+        "reused_without_refitting": true,
+        "source": "outputs\\metrics\\feature_report.json",
+        "strategy": "median"
+      },
+      "test": {
+        "accuracy": 0.9407687460617518,
+        "average_precision": 0.9028335222362479,
+        "class_distribution": {
+          "counts": {
+            "0": 1230,
+            "1": 357
+          },
+          "positive_class_prevalence": 0.22495274102079396,
+          "row_count": 1587
+        },
+        "confusion_matrix": [
+          [
+            1171,
+            59
+          ],
+          [
+            35,
+            322
+          ]
+        ],
+        "f1": 0.8726287262872628,
+        "precision": 0.8451443569553806,
+        "recall": 0.9019607843137255,
+        "roc_auc": 0.9778552071234999,
+        "threshold": 0.5
+      },
+      "validation": {
+        "accuracy": 0.9195183776932826,
+        "average_precision": 0.885263045430482,
+        "class_distribution": {
+          "counts": {
+            "0": 1242,
+            "1": 336
+          },
+          "positive_class_prevalence": 0.21292775665399238,
+          "row_count": 1578
+        },
+        "confusion_matrix": [
+          [
+            1168,
+            74
+          ],
+          [
+            53,
+            283
+          ]
+        ],
+        "f1": 0.8167388167388168,
+        "precision": 0.7927170868347339,
+        "recall": 0.8422619047619048,
+        "roc_auc": 0.9699768997776244,
+        "threshold": 0.5
+      }
+    }
+  },
+  "thresholds": {
+    "fusion": 0.5,
+    "tabular": 0.5
+  },
+  "version": "20261206T050709Z"
+}

@@ -22,9 +22,10 @@ data/processed/*
 data/processed/features/*
 !data/processed/features/test.csv
 
-# outputs: only figures + test predictions (metrics live in the registry metadata)
+# outputs: only figures + test predictions + metrics (small JSON/MD reports)
 outputs/*
 !outputs/figures
 !outputs/predictions
+!outputs/metrics
 outputs/figures/lightcurves
 outputs/figures/tce_lightcurve_quality_audit

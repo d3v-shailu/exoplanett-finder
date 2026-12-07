@@ -10,6 +10,12 @@ lightkurve==2.6.0
 astropy==8.0.3
 pyyaml==6.0.4
 
+# Model zoo (Phase U2)
+xgboost==3.4.1
+lightgbm==4.7.0
+optuna==5.1.0
+shap==0.54.1
+
 # Dev / test
 pytest==9.2.0
 torch==2.15.0+cpu

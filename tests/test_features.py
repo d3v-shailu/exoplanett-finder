@@ -10,6 +10,7 @@ from src.features.build_features import (
     FeaturePreprocessor,
     build_features,
     transform_split,
+    _derive_physics_features,
 )
 
 
@@ -37,7 +38,12 @@ class FeatureTests(unittest.TestCase):
                     writer.writeheader()
                     writer.writerows(rows())
                 paths.append(path)
-            report = build_features(*paths, root / "features", root / "report.json")
+            report = build_features(
+                *paths,
+                root / "features",
+                root / "report.json",
+                requested_features=["tce_period", "tce_duration", "tce_depth"],
+            )
             self.assertEqual(report["feature_columns"], ["tce_period", "tce_duration"])
             self.assertIn("tce_depth", report["missing_requested_features"])
             self.assertEqual(report["target_column"], "label")
@@ -60,7 +66,12 @@ class FeatureTests(unittest.TestCase):
                     writer.writeheader()
                     writer.writerows(rows())
                 paths.append(path)
-            build_features(*paths, root / "features", root / "report.json")
+            build_features(
+                *paths,
+                root / "features",
+                root / "report.json",
+                requested_features=["tce_period", "tce_duration"],
+            )
             headers = []
             for name in ("train", "validation", "test"):
                 with (root / "features" / f"{name}.csv").open(newline="", encoding="utf-8") as stream:
@@ -86,6 +97,21 @@ class FeatureTests(unittest.TestCase):
             FeaturePreprocessor(["tce_period"]).transform(
                 __import__("numpy").array([[1.0]])
             )
+
+    def test_physics_features_and_missing_stellar_inputs(self) -> None:
+        result = _derive_physics_features([{
+            "tce_period": "365.25", "tce_depth": "10000", "tce_duration": "2",
+            "tce_depth_err": "5", "tce_sradius": "1", "tce_slogg": "4.438", "tce_steff": "5772",
+        }])[0]
+        self.assertAlmostEqual(float(result["planet_radius_est"]), 0.1)
+        self.assertAlmostEqual(float(result["stellar_mass_est"]), 1.0, places=3)
+        self.assertAlmostEqual(float(result["semi_major_axis"]), 1.0)
+        self.assertAlmostEqual(float(result["insolation"]), 1.0)
+        self.assertEqual(float(result["depth_duration_ratio"]), 5000.0)
+        self.assertEqual(float(result["snr_proxy"]), 2000.0)
+        absent = _derive_physics_features([{"tce_period": "2", "tce_depth": "5", "tce_duration": "1"}])[0]
+        self.assertEqual(absent["semi_major_axis"], "")
+        self.assertEqual(absent["stellar_mass_est"], "")
 
 
 if __name__ == "__main__":

@@ -157,9 +157,10 @@ def test_gate_ingest_rejects_leakage_in_cleaned_output(tmp_path: Path) -> None:
     assert any("av_pred_class" in failure for failure in failures)
 
 
-def test_gate_features_rejects_wrong_columns() -> None:
-    failures = gate_features({"feature_columns": ["tce_period", "tce_depth"]})
-    assert failures
+def test_gate_features_accepts_expanded_and_rejects_empty() -> None:
+    # U1: the feature set is config-driven; the gate only fails closed on an empty set.
+    assert not gate_features({"feature_columns": ["tce_period", "tce_depth", "tce_model_snr"]})
+    assert gate_features({"feature_columns": []})
 
 
 def test_run_pipeline_fails_closed_on_bad_input(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

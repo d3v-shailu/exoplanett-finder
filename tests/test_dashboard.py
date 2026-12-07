@@ -103,6 +103,7 @@ def client(explore_data: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) 
     monkeypatch.setattr(dashboard, "PREDICTIONS_CSV", predictions)
     monkeypatch.setattr(dashboard, "LC_INDEX", lc_index)
     monkeypatch.setattr(dashboard, "FIGURES_DIR", tmp_path / "figures")
+    monkeypatch.setattr(dashboard, "MODEL_COMPARISON_JSON", tmp_path / "model_comparison.json")
     monkeypatch.setattr(dashboard, "_cache", {})
     monkeypatch.setattr(api_module, "FIGURES_DIR", tmp_path / "figures")
     # api_module.DASHBOARD_DIR stays the real static folder.
@@ -147,13 +148,39 @@ def test_explore_lightcurve_returns_downsampled_views(client: TestClient) -> Non
 def test_explore_lightcurve_404_for_unknown_kepid(client: TestClient) -> None:
     response = client.get("/explore/lightcurve/999999")
     assert response.status_code == 404
-    assert "pilot cache" in response.json()["detail"]
+    assert "No cached light curve" in response.json()["detail"]
+    assert "fetch" in response.json()["detail"]
 
 
 def test_dashboard_info_reports_version(client: TestClient) -> None:
     body = client.get("/dashboard-info").json()
     assert body["model_version"]
     assert isinstance(body["figures"], list)
+
+
+def test_model_comparison_endpoint(client: TestClient, tmp_path: Path) -> None:
+    """Absent file -> available=False; valid file -> table payload."""
+    body = client.get("/model-comparison").json()
+    assert body == {"available": False, "candidates": []}
+    comparison = tmp_path / "model_comparison.json"
+    comparison.write_text(json.dumps({
+        "best_candidate": "lightgbm",
+        "feature_columns": ["a", "b"],
+        "tuning": {"n_trials": 2, "cv_folds": 3, "cv_group_column": "kepid"},
+        "threshold_policy": {"cost_false_negative": 5.0, "cost_false_positive": 1.0},
+        "candidates": [{
+            "name": "lightgbm",
+            "calibration_method": "isotonic",
+            "threshold": 0.5,
+            "validation": {"average_precision": 0.9},
+            "test": {"average_precision": 0.88, "roc_auc": 0.95, "brier": 0.1},
+            "predict_latency_ms_per_1k": 12.0,
+        }],
+    }), encoding="utf-8")
+    body = client.get("/model-comparison").json()
+    assert body["available"] is True
+    assert body["best_candidate"] == "lightgbm"
+    assert body["candidates"][0]["test"]["average_precision"] == 0.88
 
 
 def test_dashboard_static_pages_served(client: TestClient) -> None:

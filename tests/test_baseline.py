@@ -47,11 +47,21 @@ class BaselineTests(unittest.TestCase):
         columns = ["kepid", *FEATURE_COLUMNS, "av_training_set", "label"]
         validate_feature_schema(columns)
         with self.assertRaises(ValueError):
-            validate_feature_schema(["kepid", "tce_period", "tce_duration", "label"])
+            validate_feature_schema(["kepid", "tce_period", "tce_duration", "label"], FEATURE_COLUMNS)
+        with self.assertRaises(ValueError):
+            validate_feature_schema(["kepid", "tce_period", "av_pred_class", "label"], ("tce_period", "av_pred_class"))
         matrix, target, identifiers = prepare_split(columns, make_rows())
         self.assertEqual(matrix.shape, (20, 3))
         self.assertEqual(set(target), {0, 1})
         self.assertEqual(identifiers[0], "1")
+
+    def test_schema_infers_expanded_numeric_features(self) -> None:
+        rows = make_rows()
+        for row in rows:
+            row["snr_proxy"] = "2.5"
+        columns = ["kepid", *FEATURE_COLUMNS, "snr_proxy", "av_training_set", "label"]
+        matrix, _, _ = prepare_split(columns, rows, (*FEATURE_COLUMNS, "snr_proxy"))
+        self.assertEqual(matrix.shape, (20, 4))
 
     def test_metric_calculation(self) -> None:
         target = np.asarray([0, 0, 1, 1])

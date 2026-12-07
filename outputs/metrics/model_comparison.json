@@ -1,0 +1,197 @@
+{
+  "best_candidate": "lightgbm",
+  "candidates": [
+    {
+      "best_params": {
+        "colsample_bytree": 0.7210616058154116,
+        "learning_rate": 0.05051559813513799,
+        "min_child_samples": 15,
+        "n_estimators": 250,
+        "num_leaves": 31,
+        "reg_lambda": 5.482071784126876,
+        "subsample": 0.8225331251296882
+      },
+      "calibration_method": "isotonic",
+      "feature_count": 23,
+      "name": "lightgbm",
+      "predict_latency_ms_per_1k": 25.285,
+      "test": {
+        "average_precision": 0.8929810261950034,
+        "brier": 0.047281747735446286,
+        "precision": 0.7207392197125256,
+        "recall": 0.9831932773109243,
+        "roc_auc": 0.9781785885085741,
+        "threshold": 0.071429
+      },
+      "threshold": 0.071429,
+      "threshold_policy": {
+        "cost_false_negative": 5.0,
+        "cost_false_positive": 1.0,
+        "validation_expected_cost": 185.0,
+        "validation_false_negatives": 7.0,
+        "validation_false_positives": 150.0,
+        "validation_negative_count": 1242.0,
+        "validation_positive_count": 336.0
+      },
+      "validation": {
+        "average_precision": 0.887355946242755,
+        "brier": 0.050226762548871734,
+        "precision": 0.6868475991649269,
+        "recall": 0.9791666666666666,
+        "roc_auc": 0.9748725174449813,
+        "threshold": 0.071429
+      }
+    },
+    {
+      "best_params": {
+        "colsample_bytree": 0.932631699365567,
+        "learning_rate": 0.03187177079164335,
+        "max_depth": 10,
+        "n_estimators": 200,
+        "reg_lambda": 6.776755766142286,
+        "subsample": 0.6707655215994055
+      },
+      "calibration_method": "isotonic",
+      "feature_count": 23,
+      "name": "xgboost",
+      "predict_latency_ms_per_1k": 11.454,
+      "test": {
+        "average_precision": 0.8842186938221819,
+        "brier": 0.0498440496499915,
+        "precision": 0.7265135699373695,
+        "recall": 0.9747899159663865,
+        "roc_auc": 0.9759559108196124,
+        "threshold": 0.065574
+      },
+      "threshold": 0.065574,
+      "threshold_policy": {
+        "cost_false_negative": 5.0,
+        "cost_false_positive": 1.0,
+        "validation_expected_cost": 183.0,
+        "validation_false_negatives": 8.0,
+        "validation_false_positives": 143.0,
+        "validation_negative_count": 1242.0,
+        "validation_positive_count": 336.0
+      },
+      "validation": {
+        "average_precision": 0.8866649031491787,
+        "brier": 0.05199646564791747,
+        "precision": 0.6963906581740976,
+        "recall": 0.9761904761904762,
+        "roc_auc": 0.9729878364389234,
+        "threshold": 0.065574
+      }
+    },
+    {
+      "best_params": {
+        "l2_regularization": 3.2539280847527507,
+        "learning_rate": 0.11310741010161375,
+        "max_iter": 400,
+        "max_leaf_nodes": 15
+      },
+      "calibration_method": "isotonic",
+      "feature_count": 23,
+      "name": "hist_gradient_boosting",
+      "predict_latency_ms_per_1k": 6.415,
+      "test": {
+        "average_precision": 0.8904176020118669,
+        "brier": 0.04899890799499349,
+        "precision": 0.7131147540983607,
+        "recall": 0.9747899159663865,
+        "roc_auc": 0.9769385803101729,
+        "threshold": 0.039216
+      },
+      "threshold": 0.039216,
+      "threshold_policy": {
+        "cost_false_negative": 5.0,
+        "cost_false_positive": 1.0,
+        "validation_expected_cost": 184.0,
+        "validation_false_negatives": 7.0,
+        "validation_false_positives": 149.0,
+        "validation_negative_count": 1242.0,
+        "validation_positive_count": 336.0
+      },
+      "validation": {
+        "average_precision": 0.876633420381681,
+        "brier": 0.053780593455263315,
+        "precision": 0.6882845188284519,
+        "recall": 0.9791666666666666,
+        "roc_auc": 0.9713487750172534,
+        "threshold": 0.039216
+      }
+    },
+    {
+      "best_params": {
+        "C": 89.84461083770101
+      },
+      "calibration_method": "isotonic",
+      "feature_count": 23,
+      "name": "logistic_regression",
+      "predict_latency_ms_per_1k": 1.272,
+      "test": {
+        "average_precision": 0.7691770017848096,
+        "brier": 0.07281107101948679,
+        "precision": 0.6626746506986028,
+        "recall": 0.9299719887955182,
+        "roc_auc": 0.9502744187105736,
+        "threshold": 0.1875
+      },
+      "threshold": 0.1875,
+      "threshold_policy": {
+        "cost_false_negative": 5.0,
+        "cost_false_positive": 1.0,
+        "validation_expected_cost": 314.0,
+        "validation_false_negatives": 26.0,
+        "validation_false_positives": 184.0,
+        "validation_negative_count": 1242.0,
+        "validation_positive_count": 336.0
+      },
+      "validation": {
+        "average_precision": 0.7846138961110185,
+        "brier": 0.07441623113868413,
+        "precision": 0.6275303643724697,
+        "recall": 0.9226190476190477,
+        "roc_auc": 0.9464022122536616,
+        "threshold": 0.1875
+      }
+    }
+  ],
+  "elapsed_s": 355.8,
+  "feature_columns": [
+    "tce_period",
+    "tce_duration",
+    "tce_depth",
+    "tce_time0bk",
+    "tce_period_err",
+    "tce_duration_err",
+    "tce_depth_err",
+    "tce_model_snr",
+    "tce_mesmad",
+    "tce_maxmes",
+    "tce_minmes",
+    "tce_prad",
+    "tce_sma",
+    "tce_eqt",
+    "tce_steff",
+    "tce_sradius",
+    "tce_slogg",
+    "planet_radius_est",
+    "stellar_mass_est",
+    "semi_major_axis",
+    "insolation",
+    "depth_duration_ratio",
+    "snr_proxy"
+  ],
+  "selection_rule": "highest validation average precision",
+  "threshold_policy": {
+    "cost_false_negative": 5.0,
+    "cost_false_positive": 1.0,
+    "strategy": "cost-based, tuned on validation, frozen for test"
+  },
+  "tuning": {
+    "cv_folds": 5,
+    "cv_group_column": "kepid",
+    "n_trials": 20,
+    "objective": "grouped-CV average precision on the training split"
+  }
+}

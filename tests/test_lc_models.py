@@ -134,7 +134,8 @@ def test_train_cnn_smoke(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Non
     )
     assert (tmp_path / "models/cnn/cnn_best.pt").is_file()
     assert (tmp_path / "models/cnn/cnn_metrics.json").is_file()
-    assert result["train_rows"] > 0
+    assert result["rows"]["train"] > 0
+    assert result["seed_audit"]["runs"] == 1
 
 
 def test_grouped_folds_disjoint_by_star() -> None:

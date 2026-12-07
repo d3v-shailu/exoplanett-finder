@@ -8,7 +8,7 @@ import json
 import logging
 import math
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterable, Mapping, Sequence
 
@@ -24,6 +24,12 @@ REQUIRED_COLUMNS = (
 )
 FEATURE_COLUMNS = ("kepid", "tce_period", "tce_time0bk", "tce_duration", "tce_depth")
 AUDIT_COLUMNS = ("tce_depth_err",)
+OPTIONAL_SCIENCE_COLUMNS = (
+    "tce_period_err", "tce_duration_err", "tce_model_snr",
+    "tce_mesmad", "tce_maxmes", "tce_minmes",
+    "tce_prad", "tce_sma", "tce_eqt",
+    "tce_steff", "tce_sradius", "tce_slogg",
+)
 LABEL_COLUMN = "av_training_set"
 ENCODED_LABEL_COLUMN = "label"
 LABEL_MAPPING = {"PC": 1, "AFP": 0, "NTP": 0}
@@ -42,6 +48,7 @@ class CleanedRow:
     tce_depth_err: float | None
     av_training_set: str
     label: int
+    optional_science: Mapping[str, str] = field(default_factory=dict)
 
     def as_dict(self) -> dict[str, int | float | str]:
         """Return the row in the serialized output shape."""
@@ -54,6 +61,7 @@ class CleanedRow:
             "tce_depth_err": self.tce_depth_err if self.tce_depth_err is not None else "",
             "av_training_set": self.av_training_set,
             "label": self.label,
+            **self.optional_science,
         }
 
 
@@ -206,6 +214,11 @@ def validate_and_clean_row(
             tce_depth_err=depth_err,
             av_training_set=label,
             label=LABEL_MAPPING[label],
+            optional_science={
+                column: (row.get(column) or "").strip()
+                for column in OPTIONAL_SCIENCE_COLUMNS
+                if column in row
+            },
         ),
         None,
     )
@@ -238,7 +251,13 @@ def write_cleaned_csv(rows: Sequence[CleanedRow], path: Path) -> None:
     with path.open("w", encoding="utf-8", newline="") as destination:
         writer = csv.DictWriter(
             destination,
-            fieldnames=[*FEATURE_COLUMNS, *AUDIT_COLUMNS, LABEL_COLUMN, ENCODED_LABEL_COLUMN],
+            fieldnames=[
+                *FEATURE_COLUMNS,
+                *AUDIT_COLUMNS,
+                *[column for column in OPTIONAL_SCIENCE_COLUMNS if column not in AUDIT_COLUMNS],
+                LABEL_COLUMN,
+                ENCODED_LABEL_COLUMN,
+            ],
         )
         writer.writeheader()
         writer.writerows(row.as_dict() for row in rows)

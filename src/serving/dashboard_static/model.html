@@ -8,7 +8,27 @@
 </head>
 <body data-page="model">
 <main>
-  <section class="panel reveal">
+  <section class="hero">
+    <div class="reveal">
+      <div class="kicker">Model zoo · Optuna · grouped CV</div>
+      <h2>Four tuned candidates,<br>one honest comparison.</h2>
+      <p class="lead">Every candidate is tuned with Optuna under star-grouped cross-validation,
+      calibrated on validation, and scored on the test split exactly once. The winner is
+      selected on validation — never on test.</p>
+      <div class="data-strip">
+        <span>candidates <b>4</b></span>
+        <span>cv folds <b>5 · by kepid</b></span>
+        <span>objective <b>grouped AP</b></span>
+        <span>cost FN:FP <b>5 : 1</b></span>
+      </div>
+    </div>
+    <div class="orbit-widget reveal d2">
+      <canvas id="orbit-canvas"></canvas>
+      <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--faint);letter-spacing:0.06em;margin-top:0.3rem;text-align:center">a multi-planet system — every CV fold is grouped by star</div>
+    </div>
+  </section>
+
+  <section class="panel reveal d1">
     <h2>Pinned model <span class="tag">registry</span></h2>
     <div id="info" class="muted">loading…</div>
   </section>
@@ -19,6 +39,16 @@
   </section>
 
   <section class="panel reveal d2">
+    <h2>Confusion matrix <span class="tag">tabular · test split</span></h2>
+    <div id="confusion"></div>
+  </section>
+
+  <section class="panel reveal d2">
+    <h2>U2 model zoo <span class="tag">tuned &middot; grouped CV by kepid</span></h2>
+    <div id="comparison"></div>
+  </section>
+
+  <section class="panel reveal d3">
     <h2>Full metrics <span class="tag">tabular vs fusion</span></h2>
     <div class="grid two">
       <div><h2 style="font-size:0.8rem; color:var(--faint)">TABULAR · HistGradientBoosting</h2><div id="tabular-metrics"></div></div>
@@ -66,7 +96,34 @@ function metricsTable(m) {
   ).join("") + "</tbody></table>";
 }
 
+function comparisonTable(payload) {
+  if (!payload || !payload.available || !(payload.candidates || []).length) {
+    return "<p class='muted'>model zoo comparison not run yet — <code>python -m src.models.compare</code></p>";
+  }
+  const head = ["Model", "Calibration", "Threshold", "Val AP", "Test AP", "Test ROC-AUC", "Test Brier", "Latency (ms/1k)"];
+  const rows = payload.candidates.map((c) => {
+    const best = c.name === payload.best_candidate;
+    const cell = (v, digits = 4) => (v === undefined || v === null ? "n/a" : Number(v).toFixed(digits));
+    return `<tr${best ? " class='best-row'" : ""}>` +
+      `<th>${c.name}${best ? " ★" : ""}</th>` +
+      `<td class="mono">${c.calibration_method}</td>` +
+      `<td class="mono">${cell(c.threshold, 3)}</td>` +
+      `<td class="mono">${cell(c.validation?.average_precision)}</td>` +
+      `<td class="mono">${cell(c.test?.average_precision)}</td>` +
+      `<td class="mono">${cell(c.test?.roc_auc)}</td>` +
+      `<td class="mono">${cell(c.test?.brier)}</td>` +
+      `<td class="mono">${cell(c.predict_latency_ms_per_1k, 2)}</td></tr>`;
+  }).join("");
+  const tuning = payload.tuning || {};
+  return `<table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>` +
+    `<p class="faint" style="font-size:0.72rem;margin-top:0.4rem">` +
+    `${payload.feature_count} features · ${tuning.n_trials ?? "?"} Optuna trials · ${tuning.cv_folds ?? "?"}-fold grouped CV by ${tuning.cv_group_column ?? "kepid"} · ` +
+    `threshold: cost-based (FN=${payload.threshold_policy?.cost_false_negative ?? "?"}, FP=${payload.threshold_policy?.cost_false_positive ?? "?"}) · ` +
+    `best: <b>${payload.best_candidate}</b> (validation AP)</p>`;
+}
+
 async function load() {
+  initOrbitSystem(document.getElementById("orbit-canvas"));
   const info = await api("/model-info");
   const test = info.test_metrics || {};
   $("ring-cards").innerHTML =
@@ -75,11 +132,18 @@ async function load() {
     ringCard(test.fusion?.roc_auc ?? null, "Fusion ROC-AUC");
   $("tabular-metrics").innerHTML = metricsTable(test.tabular);
   $("fusion-metrics").innerHTML = metricsTable(test.fusion);
+  $("confusion").innerHTML = confusionMatrixTable(test.tabular?.confusion_matrix);
   $("info").innerHTML =
     `version <code>${info.version}</code> · git <code>${info.git_sha || "n/a"}</code> · ` +
     `built ${info.created_utc || "n/a"} · artifacts: ${info.artifacts.map((a) => `<code>${a}</code>`).join(" ")}`;
 
   const dash = await api("/dashboard-info");
+  try {
+    const comparison = await api("/model-comparison");
+    $("comparison").innerHTML = comparisonTable(comparison);
+  } catch {
+    $("comparison").innerHTML = comparisonTable(null);
+  }
   const wanted = [
     ["baseline_roc_curve.png", "ROC curve — tabular baseline"],
     ["baseline_confusion_matrix.png", "Confusion matrix — tabular baseline"],

@@ -360,6 +360,42 @@ td.plain { font-family: var(--font-body); }
 tr.clickable { cursor: pointer; transition: background 0.12s ease; }
 tr.clickable:hover { background: rgba(86, 185, 255, 0.07); }
 tr.selected { background: rgba(86, 185, 255, 0.12); }
+tr.best-row { background: rgba(86, 185, 255, 0.1); }
+tr.best-row th { color: var(--text); }
+
+/* --- SHAP driver rows (Predict page) --- */
+.drivers-title {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0.5rem 0 0.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.driver-row {
+  display: grid;
+  grid-template-columns: minmax(110px, 150px) 1fr 92px;
+  gap: 0.55rem;
+  align-items: center;
+  margin: 0.28rem 0;
+  font-size: 0.72rem;
+}
+.driver-name { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.driver-bar {
+  height: 8px;
+  background: rgba(5, 7, 15, 0.6);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.driver-fill { display: block; height: 100%; border-radius: 3px; }
+.driver-up { background: linear-gradient(90deg, var(--good), #7fe9c0); }
+.driver-down { background: linear-gradient(90deg, var(--bad), #ff9c92); }
+.driver-dir { text-align: right; font-size: 0.68rem; }
 .mono { font-family: var(--font-mono); }
 .badge {
   display: inline-block;
@@ -435,8 +471,134 @@ footer {
   letter-spacing: 0.04em;
 }
 
-/* reveal animation (short delays so content is never hidden long) */
+/* --- reveal animation (short delays so content is never hidden long) --- */
 .reveal { opacity: 0; transform: translateY(10px); animation: reveal 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
 .reveal.d1 { animation-delay: 0.04s; } .reveal.d2 { animation-delay: 0.08s; }
 .reveal.d3 { animation-delay: 0.12s; } .reveal.d4 { animation-delay: 0.16s; }
 @keyframes reveal { to { opacity: 1; transform: none; } }
+
+/* ============================================================
+   U2+ visual upgrade: 3D planet, orbit system, ML diagrams
+   ============================================================ */
+
+/* --- 3D planet stage --- */
+.planet-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.planet-stage canvas { width: 100%; max-width: 300px; aspect-ratio: 1; display: block; }
+.planet-stage .planet-caption {
+  position: absolute;
+  bottom: 0.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--faint);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.planet-stage::after {
+  /* faint horizon scan grid for the data-science feel */
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background:
+    linear-gradient(rgba(86, 185, 255, 0.05) 1px, transparent 1px) 0 0 / 100% 16.6%,
+    linear-gradient(90deg, rgba(86, 185, 255, 0.05) 1px, transparent 1px) 0 0 / 16.6% 100%;
+  -webkit-mask: radial-gradient(circle, transparent 52%, #000 53%);
+  mask: radial-gradient(circle, transparent 52%, #000 53%);
+  pointer-events: none;
+}
+
+/* --- hero column stack (planet above transit demo) --- */
+.hero-visual { display: grid; gap: 0.4rem; }
+
+/* --- animated count-up stats --- */
+.hero .stat b { font-variant-numeric: tabular-nums; }
+
+/* --- orbit system widget --- */
+.orbit-widget { position: relative; }
+.orbit-widget canvas { width: 100%; aspect-ratio: 1.4; display: block; }
+
+/* --- architecture diagram --- */
+.arch-svg { width: 100%; height: auto; display: block; }
+.arch-svg .dg-label { font-family: var(--font-display); font-size: 12.5px; fill: var(--text); font-weight: 600; }
+.arch-svg .dg-sub { font-family: var(--font-mono); font-size: 9.5px; fill: var(--faint); letter-spacing: 0.04em; }
+.flow-line {
+  stroke-dasharray: 5 7;
+  animation: flow-dash 1.6s linear infinite;
+}
+@keyframes flow-dash { to { stroke-dashoffset: -12; } }
+
+/* --- pipeline diagram --- */
+.pipe-wrap {
+  display: flex;
+  align-items: stretch;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.pipe-step {
+  flex: 1;
+  min-width: 86px;
+  text-align: center;
+  background: rgba(5, 7, 15, 0.55);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.55rem 0.3rem;
+  position: relative;
+  opacity: 0;
+  transform: translateY(6px);
+  animation: pipe-in 0.4s ease forwards;
+}
+@keyframes pipe-in { to { opacity: 1; transform: none; } }
+.pipe-step::after {
+  content: "";
+  position: absolute;
+  left: 12%; right: 12%; bottom: 4px;
+  height: 2px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.35;
+  animation: pipe-scan 2.4s ease-in-out infinite;
+}
+@keyframes pipe-scan { 50% { opacity: 0.9; } }
+.pipe-ico { font-size: 1rem; }
+.pipe-name { font-family: var(--font-display); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.05em; margin-top: 0.15rem; }
+.pipe-sub { font-family: var(--font-mono); font-size: 0.6rem; color: var(--faint); }
+.pipe-arrow { align-self: center; color: var(--faint); font-size: 0.85rem; flex: none; }
+
+/* --- confusion matrix --- */
+.cm-table { max-width: 460px; margin: 0 auto; }
+.cm-table th { text-align: center; }
+.cm-cell { text-align: center; padding: 0.8rem 1rem; border-radius: 8px; border: 1px solid var(--border); }
+.cm-cell b { display: block; font-size: 1.25rem; font-family: var(--font-display); }
+.cm-cell span { display: block; font-size: 0.62rem; color: var(--faint); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 0.15rem; font-family: var(--font-body); }
+.cm-ok { background: rgba(69, 224, 164, 0.09); }
+.cm-warn { background: rgba(255, 197, 85, 0.09); }
+.cm-bad { background: rgba(255, 107, 94, 0.1); }
+
+/* --- data-strip (terminal-like info bar) --- */
+.data-strip {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--faint);
+  letter-spacing: 0.05em;
+  padding: 0.45rem 0.9rem;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  background: rgba(5, 7, 15, 0.45);
+}
+.data-strip b { color: var(--accent); font-weight: 500; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-line, .pipe-step, .pipe-step::after, .reveal { animation: none !important; opacity: 1; transform: none; }
+}

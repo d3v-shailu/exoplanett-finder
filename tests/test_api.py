@@ -67,6 +67,11 @@ def registry(tmp_path: Path) -> Path:
     staging.mkdir()
     _fit_tabular(staging / "tabular.joblib")
     _fit_fusion(staging / "fusion_meta.pt", staging / "cnn_best.pt")
+    metrics = tmp_path / "tabular_metrics.json"
+    metrics.write_text(json.dumps({
+        "feature_columns": ["tce_period", "tce_duration", "tce_depth"],
+        "test": {"threshold": 0.5},
+    }))
     registry_dir = tmp_path / "registry"
     build_version(
         registry_dir,
@@ -75,7 +80,7 @@ def registry(tmp_path: Path) -> Path:
             "fusion_meta.pt": staging / "fusion_meta.pt",
             "cnn_best.pt": staging / "cnn_best.pt",
         },
-        metric_sources={},
+        metric_sources={"tabular": metrics},
     )
     return registry_dir
 

@@ -57,9 +57,14 @@ def read_feature_csv(path: Path) -> tuple[list[str], list[dict[str, str]]]:
 
 
 def validate_feature_schema(
-    columns: Sequence[str], expected_features: Sequence[str] = FEATURE_COLUMNS
+    columns: Sequence[str], expected_features: Sequence[str] | None = None
 ) -> None:
     """Validate feature, target, audit, and leakage-exclusion columns."""
+    expected_features = tuple(expected_features or [
+        column for column in columns
+        if column not in {GROUP_COLUMN, TARGET_COLUMN, AUDIT_LABEL_COLUMN}
+        and column != "av_pred_class" and not column.startswith("av_pp_")
+    ])
     required = {*expected_features, GROUP_COLUMN, TARGET_COLUMN}
     missing = sorted(required.difference(columns))
     if missing:
@@ -227,16 +232,22 @@ def run_baseline(
     confusion_path: Path = Path("outputs/figures/baseline_confusion_matrix.png"),
     roc_path: Path = Path("outputs/figures/baseline_roc_curve.png"),
     predictions_path: Path = Path("outputs/predictions/test_predictions.csv"),
+    baseline_dir: Path | None = None,
+    comparison_path: Path | None = None,
 ) -> dict[str, Any]:
     """Train on train, evaluate validation, then evaluate test exactly once."""
     metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
     metadata_features = tuple(metadata.get("feature_columns", ()))
-    if metadata_features != FEATURE_COLUMNS:
-        raise ValueError(f"Feature metadata does not match expected features: {metadata_features}")
+    if not metadata_features:
+        raise ValueError("Feature metadata contains no model features")
     loaded = [read_feature_csv(path) for path in (train_path, validation_path, test_path)]
-    matrices_targets_ids = [
-        prepare_split(columns, rows) for columns, rows in loaded
-    ]
+    audit_columns = {GROUP_COLUMN, TARGET_COLUMN, AUDIT_LABEL_COLUMN}
+    if any(
+        tuple(column for column in columns if column not in audit_columns) != metadata_features
+        for columns, _ in loaded
+    ):
+        raise ValueError("Feature split schema does not match feature metadata")
+    matrices_targets_ids = [prepare_split(columns, rows, metadata_features) for columns, rows in loaded]
     train_matrix, train_target, _ = matrices_targets_ids[0]
     validation_matrix, validation_target, _ = matrices_targets_ids[1]
     test_matrix, test_target, test_ids = matrices_targets_ids[2]
@@ -249,7 +260,8 @@ def run_baseline(
     metrics: dict[str, Any] = {
         "model": "sklearn.ensemble.HistGradientBoostingClassifier",
         "model_parameters": MODEL_PARAMETERS,
-        "feature_columns": list(FEATURE_COLUMNS),
+        "feature_columns": list(metadata_features),
+        "baseline_comparison": _compare_feature_sets(loaded, metadata_features, baseline_dir),
         "excluded_model_columns": [GROUP_COLUMN, TARGET_COLUMN, AUDIT_LABEL_COLUMN, "av_pred_class", "av_pp_*"],
         "preprocessing": {
             "source": str(metadata_path),
@@ -267,19 +279,86 @@ def run_baseline(
     }
     model_path.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(
-        {"model": model, "feature_columns": list(FEATURE_COLUMNS), "threshold": FIXED_THRESHOLD},
+        {"model": model, "feature_columns": list(metadata_features), "threshold": FIXED_THRESHOLD},
         model_path,
     )
     metrics_path.parent.mkdir(parents=True, exist_ok=True)
     with metrics_path.open("w", encoding="utf-8") as destination:
         json.dump(metrics, destination, indent=2, sort_keys=True)
         destination.write("\n")
+    comparison_path = comparison_path or metrics_path.parent / "feature_comparison.md"
+    write_comparison_markdown(metrics["baseline_comparison"], comparison_path)
     _plot_confusion_matrix(test_metrics["confusion_matrix"], confusion_path)
     _plot_roc_curve(test_target, test_probabilities, roc_path)
     write_predictions(test_ids, test_target, test_probabilities, predictions_path)
     LOGGER.info("Baseline validation ROC-AUC=%.4f", validation_metrics["roc_auc"])
     LOGGER.info("Baseline test ROC-AUC=%.4f", test_metrics["roc_auc"])
     return metrics
+
+
+def _compare_feature_sets(
+    loaded: Sequence[tuple[list[str], list[dict[str, str]]]], all_features: Sequence[str], baseline_dir: Path | None = None
+) -> dict[str, Any]:
+    """Compare baseline and full-feature HistGB on the fixed splits (test scored once)."""
+    results: dict[str, Any] = {}
+    full_prepared = [prepare_split(columns, rows, all_features) for columns, rows in loaded]
+    baseline_dir = baseline_dir or Path("data/processed/features/baseline")
+    baseline_paths = [baseline_dir / name for name in ("train.csv", "validation.csv", "test.csv")]
+    has_baseline_artifacts = all(path.is_file() for path in baseline_paths)
+    baseline_loaded = [read_feature_csv(path) for path in baseline_paths] if has_baseline_artifacts else loaded
+    baseline_feature_candidates = tuple(
+        column
+        for column in baseline_loaded[0][0]
+        if column not in {GROUP_COLUMN, TARGET_COLUMN, AUDIT_LABEL_COLUMN, "av_pred_class"}
+        and not column.startswith("av_pp_")
+    )
+    baseline_feature_candidates = tuple(
+        feature for feature in FEATURE_COLUMNS if feature in baseline_feature_candidates
+    )
+    if not baseline_feature_candidates:
+        raise ValueError("No valid features available for baseline comparison")
+    comparison_sets = (
+        ("three_feature_baseline", baseline_feature_candidates),
+        ("full_feature", tuple(all_features)),
+    )
+    for name, features in comparison_sets:
+        comparison_rows = baseline_loaded if name == "three_feature_baseline" else loaded
+        prepared = [
+            prepare_split(columns, rows, features)
+            for columns, rows in comparison_rows
+        ]
+        model = HistGradientBoostingClassifier(**MODEL_PARAMETERS)
+        model.fit(prepared[0][0], prepared[0][1])
+        validation = calculate_metrics(prepared[1][1], model.predict_proba(prepared[1][0])[:, 1])
+        test = calculate_metrics(prepared[2][1], model.predict_proba(prepared[2][0])[:, 1])
+        results[name] = {
+            "feature_count": len(features),
+            "feature_columns": list(features),
+            "validation": {key: validation[key] for key in ("roc_auc", "average_precision")},
+            "test": {key: test[key] for key in ("roc_auc", "average_precision")},
+        }
+    return results
+
+
+def write_comparison_markdown(comparison: Mapping[str, Any], path: Path) -> None:
+    """Write the three-feature versus expanded-feature metrics table."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    lines = [
+        "# U1 Tabular Feature Comparison", "",
+        "Both models use HistGradientBoosting with the same fixed parameters. "
+        "The test split is reported for comparison only and was not used for selection.", "",
+        "| Feature set | Features | Validation ROC-AUC | Validation AP | Test ROC-AUC | Test AP |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for name in ("three_feature_baseline", "full_feature"):
+        result = comparison[name]
+        lines.append(
+            f"| {name} | {result['feature_count']} | "
+            f"{result['validation']['roc_auc']:.4f} | {result['validation']['average_precision']:.4f} | "
+            f"{result['test']['roc_auc']:.4f} | {result['test']['average_precision']:.4f} |"
+        )
+    lines.extend(["", "Feature columns in the expanded set: " + ", ".join(comparison["full_feature"]["feature_columns"]), ""])
+    path.write_text("\n".join(lines), encoding="utf-8")
 
 
 def main(argv: Sequence[str] | None = None) -> int:

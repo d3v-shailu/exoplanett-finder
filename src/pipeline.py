@@ -144,10 +144,8 @@ def gate_features(report: Mapping[str, Any]) -> list[str]:
     """Ensure the built feature columns match the configured contract."""
     failures: list[str] = []
     built = tuple(report["feature_columns"])
-    if built != REQUIRED_FEATURE_COLUMNS:
-        failures.append(
-            f"feature columns {built} do not match required {REQUIRED_FEATURE_COLUMNS}"
-        )
+    if not built:
+        failures.append("feature builder selected no usable scientific features")
     return failures
 
 
@@ -239,8 +237,8 @@ def run_pipeline(config_path: Path = Path("config.yaml")) -> dict[str, Any]:
             random_state=config["split"]["random_state"],
         ),
         {
-            "train": paths["split_dir"] / "train.csv",
-            "validation": paths["split_dir"] / "validation.csv",
+            "baseline_validation": paths["features_dir"] / "baseline" / "validation.csv",
+            "baseline_test": paths["features_dir"] / "baseline" / "test.csv",
             "test": paths["split_dir"] / "test.csv",
         },
         logger,
@@ -258,6 +256,8 @@ def run_pipeline(config_path: Path = Path("config.yaml")) -> dict[str, Any]:
             paths["split_dir"] / "test.csv",
             paths["features_dir"],
             out["metrics_dir"] / "feature_report.json",
+            requested_features=config["features"].get("columns"),
+            baseline_output_dir=paths["features_dir"] / "baseline",
         ),
         {
             "train": paths["features_dir"] / "train.csv",
@@ -288,10 +288,13 @@ def run_pipeline(config_path: Path = Path("config.yaml")) -> dict[str, Any]:
             confusion_path=out["figures_dir"] / "baseline_confusion_matrix.png",
             roc_path=out["figures_dir"] / "baseline_roc_curve.png",
             predictions_path=out["predictions_dir"] / "test_predictions.csv",
+            baseline_dir=paths["features_dir"] / "baseline",
+            comparison_path=out["metrics_dir"] / "feature_comparison.md",
         ),
         {
             "model": out["model_path"],
             "metrics": out["metrics_dir"] / "baseline_metrics.json",
+            "comparison": out["metrics_dir"] / "feature_comparison.md",
             "predictions": out["predictions_dir"] / "test_predictions.csv",
         },
         logger,

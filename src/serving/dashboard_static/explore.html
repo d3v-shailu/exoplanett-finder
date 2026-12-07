@@ -10,6 +10,12 @@
 <main>
   <section class="panel reveal">
     <h2>Test set — predicted vs. true <span class="tag">1,587 TCEs</span></h2>
+    <div class="data-strip" style="margin-bottom:0.9rem">
+      <span>source <b>NASA DR24</b></span>
+      <span>splits <b>grouped by star</b></span>
+      <span>test scored <b>once</b></span>
+      <span>features <b>23</b></span>
+    </div>
     <div id="summary-cards" class="grid four" style="margin-bottom:0.9rem"></div>
     <div id="distribution"></div>
   </section>
@@ -135,19 +141,55 @@ async function loadRows() {
 async function showDetail(row) {
   $("detail").style.display = "";
   $("detail-kepid").textContent = `kepid ${row.kepid}`;
-  $("detail-meta").textContent = "loading light curve…";
-  try {
-    const lc = await api(`/explore/lightcurve/${row.kepid}`);
-    plotLine($("global-canvas"), lc.views.global.flux, "#56b9ff");
-    plotLine($("local-canvas"), lc.views.local.flux, "#ffc555");
-    $("detail-meta").innerHTML =
-      `period <span class="mono">${lc.tce_period}</span> d · duration <span class="mono">${lc.tce_duration}</span> h · ` +
-      `depth <span class="mono">${lc.tce_depth}</span> ppm · true label ` +
-      `<span class="badge ${lc.label === 1 ? "pc" : "fp"}">${lc.label === 1 ? "PC" : "FP"}</span> · split ${lc.split}`;
-  } catch (error) {
-    $("detail-meta").textContent = String(error);
+  if (row.sample_id) {
+    $("detail-meta").textContent = "loading light curve…";
+    try {
+      const lc = await api(`/explore/lightcurve/${row.kepid}?sample_id=${encodeURIComponent(row.sample_id)}`);
+      renderLightCurve(lc);
+    } catch (error) {
+      renderFetchState(row, String(error));
+    }
+  } else {
+    renderFetchState(row);
   }
   $("detail").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function renderLightCurve(lc) {
+  plotLine($("global-canvas"), lc.views.global.flux, "#56b9ff");
+  plotLine($("local-canvas"), lc.views.local.flux, "#ffc555");
+  const fetched = lc.fetched ? " · <span class='ok'>fetched from MAST just now</span>" : "";
+  $("detail-meta").innerHTML =
+    `period <span class="mono">${lc.tce_period}</span> d · duration <span class="mono">${lc.tce_duration}</span> h · ` +
+    `depth <span class="mono">${lc.tce_depth}</span> ppm · true label ` +
+    `<span class="badge ${lc.label === 1 ? "pc" : "fp"}">${lc.label === 1 ? "PC" : "FP"}</span> · split ${lc.split}${fetched}`;
+}
+
+function renderFetchState(row, errorText) {
+  $("global-canvas").width = $("global-canvas").width; // clear old plot
+  $("local-canvas").width = $("local-canvas").width;
+  $("detail-meta").innerHTML = `
+    <p class="muted" style="margin:0.2rem 0 0.7rem">
+      ${errorText ? `<span class="err">${errorText}</span><br>` : ""}
+      This star's light curve is not in the local cache yet — the phase-view cache is
+      still growing from the pilot download, and a Kepler star means up to 18 quarterly
+      FITS files from MAST.
+    </p>
+    <button class="btn" id="fetch-lc-btn">⬇ Fetch light curve from MAST</button>
+    <span class="faint mono" id="fetch-status" style="font-size:0.72rem;margin-left:0.6rem"></span>`;
+  const btn = document.getElementById("fetch-lc-btn");
+  btn.addEventListener("click", async () => {
+    const status = document.getElementById("fetch-status");
+    btn.disabled = true;
+    status.textContent = "contacting MAST… this can take up to a minute";
+    try {
+      const lc = await api(`/explore/lightcurve/${row.kepid}/fetch?sample_id=${encodeURIComponent(row.sample_id || "")}`, { method: "POST" });
+      renderLightCurve(lc);
+    } catch (error) {
+      status.innerHTML = `<span class="err">${error}</span>`;
+      btn.disabled = false;
+    }
+  });
 }
 
 $("apply").addEventListener("click", () => { page = 0; loadRows(); });

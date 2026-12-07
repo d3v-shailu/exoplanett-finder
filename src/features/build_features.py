@@ -18,7 +18,19 @@ LOGGER = logging.getLogger(__name__)
 TARGET_COLUMN = "label"
 GROUP_COLUMN = "kepid"
 ORIGINAL_LABEL_COLUMN = "av_training_set"
-PREFERRED_FEATURES = ("tce_period", "tce_duration", "tce_depth")
+BASELINE_FEATURES = ("tce_period", "tce_duration", "tce_depth")
+OPTIONAL_RAW_FEATURES = (
+    "tce_time0bk", "tce_depth_err", "tce_period_err", "tce_duration_err",
+    "tce_model_snr", "tce_mesmad", "tce_maxmes", "tce_minmes",
+    "tce_prad", "tce_sma", "tce_eqt",
+    "tce_steff", "tce_sradius", "tce_slogg",
+)
+SOLAR_LOGG = 4.438  # cgs; stellar mass from surface gravity: M/Msun = 10^(logg - logg_sun) * (R/Rsun)^2
+DERIVED_FEATURES = (
+    "planet_radius_est", "stellar_mass_est", "semi_major_axis", "insolation",
+    "depth_duration_ratio", "snr_proxy",
+)
+PREFERRED_FEATURES = (*BASELINE_FEATURES, *OPTIONAL_RAW_FEATURES, *DERIVED_FEATURES)
 FORBIDDEN_PREFIXES = ("av_pp_",)
 FORBIDDEN_COLUMNS = {GROUP_COLUMN, TARGET_COLUMN, ORIGINAL_LABEL_COLUMN, "av_pred_class"}
 
@@ -55,6 +67,51 @@ def select_features(columns: Sequence[str]) -> tuple[list[str], list[str]]:
     if leakage:
         raise ValueError(f"Selected features overlap excluded columns: {sorted(leakage)}")
     return available, missing
+
+
+def _derive_physics_features(rows: Sequence[Mapping[str, str]]) -> list[dict[str, str]]:
+    """Add unit-aware physics features; unavailable/invalid inputs remain missing."""
+    derived_rows: list[dict[str, str]] = []
+    for row in rows:
+        result = dict(row)
+        def number(name: str) -> float | None:
+            try:
+                value = float((row.get(name) or "").strip())
+            except (ValueError, TypeError):
+                return None
+            return value if math.isfinite(value) else None
+
+        period, depth, duration = number("tce_period"), number("tce_depth"), number("tce_duration")
+        radius, temperature, depth_err = (
+            number("tce_sradius") if "tce_sradius" in row else number("koi_srad"),
+            number("tce_steff") if "tce_steff" in row else number("koi_steff"),
+            number("tce_depth_err"),
+        )
+        mass = number("koi_smass") if "koi_smass" in row else None
+        logg = number("tce_slogg") if "tce_slogg" in row else number("koi_slogg")
+        if mass is None and logg is not None and logg > 0 and radius is not None and radius > 0:
+            # M/Msun = 10^(logg - logg_sun) * (R/Rsun)^2 (from g = GM/R^2)
+            mass = (10.0 ** (logg - SOLAR_LOGG)) * radius ** 2
+        if radius is not None and radius >= 0 and depth is not None and depth >= 0:
+            result["planet_radius_est"] = str(radius * math.sqrt(depth / 1_000_000.0))
+        else:
+            result["planet_radius_est"] = ""
+        result["stellar_mass_est"] = str(mass) if mass is not None and mass > 0 else ""
+        if period is not None and period > 0 and mass is not None and mass > 0:
+            # Kepler's third law in solar/AU/year units; period is supplied in days.
+            axis = (mass * (period / 365.25) ** 2) ** (1.0 / 3.0)
+            result["semi_major_axis"] = str(axis)
+            if temperature is not None and temperature > 0 and radius is not None and radius > 0:
+                result["insolation"] = str((radius ** 2) * (temperature / 5772.0) ** 4 / axis ** 2)
+            else:
+                result["insolation"] = ""
+        else:
+            result["semi_major_axis"] = ""
+            result["insolation"] = ""
+        result["depth_duration_ratio"] = str(depth / duration) if depth is not None and duration is not None and duration > 0 else ""
+        result["snr_proxy"] = str(depth / depth_err) if depth is not None and depth_err is not None and depth_err > 0 else ""
+        derived_rows.append(result)
+    return derived_rows
 
 
 def _numeric_matrix(
@@ -94,7 +151,7 @@ def _has_finite_value(
     for row in rows:
         try:
             value = float((row.get(column) or "").strip())
-        except ValueError:
+        except (ValueError, TypeError):
             continue
         if math.isfinite(value):
             return True
@@ -191,6 +248,8 @@ def build_features(
     test_path: Path = Path("data/processed/test.csv"),
     output_dir: Path = Path("data/processed/features"),
     report_path: Path = Path("outputs/metrics/feature_report.json"),
+    requested_features: Sequence[str] | None = None,
+    baseline_output_dir: Path | None = None,
 ) -> dict[str, object]:
     """Build and save leakage-safe features for all three data splits."""
     train_columns, train_rows = read_split(train_path)
@@ -198,26 +257,54 @@ def build_features(
     test_columns, test_rows = read_split(test_path)
     if train_columns != validation_columns or train_columns != test_columns:
         raise ValueError("Train, validation, and test schemas must match")
-    feature_columns, missing_features = select_features(train_columns)
-    all_rows = [*train_rows, *validation_rows, *test_rows]
+    train_rows, validation_rows, test_rows = tuple(
+        _derive_physics_features(rows) for rows in (train_rows, validation_rows, test_rows)
+    )
+    available_columns = list(train_columns)
+    available_columns.extend(name for name in DERIVED_FEATURES if name not in available_columns)
+    feature_columns, missing_features = select_features(available_columns)
+    if requested_features is not None:
+        invalid_requested = [
+            name for name in requested_features
+            if name in FORBIDDEN_COLUMNS or any(name.startswith(prefix) for prefix in FORBIDDEN_PREFIXES)
+        ]
+        if invalid_requested:
+            raise ValueError(f"Requested features include blocked leakage columns: {invalid_requested}")
+        missing_requested = [name for name in requested_features if name not in PREFERRED_FEATURES]
+        if missing_requested:
+            raise ValueError(f"Unsupported requested features: {missing_requested}")
+        missing_features.extend(name for name in requested_features if name not in available_columns)
+        feature_columns = [name for name in requested_features if name in available_columns]
+        if not feature_columns:
+            LOGGER.warning("Configured features are unavailable; using discovered scientific features")
+            feature_columns, _ = select_features(available_columns)
     invalid_optional_features = [
         column
         for column in feature_columns
-        if not _has_finite_value(all_rows, column)
+        if not _has_finite_value(train_rows, column)
     ]
-    if "tce_depth" in invalid_optional_features:
-        feature_columns.remove("tce_depth")
-        missing_features.append("tce_depth (no valid numeric values)")
-    required_invalid_features = [
-        column for column in invalid_optional_features if column != "tce_depth"
-    ]
-    if required_invalid_features:
-        raise ValueError(
-            "Required feature columns contain no valid numeric values: "
-            + ", ".join(required_invalid_features)
-        )
+    for column in invalid_optional_features:
+        feature_columns.remove(column)
+        if requested_features is not None:
+            missing_features.append(f"{column} (no valid training values)")
+    if not feature_columns:
+        feature_columns = [
+            name for name in available_columns if name in PREFERRED_FEATURES
+            and _has_finite_value(train_rows, name)
+        ]
+    if not feature_columns:
+        raise ValueError("No supported scientific features have valid training values")
     preprocessor = FeaturePreprocessor(feature_columns)
     transformed_train, train_quality = transform_split(train_rows, feature_columns, preprocessor, fit=True)
+    # Keep a canonical three-column artifact for an apples-to-apples comparison.
+    baseline_output_dir = baseline_output_dir or output_dir / "baseline"
+    if set(BASELINE_FEATURES).issubset(feature_columns):
+        legacy_preprocessor = FeaturePreprocessor(BASELINE_FEATURES)
+        legacy_train, _ = transform_split(train_rows, BASELINE_FEATURES, legacy_preprocessor, fit=True)
+        write_rows(legacy_train, baseline_output_dir / "train.csv", [GROUP_COLUMN, *BASELINE_FEATURES, ORIGINAL_LABEL_COLUMN, TARGET_COLUMN])
+        for split_name, split_rows in (("validation", validation_rows), ("test", test_rows)):
+            legacy_rows, _ = transform_split(split_rows, BASELINE_FEATURES, legacy_preprocessor)
+            write_rows(legacy_rows, baseline_output_dir / f"{split_name}.csv", [GROUP_COLUMN, *BASELINE_FEATURES, ORIGINAL_LABEL_COLUMN, TARGET_COLUMN])
     transformed_validation, validation_quality = transform_split(validation_rows, feature_columns, preprocessor)
     transformed_test, test_quality = transform_split(test_rows, feature_columns, preprocessor)
     output_columns = [GROUP_COLUMN, *feature_columns, ORIGINAL_LABEL_COLUMN, TARGET_COLUMN]

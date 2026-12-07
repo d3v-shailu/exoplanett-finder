@@ -63,4 +63,5 @@ def test_load_config_rejects_bad_threshold(tmp_path: Path) -> None:
 def test_project_config_yaml_is_valid() -> None:
     config = load_config(Path("config.yaml"))
     assert config["split"]["random_state"] == 42
-    assert config["features"]["columns"] == ["tce_period", "tce_duration", "tce_depth"]
+    assert config["features"]["columns"][:3] == ["tce_period", "tce_duration", "tce_depth"]
+    assert "tce_mesmad" in config["features"]["columns"]

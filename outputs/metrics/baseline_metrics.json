@@ -1,4 +1,58 @@
 {
+  "baseline_comparison": {
+    "full_feature": {
+      "feature_columns": [
+        "tce_period",
+        "tce_duration",
+        "tce_depth",
+        "tce_time0bk",
+        "tce_period_err",
+        "tce_duration_err",
+        "tce_depth_err",
+        "tce_model_snr",
+        "tce_mesmad",
+        "tce_maxmes",
+        "tce_minmes",
+        "tce_prad",
+        "tce_sma",
+        "tce_eqt",
+        "tce_steff",
+        "tce_sradius",
+        "tce_slogg",
+        "planet_radius_est",
+        "stellar_mass_est",
+        "semi_major_axis",
+        "insolation",
+        "depth_duration_ratio",
+        "snr_proxy"
+      ],
+      "feature_count": 23,
+      "test": {
+        "average_precision": 0.9028335222362479,
+        "roc_auc": 0.9778552071234999
+      },
+      "validation": {
+        "average_precision": 0.885263045430482,
+        "roc_auc": 0.9699768997776244
+      }
+    },
+    "three_feature_baseline": {
+      "feature_columns": [
+        "tce_period",
+        "tce_duration",
+        "tce_depth"
+      ],
+      "feature_count": 3,
+      "test": {
+        "average_precision": 0.7786982259879709,
+        "roc_auc": 0.9397121450206098
+      },
+      "validation": {
+        "average_precision": 0.7362740148003282,
+        "roc_auc": 0.9265022333410015
+      }
+    }
+  },
   "evaluation_policy": {
     "test_evaluated_once_after_configuration_fixed": true,
     "test_used_for_tuning": false,
@@ -14,7 +68,27 @@
   "feature_columns": [
     "tce_period",
     "tce_duration",
-    "tce_depth"
+    "tce_depth",
+    "tce_time0bk",
+    "tce_period_err",
+    "tce_duration_err",
+    "tce_depth_err",
+    "tce_model_snr",
+    "tce_mesmad",
+    "tce_maxmes",
+    "tce_minmes",
+    "tce_prad",
+    "tce_sma",
+    "tce_eqt",
+    "tce_steff",
+    "tce_sradius",
+    "tce_slogg",
+    "planet_radius_est",
+    "stellar_mass_est",
+    "semi_major_axis",
+    "insolation",
+    "depth_duration_ratio",
+    "snr_proxy"
   ],
   "model": "sklearn.ensemble.HistGradientBoostingClassifier",
   "model_parameters": {
@@ -31,8 +105,8 @@
     "strategy": "median"
   },
   "test": {
-    "accuracy": 0.8897290485192186,
-    "average_precision": 0.7786982259879709,
+    "accuracy": 0.9407687460617518,
+    "average_precision": 0.9028335222362479,
     "class_distribution": {
       "counts": {
         "0": 1230,
@@ -43,23 +117,23 @@
     },
     "confusion_matrix": [
       [
-        1124,
-        106
+        1171,
+        59
       ],
       [
-        69,
-        288
+        35,
+        322
       ]
     ],
-    "f1": 0.7669773635153129,
-    "precision": 0.7309644670050761,
-    "recall": 0.8067226890756303,
-    "roc_auc": 0.9397121450206098,
+    "f1": 0.8726287262872628,
+    "precision": 0.8451443569553806,
+    "recall": 0.9019607843137255,
+    "roc_auc": 0.9778552071234999,
     "threshold": 0.5
   },
   "validation": {
-    "accuracy": 0.8688212927756654,
-    "average_precision": 0.7362740148003282,
+    "accuracy": 0.9195183776932826,
+    "average_precision": 0.885263045430482,
     "class_distribution": {
       "counts": {
         "0": 1242,
@@ -70,18 +144,18 @@
     },
     "confusion_matrix": [
       [
-        1112,
-        130
+        1168,
+        74
       ],
       [
-        77,
-        259
+        53,
+        283
       ]
     ],
-    "f1": 0.7144827586206897,
-    "precision": 0.6658097686375322,
-    "recall": 0.7708333333333334,
-    "roc_auc": 0.9265022333410015,
+    "f1": 0.8167388167388168,
+    "precision": 0.7927170868347339,
+    "recall": 0.8422619047619048,
+    "roc_auc": 0.9699768997776244,
     "threshold": 0.5
   }
 }

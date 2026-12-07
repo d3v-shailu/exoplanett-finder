@@ -27,8 +27,9 @@ gates:
   group_column: kepid
 
 features:
-  columns: [tce_period, tce_duration, tce_depth]
-  audit_columns: [tce_depth_err]
+  columns: [tce_period, tce_duration, tce_depth, tce_time0bk, tce_period_err, tce_duration_err, tce_depth_err, tce_model_snr, tce_mesmad, tce_maxmes, tce_minmes, tce_prad, tce_sma, tce_eqt, tce_steff, tce_sradius, tce_slogg, planet_radius_est, stellar_mass_est, semi_major_axis, insolation, depth_duration_ratio, snr_proxy]
+  baseline_columns: [tce_period, tce_duration, tce_depth]
+  audit_columns: []
   group_column: kepid
   target_column: label
   imputation: median
@@ -42,6 +43,12 @@ model:
     l2_regularization: 0.0
     random_state: 42
   threshold: 0.5
+
+compare:
+  n_trials: 20          # Optuna trials per candidate
+  cv_folds: 5           # GroupKFold splits by kepid on the training split
+  cost_false_negative: 5.0   # missed planet
+  cost_false_positive: 1.0   # wasted follow-up
 
 outputs:
   metrics_dir: outputs/metrics

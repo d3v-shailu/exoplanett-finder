@@ -49,8 +49,8 @@ def load_model(path: Path) -> tuple[Any, list[str], float]:
     if not isinstance(bundle, Mapping) or "model" not in bundle:
         raise ValueError("Saved model must be a mapping containing a model")
     features = list(bundle.get("feature_columns", ()))
-    if features != list(FEATURE_COLUMNS):
-        raise ValueError(f"Saved model feature schema mismatch: {features}")
+    if not set(FEATURE_COLUMNS).issubset(features):
+        raise ValueError(f"Saved model feature schema omits baseline columns: {features}")
     return bundle["model"], features, float(bundle.get("threshold", 0.5))
 
 
@@ -133,7 +133,7 @@ def _audit_rows(
                     TARGET_COLUMN: int(actual),
                     "predicted_probability": float(probability),
                     "predicted_label": int(predicted),
-                    **{column: row[column] for column in FEATURE_COLUMNS},
+                    **{column: row[column] for column in row if column not in {GROUP_COLUMN, TARGET_COLUMN, "av_training_set"}},
                 }
             )
     return selected

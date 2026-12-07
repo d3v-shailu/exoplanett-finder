@@ -1,0 +1,516 @@
+{
+  "candidates": [
+    {
+      "kepid": "3747817",
+      "probability": 0.960784,
+      "tce_depth": "1.0630000e+03",
+      "tce_duration": "9.6930",
+      "tce_eqt": "2.66e+02",
+      "tce_period": "184.772000",
+      "tce_prad": "2.5520000"
+    },
+    {
+      "kepid": "10659624",
+      "probability": 0.960784,
+      "tce_depth": "8.0560000e+01",
+      "tce_duration": "8.4440",
+      "tce_eqt": "5.38e+02",
+      "tce_period": "43.267600",
+      "tce_prad": "1.0100000"
+    },
+    {
+      "kepid": "6853172",
+      "probability": 0.960784,
+      "tce_depth": "1.8480000e+02",
+      "tce_duration": "9.0770",
+      "tce_eqt": "6.70e+02",
+      "tce_period": "28.654800",
+      "tce_prad": "1.6910000"
+    },
+    {
+      "kepid": "4844470",
+      "probability": 0.960784,
+      "tce_depth": "5.4640000e+02",
+      "tce_duration": "7.2670",
+      "tce_eqt": "4.21e+02",
+      "tce_period": "60.533100",
+      "tce_prad": "2.1970000"
+    },
+    {
+      "kepid": "2449245",
+      "probability": 0.942308,
+      "tce_depth": "2.3330000e+02",
+      "tce_duration": "4.8500",
+      "tce_eqt": "7.35e+02",
+      "tce_period": "18.177300",
+      "tce_prad": "1.6030000"
+    },
+    {
+      "kepid": "4173026",
+      "probability": 0.942308,
+      "tce_depth": "1.1810000e+03",
+      "tce_duration": "6.4430",
+      "tce_eqt": "3.71e+02",
+      "tce_period": "116.586000",
+      "tce_prad": "3.4170000"
+    },
+    {
+      "kepid": "11019739",
+      "probability": 0.942308,
+      "tce_depth": "2.0850000e+02",
+      "tce_duration": "2.2720",
+      "tce_eqt": "9.32e+02",
+      "tce_period": "4.157270",
+      "tce_prad": "1.1140000"
+    },
+    {
+      "kepid": "6265961",
+      "probability": 0.942308,
+      "tce_depth": "5.9170000e+01",
+      "tce_duration": "2.7330",
+      "tce_eqt": "1.13e+03",
+      "tce_period": "5.524970",
+      "tce_prad": "0.9112000"
+    },
+    {
+      "kepid": "6198182",
+      "probability": 0.942308,
+      "tce_depth": "2.8030000e+01",
+      "tce_duration": "2.6590",
+      "tce_eqt": "1.05e+03",
+      "tce_period": "5.177760",
+      "tce_prad": "0.5226000"
+    },
+    {
+      "kepid": "4735826",
+      "probability": 0.942308,
+      "tce_depth": "1.6620000e+01",
+      "tce_duration": "3.6370",
+      "tce_eqt": "1.34e+03",
+      "tce_period": "4.020170",
+      "tce_prad": "0.5727000"
+    },
+    {
+      "kepid": "9301564",
+      "probability": 0.942308,
+      "tce_depth": "8.8560000e+01",
+      "tce_duration": "8.6510",
+      "tce_eqt": "7.18e+02",
+      "tce_period": "23.982700",
+      "tce_prad": "1.2990000"
+    },
+    {
+      "kepid": "8443527",
+      "probability": 0.933333,
+      "tce_depth": "7.5500000e+01",
+      "tce_duration": "4.6110",
+      "tce_eqt": "8.65e+02",
+      "tce_period": "22.598500",
+      "tce_prad": "1.3450000"
+    },
+    {
+      "kepid": "3101178",
+      "probability": 0.933333,
+      "tce_depth": "1.3280000e+02",
+      "tce_duration": "10.0200",
+      "tce_eqt": "5.70e+02",
+      "tce_period": "59.403500",
+      "tce_prad": "1.6640000"
+    },
+    {
+      "kepid": "11705004",
+      "probability": 0.933333,
+      "tce_depth": "2.3210000e+02",
+      "tce_duration": "2.1060",
+      "tce_eqt": "1.05e+03",
+      "tce_period": "3.052950",
+      "tce_prad": "1.2070000"
+    },
+    {
+      "kepid": "8115647",
+      "probability": 0.833333,
+      "tce_depth": "2.4310000e+02",
+      "tce_duration": "3.3300",
+      "tce_eqt": "4.87e+02",
+      "tce_period": "40.769700",
+      "tce_prad": "1.3460000"
+    },
+    {
+      "kepid": "11709124",
+      "probability": 0.833333,
+      "tce_depth": "5.6150000e+02",
+      "tce_duration": "3.3080",
+      "tce_eqt": "4.45e+02",
+      "tce_period": "66.081900",
+      "tce_prad": "2.2780000"
+    },
+    {
+      "kepid": "8162789",
+      "probability": 0.833333,
+      "tce_depth": "1.2830000e+02",
+      "tce_duration": "2.5000",
+      "tce_eqt": "1.12e+03",
+      "tce_period": "5.410370",
+      "tce_prad": "1.2000000"
+    },
+    {
+      "kepid": "8043714",
+      "probability": 0.833333,
+      "tce_depth": "1.1270000e+03",
+      "tce_duration": "2.4320",
+      "tce_eqt": "1.05e+03",
+      "tce_period": "3.407480",
+      "tce_prad": "2.6980000"
+    },
+    {
+      "kepid": "6664842",
+      "probability": 0.833333,
+      "tce_depth": "8.6660000e+01",
+      "tce_duration": "2.9850",
+      "tce_eqt": "1.09e+03",
+      "tce_period": "5.213890",
+      "tce_prad": "0.9410000"
+    },
+    {
+      "kepid": "4274071",
+      "probability": 0.833333,
+      "tce_depth": "1.0720000e+02",
+      "tce_duration": "3.5000",
+      "tce_eqt": "1.02e+03",
+      "tce_period": "6.768830",
+      "tce_prad": "1.1520000"
+    },
+    {
+      "kepid": "11187972",
+      "probability": 0.833333,
+      "tce_depth": "5.0000000e+01",
+      "tce_duration": "5.1710",
+      "tce_eqt": "6.77e+02",
+      "tce_period": "37.464800",
+      "tce_prad": "0.9621000"
+    },
+    {
+      "kepid": "11286311",
+      "probability": 0.833333,
+      "tce_depth": "1.0280000e+02",
+      "tce_duration": "10.6900",
+      "tce_eqt": "7.50e+02",
+      "tce_period": "13.154100",
+      "tce_prad": "1.0020000"
+    },
+    {
+      "kepid": "12116489",
+      "probability": 0.833333,
+      "tce_depth": "1.3030000e+02",
+      "tce_duration": "2.1880",
+      "tce_eqt": "7.84e+02",
+      "tce_period": "7.346720",
+      "tce_prad": "0.9501000"
+    },
+    {
+      "kepid": "7902204",
+      "probability": 0.833333,
+      "tce_depth": "1.6560000e+02",
+      "tce_duration": "2.0910",
+      "tce_eqt": "1.27e+03",
+      "tce_period": "2.540340",
+      "tce_prad": "1.1690000"
+    },
+    {
+      "kepid": "12067960",
+      "probability": 0.833333,
+      "tce_depth": "1.5480000e+02",
+      "tce_duration": "2.6820",
+      "tce_eqt": "9.43e+02",
+      "tce_period": "5.606830",
+      "tce_prad": "1.0590000"
+    },
+    {
+      "kepid": "4548011",
+      "probability": 0.833333,
+      "tce_depth": "2.1410000e+01",
+      "tce_duration": "2.7550",
+      "tce_eqt": "1.25e+03",
+      "tce_period": "4.327410",
+      "tce_prad": "0.5640000"
+    },
+    {
+      "kepid": "11288492",
+      "probability": 0.833333,
+      "tce_depth": "1.4270000e+02",
+      "tce_duration": "1.3360",
+      "tce_eqt": "9.00e+02",
+      "tce_period": "5.704570",
+      "tce_prad": "1.0660000"
+    },
+    {
+      "kepid": "11599937",
+      "probability": 0.833333,
+      "tce_depth": "4.7070000e+02",
+      "tce_duration": "4.0300",
+      "tce_eqt": "5.18e+02",
+      "tce_period": "37.626100",
+      "tce_prad": "2.0550000"
+    },
+    {
+      "kepid": "7935997",
+      "probability": 0.833333,
+      "tce_depth": "6.2030000e+01",
+      "tce_duration": "2.0040",
+      "tce_eqt": "1.16e+03",
+      "tce_period": "3.875940",
+      "tce_prad": "0.7757000"
+    },
+    {
+      "kepid": "2557350",
+      "probability": 0.833333,
+      "tce_depth": "2.5360000e+02",
+      "tce_duration": "1.8380",
+      "tce_eqt": "5.79e+02",
+      "tce_period": "3.098740",
+      "tce_prad": "0.6499000"
+    },
+    {
+      "kepid": "3240158",
+      "probability": 0.833333,
+      "tce_depth": "1.3330000e+02",
+      "tce_duration": "5.3760",
+      "tce_eqt": "8.24e+02",
+      "tce_period": "13.230100",
+      "tce_prad": "1.1990000"
+    },
+    {
+      "kepid": "10163067",
+      "probability": 0.833333,
+      "tce_depth": "1.0960000e+02",
+      "tce_duration": "9.2540",
+      "tce_eqt": "8.66e+02",
+      "tce_period": "25.915200",
+      "tce_prad": "1.8950000"
+    },
+    {
+      "kepid": "9640123",
+      "probability": 0.833333,
+      "tce_depth": "5.7160000e+01",
+      "tce_duration": "4.1300",
+      "tce_eqt": "1.03e+03",
+      "tce_period": "8.255040",
+      "tce_prad": "0.9916000"
+    },
+    {
+      "kepid": "9839062",
+      "probability": 0.833333,
+      "tce_depth": "5.1790000e+03",
+      "tce_duration": "9.6530",
+      "tce_eqt": "2.65e+02",
+      "tce_period": "424.617000",
+      "tce_prad": "8.1730000"
+    },
+    {
+      "kepid": "4947556",
+      "probability": 0.833333,
+      "tce_depth": "1.2930000e+03",
+      "tce_duration": "7.8830",
+      "tce_eqt": "2.91e+02",
+      "tce_period": "141.610000",
+      "tce_prad": "3.2800000"
+    },
+    {
+      "kepid": "10089911",
+      "probability": 0.833333,
+      "tce_depth": "2.0760000e+02",
+      "tce_duration": "3.4070",
+      "tce_eqt": "1.21e+03",
+      "tce_period": "6.967130",
+      "tce_prad": "2.0220000"
+    },
+    {
+      "kepid": "6436505",
+      "probability": 0.833333,
+      "tce_depth": "4.8710000e+02",
+      "tce_duration": "5.0420",
+      "tce_eqt": "4.48e+02",
+      "tce_period": "43.534800",
+      "tce_prad": "1.7140000"
+    },
+    {
+      "kepid": "9008737",
+      "probability": 0.833333,
+      "tce_depth": "2.8610000e+02",
+      "tce_duration": "2.4450",
+      "tce_eqt": "7.30e+02",
+      "tce_period": "11.836000",
+      "tce_prad": "1.5710000"
+    },
+    {
+      "kepid": "9092496",
+      "probability": 0.833333,
+      "tce_depth": "8.5990000e+02",
+      "tce_duration": "6.5690",
+      "tce_eqt": "4.93e+02",
+      "tce_period": "94.177700",
+      "tce_prad": "3.8920000"
+    },
+    {
+      "kepid": "3748855",
+      "probability": 0.833333,
+      "tce_depth": "1.1120000e+02",
+      "tce_duration": "2.2160",
+      "tce_eqt": "1.09e+03",
+      "tce_period": "4.371940",
+      "tce_prad": "0.9997000"
+    },
+    {
+      "kepid": "5702770",
+      "probability": 0.833333,
+      "tce_depth": "9.4420000e+01",
+      "tce_duration": "3.5850",
+      "tce_eqt": "8.65e+02",
+      "tce_period": "8.001820",
+      "tce_prad": "0.8949000"
+    },
+    {
+      "kepid": "5695396",
+      "probability": 0.833333,
+      "tce_depth": "4.1400000e+01",
+      "tce_duration": "1.1060",
+      "tce_eqt": "8.56e+02",
+      "tce_period": "9.488200",
+      "tce_prad": "0.6719000"
+    },
+    {
+      "kepid": "3733638",
+      "probability": 0.833333,
+      "tce_depth": "4.7380000e+01",
+      "tce_duration": "6.8150",
+      "tce_eqt": "1.36e+03",
+      "tce_period": "10.071200",
+      "tce_prad": "1.9930000"
+    },
+    {
+      "kepid": "9349757",
+      "probability": 0.833333,
+      "tce_depth": "1.6510000e+02",
+      "tce_duration": "4.3800",
+      "tce_eqt": "7.70e+02",
+      "tce_period": "17.719200",
+      "tce_prad": "1.6170000"
+    },
+    {
+      "kepid": "5978559",
+      "probability": 0.833333,
+      "tce_depth": "1.6020000e+02",
+      "tce_duration": "5.5860",
+      "tce_eqt": "6.21e+02",
+      "tce_period": "36.252400",
+      "tce_prad": "1.4040000"
+    },
+    {
+      "kepid": "10546063",
+      "probability": 0.833333,
+      "tce_depth": "2.1970000e+02",
+      "tce_duration": "3.0680",
+      "tce_eqt": "9.37e+02",
+      "tce_period": "10.698100",
+      "tce_prad": "1.7360000"
+    },
+    {
+      "kepid": "6867555",
+      "probability": 0.833333,
+      "tce_depth": "1.3320000e+02",
+      "tce_duration": "4.2730",
+      "tce_eqt": "1.05e+03",
+      "tce_period": "7.501730",
+      "tce_prad": "1.3780000"
+    },
+    {
+      "kepid": "2437897",
+      "probability": 0.833333,
+      "tce_depth": "3.6390000e+02",
+      "tce_duration": "1.5410",
+      "tce_eqt": "8.41e+02",
+      "tce_period": "3.306390",
+      "tce_prad": "1.2140000"
+    },
+    {
+      "kepid": "9025739",
+      "probability": 0.833333,
+      "tce_depth": "9.4530000e+01",
+      "tce_duration": "3.6960",
+      "tce_eqt": "9.54e+02",
+      "tce_period": "7.918590",
+      "tce_prad": "0.9914000"
+    },
+    {
+      "kepid": "9100953",
+      "probability": 0.833333,
+      "tce_depth": "3.6680000e+02",
+      "tce_duration": "2.9930",
+      "tce_eqt": "6.29e+02",
+      "tce_period": "14.751200",
+      "tce_prad": "2.0630000"
+    }
+  ],
+  "caveat": "UNK rows carry no ground truth; ranking reflects the model's score only and must be followed up photometrically.",
+  "mode": "discovery",
+  "model": "models\\best_tabular.joblib",
+  "probability_summary": {
+    "above_0p5": 223,
+    "max": 0.9607843137254902,
+    "median": 0.0,
+    "min": 0.0
+  },
+  "quality": {
+    "invalid_numeric_values": {
+      "depth_duration_ratio": 0,
+      "insolation": 0,
+      "planet_radius_est": 0,
+      "semi_major_axis": 0,
+      "snr_proxy": 0,
+      "stellar_mass_est": 0,
+      "tce_depth": 0,
+      "tce_depth_err": 0,
+      "tce_duration": 0,
+      "tce_duration_err": 0,
+      "tce_eqt": 0,
+      "tce_maxmes": 0,
+      "tce_mesmad": 0,
+      "tce_minmes": 0,
+      "tce_model_snr": 0,
+      "tce_period": 0,
+      "tce_period_err": 0,
+      "tce_prad": 0,
+      "tce_slogg": 0,
+      "tce_sma": 0,
+      "tce_sradius": 0,
+      "tce_steff": 0,
+      "tce_time0bk": 0
+    },
+    "missing_values": {
+      "depth_duration_ratio": 0,
+      "insolation": 0,
+      "planet_radius_est": 0,
+      "semi_major_axis": 0,
+      "snr_proxy": 276,
+      "stellar_mass_est": 0,
+      "tce_depth": 0,
+      "tce_depth_err": 0,
+      "tce_duration": 0,
+      "tce_duration_err": 0,
+      "tce_eqt": 0,
+      "tce_maxmes": 0,
+      "tce_mesmad": 0,
+      "tce_minmes": 0,
+      "tce_model_snr": 0,
+      "tce_period": 0,
+      "tce_period_err": 0,
+      "tce_prad": 0,
+      "tce_slogg": 0,
+      "tce_sma": 0,
+      "tce_sradius": 0,
+      "tce_steff": 0,
+      "tce_time0bk": 0
+    }
+  },
+  "unvetted_rows": 4630
+}

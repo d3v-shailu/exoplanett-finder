@@ -10,20 +10,27 @@
 <main>
   <section class="hero">
     <div class="reveal">
-      <div class="kicker">Kepler DR24 · TCE classifier</div>
+      <div class="kicker">Kepler DR24 · TCE classifier · model zoo</div>
       <h2>Is it a planet,<br>or a false alarm?</h2>
       <p class="lead">Score a Kepler Threshold Crossing Event against a leakage-safe,
-      star-grouped machine-learning pipeline — from raw NASA light curves to a
-      calibrated probability.</p>
+      star-grouped machine-learning pipeline — 23 physics-informed features, a tuned
+      LightGBM/HistGB model zoo, and a calibrated probability.</p>
       <div class="stats">
-        <div class="stat"><b>1,587</b><span>test TCEs</span></div>
-        <div class="stat"><b>0.940</b><span>ROC-AUC</span></div>
-        <div class="stat"><b>3</b><span>model views</span></div>
+        <div class="stat"><b id="stat-test">0</b><span>test TCEs</span></div>
+        <div class="stat"><b id="stat-auc">0</b><span>test ROC-AUC</span></div>
+        <div class="stat"><b id="stat-ap">0</b><span>test avg precision</span></div>
+        <div class="stat"><b id="stat-feats">0</b><span>features</span></div>
       </div>
     </div>
-    <div class="transit-demo reveal d2">
-      <canvas id="transit-canvas"></canvas>
-      <div class="caption">a planet crossing its star dims the light curve — that dip is what the model reads</div>
+    <div class="hero-visual reveal d2">
+      <div class="planet-stage">
+        <canvas id="planet-canvas"></canvas>
+        <div class="planet-caption">candidate world · rendered live</div>
+      </div>
+      <div class="transit-demo">
+        <canvas id="transit-canvas"></canvas>
+        <div class="caption">a planet crossing its star dims the light curve — that dip is what the model reads</div>
+      </div>
     </div>
   </section>
 
@@ -62,6 +69,7 @@
       </div>
       <div>
         <div id="verdict" style="margin-bottom:0.7rem"></div>
+        <div id="drivers"></div>
         <div class="threshold-row">
           <span class="muted" style="white-space:nowrap">threshold</span>
           <input type="range" id="threshold" min="0.05" max="0.95" step="0.05" value="0.5">
@@ -79,7 +87,7 @@
     <ul class="feature-list">
       <li><span class="ico">🛰️</span><span><strong>Ingest &amp; gate</strong> — NASA DR24 TCE catalog validated with fail-closed quality gates (row counts, PC prevalence, leakage columns).</span></li>
       <li><span class="ico">⭐</span><span><strong>Star-grouped splits</strong> — every TCE of one <code>kepid</code> stays in the same fold; the test set is scored exactly once.</span></li>
-      <li><span class="ico">🧠</span><span><strong>Models</strong> — HistGradientBoosting on tabular features, a two-branch CNN on phase-folded light curves, and a calibrated fusion of both.</span></li>
+      <li><span class="ico">🧠</span><span><strong>Models</strong> — a tuned model zoo (LightGBM · XGBoost · HistGradientBoosting · calibrated logistic regression) on tabular features, a two-branch CNN on phase-folded light curves, and a calibrated fusion of both.</span></li>
     </ul>
   </section>
 </main>
@@ -88,9 +96,35 @@
 <script>
 initHeader("predict");
 initTransitDemo(document.getElementById("transit-canvas"));
+initPlanet3D(document.getElementById("planet-canvas"), {
+  palette: ["#0e2a52", "#1b3f7a", "#2d5aa8", "#4a7fd4", "#a8d4f5", "#7fb3e8", "#4a7fd4", "#2b4f96", "#12294f"],
+  atmoColor: [110, 190, 255],
+  ring: true,
+});
+animateValue(document.getElementById("stat-test"), 1587);
+animateValue(document.getElementById("stat-auc"), 0.978, 3);
+animateValue(document.getElementById("stat-ap"), 0.903, 3);
+animateValue(document.getElementById("stat-feats"), 23);
 
 const $ = (id) => document.getElementById(id);
 let lastProbability = null;
+let lastDrivers = null;
+
+function renderDrivers(drivers) {
+  const box = document.getElementById("drivers");
+  if (!drivers || !drivers.length) { box.innerHTML = ""; return; }
+  const max = Math.max(...drivers.map((d) => Math.abs(d.shap_value)), 1e-9);
+  const rows = drivers.map((d) => {
+    const pct = Math.round((Math.abs(d.shap_value) / max) * 100);
+    const towardPlanet = d.direction === "toward_planet";
+    return `<div class="driver-row">
+      <span class="driver-name mono">${d.feature}</span>
+      <span class="driver-bar"><span class="driver-fill ${towardPlanet ? "driver-up" : "driver-down"}" style="width:${pct}%"></span></span>
+      <span class="driver-dir ${towardPlanet ? "ok" : "err"}">${towardPlanet ? "→ planet" : "→ false pos"}</span>
+    </div>`;
+  }).join("");
+  box.innerHTML = `<div class="drivers-title">why this verdict <span class='tag'>SHAP · top ${drivers.length}</span></div>${rows}`;
+}
 
 function render() {
   if (lastProbability === null) return;
@@ -101,6 +135,7 @@ function render() {
   const verdict = $("verdict");
   verdict.innerHTML = "";
   verdict.appendChild(verdictChip(label));
+  renderDrivers(lastDrivers);
   setGauge($("result-panel").querySelector("svg"), lastProbability, gaugeColor(lastProbability));
 }
 
@@ -122,6 +157,7 @@ $("predict-btn").addEventListener("click", async (event) => {
       body: JSON.stringify(body),
     });
     lastProbability = result.probability;
+    lastDrivers = result.drivers || null;
     $("result-panel").style.display = "";
     $("latency").textContent = `model ${result.model_version} · threshold ${result.threshold} · ${result.latency_ms} ms`;
     $("result-version").textContent = result.model_version;

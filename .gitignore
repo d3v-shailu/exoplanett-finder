@@ -22,3 +22,13 @@ venv/
 # OS / editor
 .DS_Store
 Thumbs.db
+.vscode/
+
+# Internal planning docs and stray screenshots — not part of the project
+README_UPGRADE.md
+.shots*
+artifacts/
+
+# Generated run artifacts (rebuilt on every run; manifests stay local)
+outputs/logs/
+outputs/runs/

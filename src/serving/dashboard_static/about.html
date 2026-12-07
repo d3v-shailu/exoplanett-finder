@@ -16,10 +16,22 @@
       planet candidates (PC) versus false positives (astrophysical false positives, AFP, or
       not-transit-like, NTP). Binary label mapping: PC = 1, AFP = 0, NTP = 0.</p>
     </div>
-    <div class="transit-demo reveal d2">
-      <canvas id="transit-canvas"></canvas>
-      <div class="caption">transit photometry — the signal behind the labels</div>
+    <div class="hero-visual reveal d2">
+      <div class="planet-stage">
+        <canvas id="about-planet"></canvas>
+        <div class="planet-caption">ice giant · rendered live</div>
+      </div>
     </div>
+  </section>
+
+  <section class="panel reveal d1">
+    <h2>Architecture <span class="tag">tabular ⊕ light-curve CNN</span></h2>
+    <div id="arch"></div>
+  </section>
+
+  <section class="panel reveal d2">
+    <h2>Pipeline <span class="tag">every stage gates</span></h2>
+    <div id="pipe"></div>
   </section>
 
   <section class="panel reveal d2">
@@ -44,7 +56,7 @@
   <section class="panel reveal d4">
     <h2>Models <span class="tag">three views</span></h2>
     <ul class="feature-list">
-      <li><span class="ico">🌲</span><span><strong>Tabular baseline</strong> — HistGradientBoosting on period / duration / depth.</span></li>
+      <li><span class="ico">🌲</span><span><strong>Tabular model zoo</strong> — LightGBM, XGBoost, HistGradientBoosting and calibrated logistic regression over 23 physics-informed features, tuned with Optuna under star-grouped CV (see the Model page comparison).</span></li>
       <li><span class="ico">🧠</span><span><strong>TceCNN</strong> — two-branch 1D CNN over the global + local phase views.</span></li>
       <li><span class="ico">⚖️</span><span><strong>Fusion</strong> — logistic-regression stacking of CNN and tabular probabilities, fitted on grouped out-of-fold train predictions, Platt-calibrated and threshold-tuned on validation only.</span></li>
     </ul>
@@ -57,7 +69,15 @@
 <script src="app.js"></script>
 <script>
 initHeader("about");
-initTransitDemo(document.getElementById("transit-canvas"));
+initPlanet3D(document.getElementById("about-planet"), {
+  palette: ["#123a3f", "#1b555c", "#2a7a80", "#43a3a6", "#7fd0c9", "#b8ece4", "#7fd0c9", "#3d8f93", "#1b555c"],
+  atmoColor: [110, 230, 210],
+  ring: true,
+  ringColor: [86, 185, 255],
+  spin: 0.28,
+});
+document.getElementById("arch").innerHTML = architectureDiagram();
+document.getElementById("pipe").innerHTML = pipelineDiagram();
 </script>
 </body>
 </html>

@@ -16,6 +16,7 @@ COPY data/processed/features/test.csv data/processed/features/test.csv
 COPY data/processed/lc_views/ data/processed/lc_views/
 COPY outputs/figures/ outputs/figures/
 COPY outputs/predictions/ outputs/predictions/
+COPY outputs/metrics/ outputs/metrics/
 
 EXPOSE 8000
 CMD ["uvicorn", "src.serving.api:app", "--host", "0.0.0.0", "--port", "8000"]

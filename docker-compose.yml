@@ -7,4 +7,15 @@ services:
       # Pin the served version; use "latest" or leave unset for the newest.
       EXO_MODEL_VERSION: "latest"
       EXO_REGISTRY_DIR: "models/registry"
+    volumes:
+      # Live-mount the artifacts that change without a rebuild: light-curve
+      # views (bulk download / on-demand fetch), registry versions, metrics,
+      # figures, predictions, and the dashboard UI itself.
+      - ./data/processed/lc_views:/app/data/processed/lc_views:ro
+      - ./data/processed/features:/app/data/processed/features:ro
+      - ./models/registry:/app/models/registry:ro
+      - ./outputs/figures:/app/outputs/figures:ro
+      - ./outputs/predictions:/app/outputs/predictions:ro
+      - ./outputs/metrics:/app/outputs/metrics:ro
+      - ./src/serving/dashboard_static:/app/src/serving/dashboard_static:ro
     restart: unless-stopped

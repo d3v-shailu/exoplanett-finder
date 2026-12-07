@@ -1,0 +1,143 @@
+{
+  "notes": [
+    "Metrics per bin on the untouched test split, using its written predictions.",
+    "Stellar magnitude is not available in the ingested DR24 TCE table; stellar radius (tce_sradius) is used for the stellar-property slice."
+  ],
+  "rows": 1587,
+  "slices": {
+    "orbital_period_days": {
+      "0 \u2013 1": {
+        "accuracy_at_threshold": 0.984304932735426,
+        "average_precision": 0.5398797871666089,
+        "positives": 9,
+        "prevalence": 0.020179372197309416,
+        "recall_at_threshold": 0.4444444444444444,
+        "roc_auc": 0.970505975082634,
+        "rows": 446
+      },
+      "1 \u2013 5": {
+        "accuracy_at_threshold": 0.9516994633273703,
+        "average_precision": 0.9298452094139706,
+        "positives": 89,
+        "prevalence": 0.1592128801431127,
+        "recall_at_threshold": 0.8314606741573034,
+        "roc_auc": 0.9842218503466411,
+        "rows": 559
+      },
+      "100+": {
+        "accuracy_at_threshold": 0.9532710280373832,
+        "average_precision": 0.8676819007258316,
+        "positives": 25,
+        "prevalence": 0.2336448598130841,
+        "recall_at_threshold": 1.0,
+        "roc_auc": 0.9682926829268292,
+        "rows": 107
+      },
+      "20 \u2013 100": {
+        "accuracy_at_threshold": 0.8354430379746836,
+        "average_precision": 0.9148851173560153,
+        "positives": 80,
+        "prevalence": 0.5063291139240507,
+        "recall_at_threshold": 0.9375,
+        "roc_auc": 0.9246794871794872,
+        "rows": 158
+      },
+      "5 \u2013 20": {
+        "accuracy_at_threshold": 0.9085173501577287,
+        "average_precision": 0.9077703116108784,
+        "positives": 154,
+        "prevalence": 0.48580441640378547,
+        "recall_at_threshold": 0.935064935064935,
+        "roc_auc": 0.9444267389052665,
+        "rows": 317
+      }
+    },
+    "stellar_radius_rsun": {
+      "0 \u2013 0.9": {
+        "accuracy_at_threshold": 0.9033816425120773,
+        "average_precision": 0.9149506312543959,
+        "positives": 191,
+        "prevalence": 0.4613526570048309,
+        "recall_at_threshold": 0.9319371727748691,
+        "roc_auc": 0.9470570281501656,
+        "rows": 414
+      },
+      "0.9 \u2013 1.5": {
+        "accuracy_at_threshold": 0.9142857142857143,
+        "average_precision": 0.8836604901239453,
+        "positives": 145,
+        "prevalence": 0.2761904761904762,
+        "recall_at_threshold": 0.8827586206896552,
+        "roc_auc": 0.9635753176043558,
+        "rows": 525
+      },
+      "1.5 \u2013 3": {
+        "accuracy_at_threshold": 0.9824561403508771,
+        "average_precision": 0.9291363636363639,
+        "positives": 20,
+        "prevalence": 0.043859649122807015,
+        "recall_at_threshold": 0.8,
+        "roc_auc": 0.9961009174311926,
+        "rows": 456
+      },
+      "3+": {
+        "accuracy_at_threshold": 0.9947916666666666,
+        "average_precision": 0.5,
+        "positives": 1,
+        "prevalence": 0.005208333333333333,
+        "recall_at_threshold": 0.0,
+        "roc_auc": 0.9947643979057592,
+        "rows": 192
+      }
+    },
+    "transit_depth_ppm": {
+      "0 \u2013 100": {
+        "accuracy_at_threshold": 0.9750733137829912,
+        "average_precision": 0.8323290812934886,
+        "positives": 51,
+        "prevalence": 0.0747800586510264,
+        "recall_at_threshold": 0.803921568627451,
+        "roc_auc": 0.9877878251141978,
+        "rows": 682
+      },
+      "100 \u2013 500": {
+        "accuracy_at_threshold": 0.9285714285714286,
+        "average_precision": 0.9164859131828619,
+        "positives": 159,
+        "prevalence": 0.33403361344537813,
+        "recall_at_threshold": 0.9371069182389937,
+        "roc_auc": 0.9694264230303752,
+        "rows": 476
+      },
+      "10000+": {
+        "accuracy_at_threshold": 0.965034965034965,
+        "average_precision": 0.7872752247752248,
+        "positives": 8,
+        "prevalence": 0.055944055944055944,
+        "recall_at_threshold": 0.375,
+        "roc_auc": 0.9805555555555556,
+        "rows": 143
+      },
+      "2000 \u2013 10000": {
+        "accuracy_at_threshold": 0.7792207792207793,
+        "average_precision": 0.8231960757170841,
+        "positives": 28,
+        "prevalence": 0.36363636363636365,
+        "recall_at_threshold": 0.7857142857142857,
+        "roc_auc": 0.8986880466472302,
+        "rows": 77
+      },
+      "500 \u2013 2000": {
+        "accuracy_at_threshold": 0.8995215311004785,
+        "average_precision": 0.9267596826810932,
+        "positives": 111,
+        "prevalence": 0.5311004784688995,
+        "recall_at_threshold": 0.963963963963964,
+        "roc_auc": 0.9380400808972237,
+        "rows": 209
+      }
+    }
+  },
+  "split": "test",
+  "threshold": 0.5
+}

@@ -54,6 +54,26 @@ class TceFeatures(BaseModel):
     tce_period: float = Field(description="Orbital period, model scale (standardized)")
     tce_duration: float = Field(description="Transit duration, model scale (standardized)")
     tce_depth: float = Field(description="Transit depth, model scale (standardized)")
+    tce_time0bk: float = 0.0
+    tce_period_err: float = 0.0
+    tce_duration_err: float = 0.0
+    tce_depth_err: float = 0.0
+    tce_model_snr: float = 0.0
+    tce_mesmad: float = 0.0
+    tce_maxmes: float = 0.0
+    tce_minmes: float = 0.0
+    tce_prad: float = 0.0
+    tce_sma: float = 0.0
+    tce_eqt: float = 0.0
+    tce_steff: float = 0.0
+    tce_sradius: float = 0.0
+    tce_slogg: float = 0.0
+    planet_radius_est: float = 0.0
+    stellar_mass_est: float = 0.0
+    semi_major_axis: float = 0.0
+    insolation: float = 0.0
+    depth_duration_ratio: float = 0.0
+    snr_proxy: float = 0.0
 
     @field_validator("*", mode="after")
     @classmethod
@@ -67,6 +87,14 @@ class BatchRequest(BaseModel):
     items: list[TceFeatures] = Field(min_length=1, max_length=1000)
 
 
+class Driver(BaseModel):
+    """One SHAP driver of a single prediction (U4 explainability)."""
+
+    feature: str
+    shap_value: float
+    direction: str
+
+
 class Prediction(BaseModel):
     probability: float
     predicted_label: int
@@ -74,6 +102,7 @@ class Prediction(BaseModel):
     threshold: float
     model_version: str
     latency_ms: float
+    drivers: list[Driver] | None = None
 
 
 class BatchPrediction(Prediction):
@@ -92,11 +121,18 @@ class ModelBundle:
 
         self.tabular = None
         self.tabular_threshold = 0.5
+        self.explainer: Any = None
         if (directory / "tabular.joblib").is_file():
             bundle = joblib.load(directory / "tabular.joblib")
             self.tabular = bundle["model"]
             self.tabular_threshold = float(bundle.get("threshold", 0.5))
             self.feature_columns = list(bundle.get("feature_columns", self.feature_columns))
+            try:
+                from src.evaluation.explain import ShapExplainer
+
+                self.explainer = ShapExplainer(self.tabular, self.feature_columns)
+            except Exception as error:  # noqa: BLE001 - explainability is optional at serving time
+                LOGGER.warning("SHAP explainer unavailable: %s", error)
 
         self.fusion_ready = False
         self.cnn: TceCNN | None = None
@@ -104,16 +140,20 @@ class ModelBundle:
         self.fusion_meta: dict[str, Any] | None = None
         if (directory / "fusion_meta.pt").is_file() and (directory / "cnn_best.pt").is_file():
             device = torch.device("cpu")
-            ckpt = torch.load(directory / "cnn_best.pt", map_location=device, weights_only=False)
-            cnn = TceCNN()
-            cnn.load_state_dict(ckpt["state_dict"])
-            cnn.eval()
-            self.cnn = cnn
-            self.tab_stats = ckpt["tab_stats"]
-            self.fusion_meta = torch.load(
-                directory / "fusion_meta.pt", map_location=device, weights_only=False
-            )
-            self.fusion_ready = True
+            try:
+                ckpt = torch.load(directory / "cnn_best.pt", map_location=device, weights_only=False)
+                cnn = TceCNN()
+                cnn.load_state_dict(ckpt["state_dict"])
+                cnn.eval()
+                self.cnn = cnn
+                self.tab_stats = ckpt["tab_stats"]
+                self.fusion_meta = torch.load(
+                    directory / "fusion_meta.pt", map_location=device, weights_only=False
+                )
+                self.fusion_ready = True
+            except (RuntimeError, KeyError) as error:
+                # Architecture or bundle mismatch: serve tabular only, never crash startup.
+                LOGGER.warning("Fusion artifacts incompatible, serving tabular only: %s", error)
 
     @property
     def fusion_threshold(self) -> float:
@@ -150,6 +190,23 @@ class ModelBundle:
             )
         p_cnn = float(torch.sigmoid(logit).item())
 
+        if "meta" in self.fusion_meta:
+            # Fusion v2 bundle: meta-model over [p_cnn, p_tab, 23 U1 features]
+            tab_columns = list(self.fusion_meta.get("tab_feature_columns", []))
+            tab_matrix = np.array([[getattr(features, f) for f in tab_columns]], dtype=np.float64)
+            p_tab = float(self.fusion_meta["tab_model"].predict_proba(tab_matrix)[0, 1])
+            meta_row = []
+            for name in self.fusion_meta["meta_features"]:
+                if name == "p_cnn":
+                    meta_row.append(p_cnn)
+                elif name == "p_tab_grouped_oof":
+                    meta_row.append(p_tab)
+                else:
+                    meta_row.append(float(getattr(features, name)))
+            p_cal = float(self.fusion_meta["meta"].predict_proba([meta_row])[0, 1])
+            return p_cal, self.fusion_threshold
+
+        # Legacy pilot bundle: logistic stacking of two probabilities
         tab_matrix = np.array([[getattr(features, f) for f in TAB_FEATURES]], dtype=np.float64)
         p_tab = float(self.fusion_meta["tab_model"].predict_proba(tab_matrix)[0, 1])
 
@@ -241,10 +298,11 @@ def create_app() -> FastAPI:
         }
 
     def _prediction_response(
-        probability: float, threshold: float, latency_ms: float
+        probability: float, threshold: float, latency_ms: float,
+        features: TceFeatures | None = None,
     ) -> dict[str, Any]:
         label = int(probability >= threshold)
-        return {
+        response = {
             "probability": round(probability, 6),
             "predicted_label": label,
             "verdict": _verdict(label),
@@ -252,12 +310,22 @@ def create_app() -> FastAPI:
             "model_version": state["bundle"].version,
             "latency_ms": round(latency_ms, 2),
         }
+        bundle: ModelBundle = state["bundle"]
+        if features is not None and bundle.explainer is not None:
+            try:
+                row = {f: getattr(features, f) for f in bundle.feature_columns}
+                response["drivers"] = bundle.explainer.explain_row(row)
+            except Exception as error:  # noqa: BLE001 - explanation must never break prediction
+                LOGGER.warning("Driver explanation failed: %s", error)
+        return response
 
     @app.post("/predict", response_model=Prediction)
     def predict(features: TceFeatures) -> dict[str, Any]:
         start = time.perf_counter()
         probability, threshold = state["bundle"].predict_tabular(features)
-        return _prediction_response(probability, threshold, (time.perf_counter() - start) * 1000)
+        return _prediction_response(
+            probability, threshold, (time.perf_counter() - start) * 1000, features
+        )
 
     @app.post("/predict/batch", response_model=list[BatchPrediction])
     def predict_batch(request: BatchRequest) -> list[dict[str, Any]]:
